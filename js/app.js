@@ -1,3 +1,6 @@
+import { createExtras, readStore, writeStore } from "./extras.js";
+import { compareApp, funnyScore, weightedPick } from "./ranking.js";
+
 const FAV_KEY = "tv-ia-favorites";
 const AUTO_KEY = "tv-ia-autonext";
 const DEFAULT_SECONDS = 30;
@@ -8,6 +11,7 @@ const state = {
   channel: "chats",
   index: 0,
   favorites: [],
+  votes: {},
   auto: false,
   timer: null,
   tick: null,
@@ -16,6 +20,32 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
+let extras = null;
+let currentIdBeforeLock = null;
+function extrasSaveCurrent() { currentIdBeforeLock = current()?.id || null; }
+const locked = () => !!extras?.isLocked();
+
+function loadVotes() {
+  const saved = readStore("tv-ia-votes", {});
+  state.votes = {};
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    for (const [id, vote] of Object.entries(saved)) {
+      if ((vote === "up" || vote === "down") && byId(id)) state.votes[id] = vote;
+    }
+  }
+}
+function saveVotes() { writeStore("tv-ia-votes", state.votes); }
+
+function likedCategories() {
+  const counts = {};
+  for (const [id, vote] of Object.entries(state.votes)) {
+    if (vote === "up") {
+      const v = byId(id);
+      if (v) counts[v.category] = (counts[v.category] || 0) + 1;
+    }
+  }
+  return counts;
+}
 
 function t(key, vars = {}) {
   let s = state.strings[key] ?? key;
@@ -37,13 +67,75 @@ function saveFavs(list = state.favorites) { localStorage.setItem(FAV_KEY, JSON.s
 function videos() { return state.data.videos; }
 function byId(id) { return videos().find((v) => v.id === id); }
 
+const BASE_CHANNELS = ["chats", "recent", "animaux", "bebes", "cinema", "espace", "absurde", "musique", "favoris"];
+
+function available(v) {
+  return !!v && state.votes[v.id] !== "down";
+}
+
 function channelVideos(channel = state.channel) {
-  if (channel === "favoris") return state.favorites.map(byId).filter(Boolean);
-  if (channel === "recent") {
+  let list;
+  if (channel === "favoris") list = state.favorites.map(byId).filter(available);
+  else if (channel === "recent") {
     const ids = state.data.recent?.ids || [];
-    return ids.map(byId).filter((v) => v && v.kid_safe !== false);
+    list = ids.map(byId).filter((v) => available(v) && v.kid_safe !== false);
+  } else list = videos().filter((v) => v.category === channel && available(v));
+
+  const liked = likedCategories();
+  return [...list].sort((a, b) => {
+    if (channel === "favoris" || channel === "recent") {
+      const diff = (liked[b.category] || 0) - (liked[a.category] || 0);
+      if (diff) return diff;
+    }
+    return compareApp(a, b);
+  });
+}
+
+function channelVisible(id) {
+  // Favorites stays available so viewers can see how to save a video.
+  return id === "favoris" || channelVideos(id).length >= 3;
+}
+
+function orderedChannels() {
+  const liked = likedCategories();
+  const ids = BASE_CHANNELS.filter(channelVisible);
+  const preferred = ids.filter((id) => id !== "recent" && id !== "favoris" && liked[id]);
+  preferred.sort((a, b) => liked[b] - liked[a] || BASE_CHANNELS.indexOf(a) - BASE_CHANNELS.indexOf(b));
+  return [...preferred, ...ids.filter((id) => !preferred.includes(id))];
+}
+
+function surprisePool() {
+  const seen = new Map();
+  for (const id of orderedChannels()) {
+    if (id === "favoris") continue;
+    for (const v of channelVideos(id)) {
+      if (v.kid_safe === true && v.logged_out_play?.ok !== false) seen.set(v.id, v);
+    }
   }
-  return videos().filter((v) => v.category === channel);
+  const cur = current();
+  if (cur) seen.delete(cur.id);
+  return [...seen.values()];
+}
+
+function normalizeChannel() {
+  if (channelVisible(state.channel)) return;
+  const next = orderedChannels().find((id) => id !== "favoris");
+  if (next) {
+    state.channel = next;
+    state.index = 0;
+  }
+}
+
+function openVideo(v, preferred = v?.category) {
+  if (!v || locked()) return;
+  let channel = preferred;
+  if (!channelVisible(channel) || !channelVideos(channel).some((x) => x.id === v.id)) {
+    channel = [v.category, ...orderedChannels()].find((id) => channelVisible(id) && channelVideos(id).some((x) => x.id === v.id));
+  }
+  if (!channel) return;
+  state.channel = channel;
+  state.index = channelVideos(channel).findIndex((x) => x.id === v.id);
+  renderAll();
 }
 
 function recentLabel() {
@@ -61,6 +153,10 @@ function torontoTime(iso) {
 
 function current() {
   const list = channelVideos();
+  if (state.channel !== "favoris" && list.length < 3) {
+    // A channel hidden for having fewer than three videos must not expose its remaining videos.
+    if (state.data) return null;
+  }
   if (!list.length) return null;
   if (state.index >= list.length) state.index = 0;
   if (state.index < 0) state.index = list.length - 1;
@@ -99,7 +195,7 @@ function stopAuto() {
 
 function startAuto(video) {
   stopAuto();
-  if (!state.auto || !video) return;
+  if (!state.auto || !video || locked()) return;
   const seconds = video.duration_s && video.duration_s > 0 ? Math.min(Math.max(video.duration_s + 3, 8), 240) : DEFAULT_SECONDS;
   state.remaining = seconds;
   $("autonext").hidden = false;
@@ -109,7 +205,7 @@ function startAuto(video) {
     if (state.remaining < 0) state.remaining = 0;
     $("countdownText").textContent = t("countdown", { s: state.remaining });
   }, 1000);
-  state.timer = setTimeout(() => { stopAuto(); step(1); }, seconds * 1000);
+  state.timer = setTimeout(() => { stopAuto(); autoNext(); }, seconds * 1000);
 }
 
 function setOfflineBanner() {
@@ -119,12 +215,14 @@ function setOfflineBanner() {
   el.textContent = t("offline") + " " + t("offlineHint");
 }
 
+let embedGeneration = 0;
 async function renderEmbed(video) {
+  const generation = ++embedGeneration;
   const box = $("embed");
   const msg = $("stageMsg");
   box.replaceChildren();
   msg.hidden = true;
-  if (!video) return;
+  if (!video || locked()) return;
   if (!navigator.onLine) {
     msg.hidden = false;
     msg.textContent = t("offline");
@@ -143,17 +241,19 @@ async function renderEmbed(video) {
   box.appendChild(bq);
   try {
     const twttr = await loadWidgets();
-    if (current()?.id !== video.id) return;
+    if (generation !== embedGeneration || locked()) return;
     try { await twttr.widgets.load(box); } catch { /* X peut signaler une erreur interne même si l’iframe est là */ }
     let iframe = box.querySelector("iframe");
     for (let i = 0; i < 16 && !iframe; i++) {
       await new Promise((r) => setTimeout(r, 250));
+      if (generation !== embedGeneration || locked()) return;
       iframe = box.querySelector("iframe");
     }
-    if (current()?.id !== video.id) return;
+    if (generation !== embedGeneration || locked()) return;
     if (!iframe) throw new Error("no iframe");
     msg.hidden = true;
   } catch {
+    if (generation !== embedGeneration || locked()) return;
     msg.hidden = false;
     msg.textContent = navigator.onLine ? t("embedFail") : t("offline");
   }
@@ -161,11 +261,15 @@ async function renderEmbed(video) {
 
 function renderDaily() {
   const daily = state.data.daily;
-  if (daily && !byId(daily.id)) {
-    const fallback = videos().find((x) => x.kid_safe === true);
-    if (fallback) daily.id = fallback.id;
+  const eligible = orderedChannels()
+    .filter((id) => id !== "favoris" && id !== "recent")
+    .flatMap((id) => channelVideos(id))
+    .filter((v) => v.kid_safe === true && v.logged_out_play?.ok !== false)
+    .sort(compareApp);
+  let v = daily && byId(daily.id);
+  if (!v || !eligible.some((x) => x.id === v.id)) {
+    v = eligible[0] || null;
   }
-  const v = daily && byId(daily.id);
   const root = $("daily");
   if (!v) { root.hidden = true; return; }
   root.hidden = false;
@@ -188,6 +292,8 @@ function renderDaily() {
   credit.className = "daily-credit";
   credit.textContent = t("credit") + " @" + v.author_handle;
   text.append(k, h, date, credit);
+  const dailyBadge = extras?.badge(v);
+  if (dailyBadge) k.append(" ", dailyBadge);
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "daily-watch";
@@ -195,10 +301,7 @@ function renderDaily() {
   btn.textContent = t("dailyWatch");
   btn.addEventListener("click", () => {
     pushView();
-    state.channel = v.category;
-    const list = channelVideos();
-    state.index = Math.max(0, list.findIndex((x) => x.id === v.id));
-    renderAll();
+    openVideo(v, v.category);
     $("stage").focus({ preventScroll: true });
     $("stage").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
@@ -209,7 +312,7 @@ function renderDaily() {
 function renderChannels() {
   const root = $("channels");
   root.replaceChildren();
-  const ids = ["chats", "recent", "animaux", "cinema", "absurde", "favoris"];
+  const ids = orderedChannels();
   for (const id of ids) {
     const b = document.createElement("button");
     b.type = "button";
@@ -272,6 +375,8 @@ function renderPlaylist() {
     const c = document.createElement("span");
     c.className = "c";
     c.textContent = "@" + v.author_handle + " · " + (i + 1);
+    const badge = extras?.badge(v);
+    if (badge) title.prepend(badge, " ");
     b.append(title, c);
     b.addEventListener("click", () => { pushView(); state.index = i; renderAll(); document.querySelector('#playlist button[data-id="' + v.id + '"]')?.focus({ preventScroll: true }); });
     li.append(b);
@@ -310,6 +415,8 @@ function renderMeta() {
   pos.id = "position";
   const list = channelVideos();
   pos.textContent = t("position", { i: state.index + 1, n: list.length });
+  const badge = extras?.badge(v);
+  if (badge) h.prepend(badge, " ");
   meta.append(h, p, pos);
   const loved = state.favorites.includes(v.id);
   fav.setAttribute("aria-pressed", loved ? "true" : "false");
@@ -318,6 +425,17 @@ function renderMeta() {
 }
 
 function renderAll() {
+  if (locked()) {
+    renderDaily();
+    renderChannels();
+    renderPlaylist();
+    renderMeta();
+    renderEmbed(null);
+    extras?.render();
+    setOfflineBanner();
+    return;
+  }
+  normalizeChannel();
   renderDaily();
   renderChannels();
   renderPlaylist();
@@ -326,9 +444,11 @@ function renderAll() {
   renderEmbed(v);
   startAuto(v);
   setOfflineBanner();
+  extras?.render();
 }
 
 function step(dir) {
+  if (locked()) return;
   const list = channelVideos();
   if (!list.length) return;
   pushView();
@@ -337,16 +457,62 @@ function step(dir) {
   navigator.vibrate?.(10);
 }
 
+function autoNext() {
+  if (locked()) return;
+  const cur = current();
+  const list = channelVideos();
+  const choices = list.filter((v) => v.id !== cur?.id);
+  const next = weightedPick(choices);
+  if (!next) return;
+  pushView();
+  state.index = list.findIndex((v) => v.id === next.id);
+  renderAll();
+}
+
+function surprise() {
+  if (locked()) return;
+  const next = weightedPick(surprisePool());
+  if (!next) return;
+  pushView();
+  openVideo(next, next.category);
+  navigator.vibrate?.(10);
+  $("surpriseBtn").focus({ preventScroll: true });
+}
+
 function toggleFav() {
   const v = current();
-  if (!v) return;
+  if (!v || locked()) return;
   if (state.favorites.includes(v.id)) state.favorites = state.favorites.filter((id) => id !== v.id);
   else state.favorites = [v.id, ...state.favorites];
   saveFavs();
   navigator.vibrate?.(10);
+  refreshPreservingCurrent(v);
+}
+
+function refreshPreservingCurrent(v = current()) {
+  const previousId = v?.id;
+  if (v) {
+    const idx = channelVideos().findIndex((x) => x.id === v.id);
+    if (idx >= 0) state.index = idx;
+  }
+  normalizeChannel();
+  if (!current() || current()?.id !== previousId) {
+    renderAll();
+    return;
+  }
+  renderDaily();
   renderChannels();
   renderPlaylist();
   renderMeta();
+  extras?.render();
+}
+
+function afterHide(index) {
+  const before = state.channel;
+  normalizeChannel();
+  const list = channelVideos();
+  state.index = before !== state.channel || !list.length ? 0 : Math.min(index, list.length - 1);
+  renderAll();
 }
 
 function bindSwipe() {
@@ -375,7 +541,7 @@ function bindSwipe() {
 const viewHistory = [];
 
 function snapshotView() {
-  return { channel: state.channel, index: state.index };
+  return { channel: state.channel, index: state.index, id: current()?.id || null };
 }
 
 function pushView() {
@@ -387,9 +553,10 @@ function pushView() {
 }
 
 function focusables() {
-  const dlg = $("aboutDlg");
-  const root = dlg.open ? dlg : document;
-  return [...root.querySelectorAll("button:not([disabled]), a[href]")].filter((el) => {
+  const dialogs = [...document.querySelectorAll("dialog[open]")];
+  const dlg = dialogs[dialogs.length - 1];
+  const root = dlg || document;
+  return [...root.querySelectorAll("button:not([disabled]), a[href], input:not([disabled])")].filter((el) => {
     if (el.closest("[hidden]")) return false;
     if (el.classList.contains("skip") && document.activeElement !== el) return false;
     const r = el.getBoundingClientRect();
@@ -406,6 +573,20 @@ function moveFocus(dir) {
     items[0].focus({ preventScroll: true });
     items[0].scrollIntoView({ block: "nearest", inline: "nearest" });
     return;
+  }
+  // Keep horizontal remote navigation consistent within each control row.
+  if ((dir === "left" || dir === "right") && cur.parentElement && ["controls", "extraActions"].includes(cur.parentElement.id)) {
+    const row = [...cur.parentElement.children].filter((el) => items.includes(el));
+    const next = row[row.indexOf(cur) + (dir === "right" ? 1 : -1)];
+    if (next) {
+      const from = cur.getBoundingClientRect();
+      const to = next.getBoundingClientRect();
+      if (Math.abs((from.top + from.height / 2) - (to.top + to.height / 2)) < 12) {
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: "nearest", inline: "nearest" });
+        return;
+      }
+    }
   }
   const a = cur.getBoundingClientRect();
   const ax = a.left + a.width / 2;
@@ -432,12 +613,22 @@ function moveFocus(dir) {
 }
 
 function goBack() {
+  if (extras?.goBack()) return;
   const dlg = $("aboutDlg");
   if (dlg.open) { dlg.close(); $("aboutBtn").focus({ preventScroll: true }); return; }
   if (fsElement()) { exitFs(); return; }
   if (Date.now() - fsExitedAt < 500) return;
   const prev = viewHistory.pop();
   if (!prev) return;
+  const v = prev.id && byId(prev.id);
+  if (v && available(v)) {
+    openVideo(v, prev.channel);
+    return;
+  }
+  if (prev.id) {
+    goBack();
+    return;
+  }
   state.channel = prev.channel;
   state.index = prev.index;
   renderAll();
@@ -445,6 +636,26 @@ function goBack() {
 
 function bindKeys() {
   document.addEventListener("keydown", (e) => {
+    if (locked() && (e.key === "Escape" || e.key === "BrowserBack" || e.keyCode === 10009)) {
+      e.preventDefault();
+      return;
+    }
+    const input = e.target instanceof Element && e.target.closest("input, textarea");
+    if (input && (e.key === "Escape" || e.keyCode === 10009 || e.key === "BrowserBack")) {
+      e.preventDefault();
+      goBack();
+      return;
+    }
+    if (input && document.body.classList.contains("key-nav") && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      moveFocus({ ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" }[e.key]);
+      return;
+    }
+    if (input && ["ArrowUp", "ArrowDown"].includes(e.key)) {
+      e.preventDefault();
+      moveFocus(e.key === "ArrowUp" ? "up" : "down");
+      return;
+    }
     const back = e.key === "Escape" || e.key === "Backspace" || e.key === "BrowserBack" || e.keyCode === 10009;
     if (back) {
       if (e.target instanceof Element && e.target.closest("input, textarea")) return;
@@ -469,6 +680,7 @@ function bindKeys() {
 }
 
 function toggleAuto() {
+  if (locked()) return;
   state.auto = !state.auto;
   localStorage.setItem(AUTO_KEY, state.auto ? "1" : "0");
   $("autoBtn").setAttribute("aria-pressed", state.auto ? "true" : "false");
@@ -501,7 +713,7 @@ function showFsControls() {
   clearTimeout(fsTimer);
   fsTimer = setTimeout(() => {
     if (!isAppFullscreen()) return;
-    if ($("aboutDlg").open) { showFsControls(); return; }
+    if ([...document.querySelectorAll("dialog[open]")].length) { showFsControls(); return; }
     document.body.classList.add("fs-idle");
   }, 3000);
 }
@@ -680,6 +892,27 @@ async function main() {
   state.strings = strings;
   state.data = data;
   state.favorites = loadFavs();
+  loadVotes();
+  extras = createExtras({
+    t, state, current: () => current(),
+    saveVotes, loadVotes,
+    canSurprise: () => surprisePool().length > 0,
+    refreshPreservingCurrent,
+    afterHide, openVideo,
+    stopPlayback() {
+      extrasSaveCurrent();
+      stopAuto();
+      renderEmbed(null);
+    },
+    resumePlayback() {
+      const cur = currentIdBeforeLock;
+      const v = cur && byId(cur);
+      if (v && available(v) && channelVideos().some((x) => x.id === v.id)) {
+        state.index = channelVideos().findIndex((x) => x.id === v.id);
+      }
+      renderAll();
+    }
+  });
   state.auto = localStorage.getItem(AUTO_KEY) === "1";
   applyStatic();
   $("autoBtn").setAttribute("aria-pressed", state.auto ? "true" : "false");
@@ -690,12 +923,14 @@ async function main() {
   $("fsBtn").addEventListener("click", toggleFs);
   $("cancelAuto").addEventListener("click", () => { state.auto = false; localStorage.setItem(AUTO_KEY, "0"); $("autoBtn").setAttribute("aria-pressed", "false"); stopAuto(); });
   $("aboutBtn").addEventListener("click", () => $("aboutDlg").showModal());
+  $("surpriseBtn").addEventListener("click", surprise);
   window.addEventListener("online", () => { setOfflineBanner(); renderEmbed(current()); });
   window.addEventListener("offline", () => { setOfflineBanner(); renderEmbed(current()); });
   bindSwipe();
   bindKeys();
   bindFit();
   bindFullscreen();
+  extras.start();
   renderAll();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
@@ -723,6 +958,7 @@ if ("serviceWorker" in navigator) {
       sessionStorage.setItem("tv-ia-sw-reload", String(now));
     } catch { /* storage unavailable: the in-page guard still applies */ }
     reloadingForUpdate = true;
+    extras?.beforeUpdateReload();
     location.reload();
   });
 }

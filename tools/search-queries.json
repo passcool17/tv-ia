@@ -1,0 +1,41 @@
+{
+  "en": [
+    "funny AI cats",
+    "AI cat meme",
+    "cats acting human",
+    "slapstick cat AI",
+    "cats wearing clothes",
+    "funny AI animal videos"
+  ],
+  "fr": [
+    "chats IA drôles",
+    "mème chat IA",
+    "chats qui agissent comme des humains",
+    "chat IA comédie burlesque",
+    "chats habillés IA",
+    "vidéos IA animaux drôles"
+  ],
+  "channels": {
+    "bebes": [
+      "funny AI baby animals",
+      "bébés animaux IA drôles"
+    ],
+    "espace": [
+      "funny AI astronaut",
+      "astronaute IA drôle"
+    ],
+    "musique": [
+      "funny AI dancing animals",
+      "AI cat music",
+      "animaux IA qui dansent"
+    ],
+    "cinema": [
+      "funny AI short film",
+      "court métrage IA drôle"
+    ],
+    "absurde": [
+      "absurd funny AI video",
+      "vidéo IA absurde drôle"
+    ]
+  }
+}

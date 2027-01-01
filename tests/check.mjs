@@ -3,7 +3,8 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
 
-const root = '/workspace/apps/tv-ia';
+import { fileURLToPath } from 'url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = process.argv[2] || 'http://127.0.0.1:8901/';
 let fail = 0, n = 0;
 function ok(cond, msg) { n++; if (!cond) { fail++; console.log('FAIL', msg); } else console.log('PASS', msg); }

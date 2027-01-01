@@ -6,6 +6,7 @@
 //   node tools/refresh.mjs dump.json --since 8h --check
 //   node tools/refresh.mjs dump.json --since 24h --check --dry-run
 import fs from 'fs';
+import { heuristicFunny, isMusicContent, funnyScore, compareRefresh } from '../js/ranking.js';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
@@ -17,6 +18,12 @@ const dumpPath = args.find((a) => !a.startsWith('--'));
 const sinceArg = args.includes('--since') ? args[args.indexOf('--since') + 1] : null;
 const doCheck = args.includes('--check');
 const dry = args.includes('--dry-run');
+
+if (args.includes('--print-queries')) {
+  const queries = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'search-queries.json'), 'utf8'));
+  console.log(JSON.stringify(queries, null, 2));
+  process.exit(0);
+}
 
 if (!dumpPath) {
   console.error('Usage: node tools/refresh.mjs <dump.json> [--since 8h|24h] [--check] [--dry-run]');
@@ -66,6 +73,9 @@ function loadDump(file) {
         created_at: p.created_at || null,
         lang: p.lang || null,
         sensitive: !!p.possibly_sensitive,
+        reviewedAI: typeof d.reviewedAI === 'string' ? d.reviewedAI : '',
+        funnyOverride: p.funnyOverride,
+        category: CATEGORIES.includes(p.category) ? p.category : CATEGORIES.includes(d.category) ? d.category : null,
         dino: isDinosaur(
           p.text, p.note_tweet?.text, p.alt, p.alt_text,
           u.name, u.username, u.description,
@@ -83,8 +93,18 @@ function loadDump(file) {
   return posts;
 }
 
+const CATEGORIES = ['chats', 'animaux', 'bebes', 'cinema', 'espace', 'absurde', 'musique'];
+const INITIAL_ADDED_AT = '2027-01-01T10:15:15-05:00';
+const words = (pattern) => new RegExp('(?<![\\p{L}\\p{N}])(?:' + pattern + ')(?![\\p{L}\\p{N}])', 'iu');
+const BABY = words('baby (?:animals?|elephants?|pandas?|bunn(?:y|ies)|penguins?|otters?|fox(?:es)?|bears?|lions?|dogs?|seals?|dragons?)|pupp(?:y|ies)|pups|cubs?|ducklings?|lambs?|chicks|piglets?|fawns?|baby animals|bébés? animaux|chiots?|canetons?|oursons?|lionceaux?');
+const SPACE = words('space|outer space|astronauts?|galax(?:y|ies)|planets?|saturn|jupiter|mars|moon|lunar|nebula|interstellar|espace|astronaute|astronautes|galaxie|planètes?|lune|lunaire|saturne');
+const MUSIC = words('danc(?:e|es|ed|ing|er|ers)|music|musical|singing|songs?|concert|orchestra|piano|guitar|disco|drums?|band|dans(?:e|es|er|ent|ant)|musique|chant|chante|chanter|orchestre');
+
 function guessCategory(text) {
   const t = text.toLowerCase();
+  if (BABY.test(t)) return 'bebes';
+  if (SPACE.test(t)) return 'espace';
+  if (MUSIC.test(t)) return 'musique';
   if (/\b(cat|cats|kitten|chat|chats|chaton)\b/.test(t)) return 'chats';
   if (/\b(dog|puppy|frog|bear|animal|animals|panda|otter|bunny)\b/.test(t)) return 'animaux';
   if (/trailer|film|cinema|short film/.test(t)) return 'cinema';
@@ -114,6 +134,14 @@ const removedExisting = data.videos.filter((v) =>
     }
   }
 }
+for (const v of data.videos) if (!v.addedAt) v.addedAt = INITIAL_ADDED_AT;
+data.channels ||= [];
+for (const id of ['bebes', 'espace', 'musique']) {
+  if (!data.channels.some((c) => c.id === id)) {
+    data.channels.push({ id, order: Math.max(0, ...data.channels.map((c) => c.order || 0)) + 1 });
+  }
+}
+const refreshTime = new Date().toISOString();
 const known = new Map(data.videos.map((v) => [v.id, v]));
 const incoming = incomingPosts;
 const added = [];
@@ -124,30 +152,49 @@ for (const p of incoming) {
   if (isSuggestive(p.text, p.name, p.handle)) { skipped.push([p.id, 'suggestive-text']); continue; }
   if (p.sensitive || BAD.test(p.text) || BAD.test(p.name)) { skipped.push([p.id, 'unsafe-text']); continue; }
   if (p.lang && !['en', 'fr', 'zxx', 'und', 'qme', 'qht'].includes(p.lang)) { skipped.push([p.id, 'lang ' + p.lang]); continue; }
-  if (!AI.test(p.text) && !AI.test(p.name)) { skipped.push([p.id, 'not-clearly-ai']); continue; }
+  if (!AI.test(p.text) && !AI.test(p.name) && !p.reviewedAI) { skipped.push([p.id, 'not-clearly-ai']); continue; }
   const v = {
     id: p.id,
     url: 'https://x.com/' + p.handle + '/status/' + p.id,
     author_handle: p.handle,
     author_name: p.name,
     text: p.text.slice(0, 140),
-    category: guessCategory(p.text),
+    category: p.category || guessCategory(p.text),
     likes: p.likes,
     views: p.views,
     duration_s: p.duration_s,
     created_at: p.created_at,
     added: new Date().toISOString().slice(0, 10),
+    addedAt: refreshTime,
     lang: p.lang,
     kid_safe: false,
     needs_review: true,
-    ai_evidence: 'Ajout automatique : mention IA dans le texte. Revue enfant à faire avant publication.',
+    ai_evidence: p.reviewedAI || 'Ajout automatique : mention IA dans le texte. Revue enfant à faire avant publication.',
+    funny: heuristicFunny(p.text),
+    funnySource: 'heuristic',
+    music: isMusicContent(p.text),
   };
+  if (typeof p.funnyOverride === 'number' && Number.isFinite(p.funnyOverride)) {
+    v.funnyOverride = Math.max(0, Math.min(10, p.funnyOverride));
+  }
   known.set(p.id, v);
   data.videos.push(v);
   added.push(v.id);
 }
 
-function score(v) { return (v.likes || 0) * 10 + (v.views || 0); }
+for (const v of data.videos) {
+  if (v.funnySource === 'manual' && typeof v.funny === 'number') {
+    // Manual review score is preserved across refreshes.
+  } else if (typeof v.funny !== 'number' || v.funnySource === 'heuristic') {
+    v.funny = heuristicFunny([v.text, v.alt, v.alt_text, ...(v.hashtags || []).map((h) => '#' + h)].filter(Boolean).join(' '));
+    v.funnySource = 'heuristic';
+  }
+  if (typeof v.funnyOverride === 'number' && Number.isFinite(v.funnyOverride)) {
+    v.funnyOverride = Math.max(0, Math.min(10, v.funnyOverride));
+  }
+  if (typeof v.music !== 'boolean') v.music = isMusicContent(v.text, (v.hashtags || []).map((h) => '#' + h));
+}
+data.videos.sort(compareRefresh);
 
 function inWindow(v, hours, now) {
   if (!v.created_at) return false;
@@ -165,7 +212,7 @@ if (sinceArg) {
 if (windowHours) {
   const eligible = (hours) => data.videos
     .filter((v) => v.kid_safe === true && v.logged_out_play?.ok !== false && inWindow(v, hours, now))
-    .sort((a, b) => score(b) - score(a));
+    .sort(compareRefresh);
   let hours = windowHours;
   let list = eligible(hours);
   let fallback = false;
@@ -184,11 +231,13 @@ if (windowHours) {
 }
 
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-const safe = data.videos.filter((v) => v.kid_safe === true && v.logged_out_play?.ok !== false);
-const postedToday = safe.filter((v) => v.created_at && new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(v.created_at)) === today);
-const pool = postedToday.length ? postedToday : safe;
-pool.sort((a, b) => score(b) - score(a));
-if (pool[0]) data.daily = { date: today, id: pool[0].id, reason: 'Meilleur score parmi les vidéos sûres' + (postedToday.length ? ' publiées aujourd’hui.' : ' déjà retenues.') };
+function chooseDaily() {
+  const safe = data.videos.filter((v) => v.kid_safe === true && v.logged_out_play?.ok !== false);
+  safe.sort(compareRefresh);
+  if (safe[0]) data.daily = { date: today, id: safe[0].id, reason: 'Vidéo la plus drôle parmi les vidéos sûres (note ' + funnyScore(safe[0]) + '/10).' };
+  else data.daily = null;
+}
+chooseDaily();
 
 data.updated = today;
 
@@ -209,6 +258,8 @@ if (doCheck && added.length) {
   }
   fs.rmSync(tmp, { force: true });
 }
+
+chooseDaily();
 
 if (!dry) fs.writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
 console.log(JSON.stringify({

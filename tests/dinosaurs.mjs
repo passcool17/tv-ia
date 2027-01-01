@@ -43,6 +43,7 @@ cases.push(
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'tv-ia-dino-'));
 try{
  fs.mkdirSync(path.join(tmp,'tools')); fs.mkdirSync(path.join(tmp,'data'));
+ fs.mkdirSync(path.join(tmp,'js'),{recursive:true}); fs.copyFileSync(path.join(root,'js','ranking.js'),path.join(tmp,'js','ranking.js'));
  fs.writeFileSync(path.join(tmp,'tools/refresh.mjs'),source('tools/refresh.mjs'));
  const fixture=structuredClone(data);
  const existing={...structuredClone(data.videos[0]),id:'810001',text:'Made with AI. Dinosaur dance',category:'animaux'};

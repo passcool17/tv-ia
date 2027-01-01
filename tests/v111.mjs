@@ -19,6 +19,8 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tv-ia-v111-'));
 try {
   fs.mkdirSync(path.join(tmp, 'tools'));
   fs.mkdirSync(path.join(tmp, 'data'));
+  fs.mkdirSync(path.join(tmp, 'js'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'js', 'ranking.js'), path.join(tmp, 'js', 'ranking.js'));
   let script = fs.readFileSync(path.join(root, 'tools/refresh.mjs'), 'utf8');
   if (prove) script = script.replace(/const isSuggestive = .*;/, 'const isSuggestive = () => false;');
   fs.writeFileSync(path.join(tmp, 'tools/refresh.mjs'), script);

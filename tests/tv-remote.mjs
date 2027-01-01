@@ -75,7 +75,7 @@ const overflow = await page.evaluate(() => document.documentElement.scrollWidth 
 ok(overflow <= 1, 'pas de débordement horizontal à 1920x1080');
 
 await page.locator('#favBtn').focus();
-await page.screenshot({ path: '/workspace/qa/tv-ia/2027-01-01-tv/remote-1920x1080.png' });
+await page.screenshot({ path: '/workspace/qa/tv-ia/2027-01-01-v120/remote-1920x1080.png' });
 await browser.close();
 console.log(passed + '/' + (passed + failed) + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

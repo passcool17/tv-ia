@@ -2,10 +2,10 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.1.3, prototype publié. La 1.1.1 a été testée par le Testeur QA (réussie avec réserves) ; la 1.1.3 attend sa vérification.
+État : version 1.2.0, prototype. La 1.1.3 a été testée par le Testeur QA (réussie) ; la 1.2.0 attend sa vérification.
 
 ## Fonctions
-- Chaîne « Chats drôles » en premier, puis « Dernières 24 h » (ou « Dernières 8 h »), Animaux, Cinéma, Absurde, Favoris.
+- Chaîne « Chats drôles » en premier, puis « Dernières 24 h » (ou « Dernières 8 h »), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
 - Carte « Vidéo du jour » avec la date.
 - Lecteur : post X original via l’intégration officielle (`blockquote.twitter-tweet` + `https://platform.twitter.com/widgets.js`). Aucune vidéo n’est téléchargée ni réhébergée.
 - Crédit @auteur et lien vers le post sur chaque vidéo.
@@ -17,7 +17,7 @@ Dépôt : https://github.com/passcool17/tv-ia
 
 ## Données
 `data/videos.json` : liste choisie à la main à partir de recherches publiques sur X, le 1er janvier 2027.
-Chaque vidéo a : id, url, author_handle, author_name, text, category, likes, views, duration_s, created_at, added, kid_safe, logged_out_play.
+Chaque vidéo a : id, url, author_handle, author_name, text, category, likes, views, duration_s, created_at, added, addedAt, funny, kid_safe, logged_out_play.
 Bloc `daily` : vidéo du jour.
 Bloc `recent` : `updatedAt`, `windowHours` (8 ou 24), `ids`.
 
@@ -26,6 +26,8 @@ Critères : vidéo native, clairement faite par IA, bon engagement, anglais, fra
 ## Règles permanentes
 - **Aucun dinosaure, jamais.** Aucune vidéo de dinosaures dans TV IA : ni dans les chaînes, ni dans la vidéo du jour, ni dans les vidéos récentes, ni dans les favoris. Le script de rafraîchissement rejette ces vidéos d’après la légende, l’auteur, le texte alternatif et les mots-dièse, en français et en anglais. La revue manuelle doit aussi écarter une vidéo qui montre un dinosaure sans le mentionner dans son texte.
 
+- **Priorité aux vidéos drôles.** Toutes les chaînes privilégient les gags et les animaux dans des situations humaines. Les chansons convenables restent permises, mais elles sont généralement classées plus bas.
+
 ## Crédits
 Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. La lecture se fait dans le lecteur de X.
 
@@ -33,6 +35,16 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
+### 1.2.0 — 1er janvier 2027
+- Votes « J’aime » et « J’aime moins », gardés uniquement dans le navigateur. Les catégories aimées passent en premier. Une vidéo masquée peut être rétablie avec « Annuler » ou dans « Vidéos masquées ». Le script de rafraîchissement n’a pas accès à ces votes.
+- Temps d’écran : 30 minutes par défaut, ou désactivé, 15, 30, 45 ou 60 minutes. Le temps compte seulement quand une vidéo est visible et se remet à zéro à minuit local. L’écran de pause et les réglages demandent le NIP parental, choisi dans l’appli à la première ouverture des réglages. Seuls un sel aléatoire et une empreinte SHA-256 sont enregistrés.
+- Si aucun NIP n’a été créé avant la première pause, l’écran de pause demande d’en créer un : le parent devrait donc créer le NIP avant de confier l’appareil.
+- Bouton « Surprise », partage du post X original (ou copie du lien), badge « Nouveau » pour les vidéos ajoutées depuis la dernière visite.
+- Nouvelles chaînes : Bébés animaux, Espace, Musique & danse. Toute chaîne de moins de 3 vidéos est masquée, sauf Favoris, qui explique comment ajouter une vidéo.
+- Classement par note comique (funny, de 0 à 10). Vidéo du jour : la vidéo sûre la plus drôle. « Surprise » et « Auto-suivant » tirent au sort en favorisant les vidéos les plus drôles ; Précédente et Suivante suivent l’ordre de la liste. Les votes locaux réorganisent ensuite l’affichage.
+- Cache hors ligne : tv-ia-1.2.0.
+- Tests : node tests/v120.mjs [URL] et node tests/ranking.mjs [URL]. Les deux acceptent --prove-fail pour rejouer la 1.1.3.
+
 ### 1.1.3 — 1er janvier 2027
 - Téléphone en portrait (480 px ou moins) : lecteur en premier, petit en-tête, chaînes en bande horizontale, vidéo du jour sur une ligne sous le lecteur et commandes fixées en bas.
 - Cache hors ligne : tv-ia-1.1.3.

@@ -73,10 +73,23 @@ const browser = await chromium.launch({ executablePath:'/usr/bin/google-chrome',
 async function rendered(p) {
   await p.waitForSelector('#playlist button', { timeout:10000 }).catch(() => {});
   return p.evaluate(() => ({
-    title: document.querySelector('#nowTitle')?.textContent || '',
+    title: (() => {
+      const h = document.querySelector('#nowTitle')?.cloneNode(true);
+      if (!h) return '';
+      for (const badge of h.querySelectorAll('.new-badge')) {
+        if (badge.nextSibling?.nodeType === Node.TEXT_NODE && badge.nextSibling.textContent === ' ') badge.nextSibling.remove();
+        badge.remove();
+      }
+      return h.textContent;
+    })(),
     removed: !!document.querySelector('#playlist button[data-id="900000000000000001"]'),
     count: document.querySelectorAll('#playlist button').length
   })).catch(() => ({title:'', removed:false, count:0}));
+}
+function execGitFiles() {
+  const r = spawnSync('git', ['-C', root, 'ls-tree', '-r', '--name-only', '587c833'], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(String(r.stderr));
+  return r.stdout.trim().split('\n');
 }
 const show = s => JSON.stringify(s);
 
@@ -87,8 +100,11 @@ try {
     { name:'données seules', bump:false, previous:false }
   ];
   for (const sc of scenarios) {
+    const previousFiles = sc.previous
+      ? new Set(execGitFiles())
+      : null;
     const initialFiles = sc.previous
-      ? Object.fromEntries(Object.keys(candidate).map(f => [f, oldFile(f)]))
+      ? Object.fromEntries(Object.keys(candidate).filter(f => previousFiles.has(f)).map(f => [f, oldFile(f)]))
       : candidate;
     deployed = withMarker(initialFiles, 'Ancienne vidéo de test', sc.bump && !sc.previous ? 'test-old' : null);
     const ctx = await browser.newContext({ viewport:{width:1280,height:800} });
