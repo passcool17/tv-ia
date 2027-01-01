@@ -42,18 +42,102 @@ export function funnyScore(v) {
 export const engagement = (v) => (v.likes || 0) * 10 + (v.views || 0);
 const dateOf = (v) => Date.parse(v.created_at || v.addedAt || '') || 0;
 
-export function isFeaturedAuthor(v) {
-  return String(v?.author_handle || '').replace(/^@/, '').toLowerCase() === 'viramimoza';
+const PRIORITY_AUTHORS = ['viramimoza', 'kedivekokteyl', 'u_kiyonma'];
+
+const normalizeStyle = (value) => String(value || '').normalize('NFKC')
+  .replace(/([\p{Ll}])(\p{Lu})/gu, '$1 $2')
+  .replace(/ı/g, 'i').normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC').toLowerCase();
+
+let styleProfile = {"threshold": 7, "keywords": {"cat": ["cat", "cats", "kitten", "kittens", "kitty", "chat", "chats", "chaton", "chatons", "minou", "minous", "kedi", "kediler", "kedisi", "kedicik", "gato", "gatos", "gata", "gatto", "gatti", "katze", "katzen", "猫", "ねこ", "ネコ", "고양이", "猫咪", "貓", "🐱", "🐈", "😸"], "activity": ["cook", "cooks", "cooking", "cooked", "cuisine", "cuisiner", "cuisinent", "cuisinière", "kitchen", "meal", "meals", "dinner", "lunch", "breakfast", "food", "eating", "eats", "eat", "noodle", "noodles", "ramen", "fish", "seafood", "cake", "dessert", "snack", "chef", "yemek", "yemekler", "mutfak", "aşçı", "料理", "ご飯", "食べる", "ラーメン", "repas", "manger", "mange", "mangent", "souper", "dîner", "déjeuner", "nouilles", "poisson", "gâteau", "gâteaux", "comer", "cocina", "cocinar", "cocina", "comida", "kochen", "kocht", "cleaning", "clean", "cleans", "laundry", "ménage", "nettoie", "nettoient", "nettoyage", "scooter", "driving", "drives", "car", "voiture", "family", "famille", "costume", "disguise", "wearing", "habillé", "habillés", "déguisé", "déguisés", "acting human", "ドタバタ", "掃除", "家族", "做饭"], "comedy": ["funny", "comedy", "hilarious", "meme", "memes", "drôle", "drôles", "marrant", "rigolo", "comédie", "komik", "面白い", "愉快", "笑", "かわいい", "gracioso", "divertido", "divertidos", "lustige", "搞笑", "😂", "🤣", "😹"], "ai": ["ai", "ia", "aivideo", "aicat", "aicats", "yapay zeka", "生成ai", "ai動画", "人工知能", "grok", "veo", "sora", "kling", "seedance", "higgsfield", "inteligencia artificial", "人工知能", "ki katze", "ki katzen"]}, "picks": [{"handle": "MoonIQ09"}, {"handle": "g55628830"}, {"handle": "Anmanrgbz"}, {"handle": "tanuki_nikomi"}, {"handle": "BallerToy1327"}, {"handle": "3sunces"}, {"handle": "NadeemJuttkojh"}, {"handle": "commence_vie"}, {"handle": "Catkingdomyfsr"}, {"handle": "Alexisqueetnbb"}, {"handle": "xAIworlds"}, {"handle": "PHILIP08815236"}]};
+let compiledStyle = null;
+
+export function setReferenceProfile(profile) {
+  styleProfile = profile && profile.keywords ? profile : {"threshold": 7, "keywords": {"cat": ["cat", "cats", "kitten", "kittens", "kitty", "chat", "chats", "chaton", "chatons", "minou", "minous", "kedi", "kediler", "kedisi", "kedicik", "gato", "gatos", "gata", "gatto", "gatti", "katze", "katzen", "猫", "ねこ", "ネコ", "고양이", "猫咪", "貓", "🐱", "🐈", "😸"], "activity": ["cook", "cooks", "cooking", "cooked", "cuisine", "cuisiner", "cuisinent", "cuisinière", "kitchen", "meal", "meals", "dinner", "lunch", "breakfast", "food", "eating", "eats", "eat", "noodle", "noodles", "ramen", "fish", "seafood", "cake", "dessert", "snack", "chef", "yemek", "yemekler", "mutfak", "aşçı", "料理", "ご飯", "食べる", "ラーメン", "repas", "manger", "mange", "mangent", "souper", "dîner", "déjeuner", "nouilles", "poisson", "gâteau", "gâteaux", "comer", "cocina", "cocinar", "cocina", "comida", "kochen", "kocht", "cleaning", "clean", "cleans", "laundry", "ménage", "nettoie", "nettoient", "nettoyage", "scooter", "driving", "drives", "car", "voiture", "family", "famille", "costume", "disguise", "wearing", "habillé", "habillés", "déguisé", "déguisés", "acting human", "ドタバタ", "掃除", "家族", "做饭"], "comedy": ["funny", "comedy", "hilarious", "meme", "memes", "drôle", "drôles", "marrant", "rigolo", "comédie", "komik", "面白い", "愉快", "笑", "かわいい", "gracioso", "divertido", "divertidos", "lustige", "搞笑", "😂", "🤣", "😹"], "ai": ["ai", "ia", "aivideo", "aicat", "aicats", "yapay zeka", "生成ai", "ai動画", "人工知能", "grok", "veo", "sora", "kling", "seedance", "higgsfield", "inteligencia artificial", "人工知能", "ki katze", "ki katzen"]}, "picks": [{"handle": "MoonIQ09"}, {"handle": "g55628830"}, {"handle": "Anmanrgbz"}, {"handle": "tanuki_nikomi"}, {"handle": "BallerToy1327"}, {"handle": "3sunces"}, {"handle": "NadeemJuttkojh"}, {"handle": "commence_vie"}, {"handle": "Catkingdomyfsr"}, {"handle": "Alexisqueetnbb"}, {"handle": "xAIworlds"}, {"handle": "PHILIP08815236"}]};
+  compiledStyle = null;
 }
+
+function getStyle() {
+  if (!compiledStyle) {
+    compiledStyle = {
+      groups: Object.fromEntries(Object.entries(styleProfile.keywords || {}).map(([key, terms]) => [
+        key, terms.map((term) => {
+          const n = normalizeStyle(term).trim();
+          return { n, latin: /^[\p{Script=Latin}\p{N} ]+$/u.test(n) };
+        })
+      ])),
+      handles: new Set((styleProfile.picks || []).map((p) => String(p.handle || '').replace(/^@/, '').toLowerCase())),
+      threshold: Number(styleProfile.threshold ?? 7)
+    };
+  }
+  return compiledStyle;
+}
+
+// Similarity is only a ranking signal; all safety filters and visual review still apply.
+export function similarityScore(v) {
+  if (!v) return 0;
+  const style = getStyle();
+  const raw = normalizeStyle([
+    v.text, v.caption, v.alt, v.alt_text,
+    ...(Array.isArray(v.hashtags) ? v.hashtags.map((h) => typeof h === 'string' ? h : h?.tag) : []),
+    ...(Array.isArray(v.check_fields) ? v.check_fields : []),
+    ...(Array.isArray(v.styleFields) ? v.styleFields : [])
+  ].filter(Boolean).join(' '));
+  const latin = ' ' + raw.replace(/[^\p{Script=Latin}\p{N}]+/gu, ' ') + ' ';
+  const has = (group) => (style.groups[group] || []).some((t) =>
+    t.n && (t.latin ? latin.includes(' ' + t.n + ' ') : raw.includes(t.n)));
+  const handle = String(v.author_handle || v.author || '').replace(/^@/, '').toLowerCase();
+  const knownHandle = style.handles.has(handle);
+  if (!has('cat') && !(v.category === 'chats' && v.kid_safe === true) && v.pascalPick !== true) return 0;
+
+  let score = 4;
+  if (has('activity')) score += 3;
+  if (has('comedy')) score += 1;
+  if (has('ai')) score += 1;
+  if (knownHandle) score += 2;
+  if (typeof v.mediaRatio === 'number' && v.mediaRatio > 0 && v.mediaRatio < 0.8) score += 1;
+  if (typeof v.duration_s === 'number' && v.duration_s >= 5 && v.duration_s <= 120) score += 1;
+  if (v.music === true || isMusicContent(v.text || v.caption || '')) score -= 2;
+  return Math.max(0, Math.min(10, score));
+}
+
+export function isSimilarToPicks(v) {
+  if (!v) return false;
+  if (v.similarToPicks === true) return true;
+  if (v.similarToPicks === false) return false;
+  return similarityScore(v) >= getStyle().threshold;
+}
+
+export function authorRank(v) {
+  // Individual choices by Pascal are the top tier after the pinned video.
+  if (v?.pascalPick === true) return -1;
+  const h = String(v?.author_handle || '').replace(/^@/, '').toLowerCase();
+  const i = PRIORITY_AUTHORS.indexOf(h);
+  if (i >= 0) return i;
+  if (isSimilarToPicks(v)) return PRIORITY_AUTHORS.length;
+  return PRIORITY_AUTHORS.length + 1;
+}
+
+export function isFeaturedAuthor(v) {
+  return authorRank(v) <= PRIORITY_AUTHORS.length;
+}
+
 export function priorityDiff(a, b) {
   return Number(b?.pinned === true) - Number(a?.pinned === true)
-    || Number(isFeaturedAuthor(b)) - Number(isFeaturedAuthor(a));
+    || authorRank(a) - authorRank(b);
 }
 export function compareApp(a, b) {
   return funnyScore(b) - funnyScore(a) || dateOf(b) - dateOf(a) || engagement(b) - engagement(a);
 }
 export function compareRefresh(a, b) {
-  return priorityDiff(a, b) || funnyScore(b) - funnyScore(a) || engagement(b) - engagement(a) || dateOf(b) - dateOf(a);
+  const similar = authorRank(a) === 3 && authorRank(b) === 3 ? similarityScore(b) - similarityScore(a) : 0;
+  return priorityDiff(a, b) || similar || funnyScore(b) - funnyScore(a) || engagement(b) - engagement(a) || dateOf(b) - dateOf(a);
+}
+export function compareRecent(a, b) {
+  return Number(b.pinned === true) - Number(a.pinned === true)
+    || Number(b.pascalPick === true) - Number(a.pascalPick === true)
+    || Number(isSimilarToPicks(b)) - Number(isSimilarToPicks(a))
+    || funnyScore(b) - funnyScore(a)
+    || engagement(b) - engagement(a);
 }
 
 export function funnyWeight(v) {

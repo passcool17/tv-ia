@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.2.1, prototype publié. La 1.2.0 a été testée par le Testeur QA (réussie) ; la 1.2.1 attend sa vérification.
+État : version 1.2.2 locale, non publiée, en attente de la revue visuelle et du Testeur QA. Version en ligne : 1.2.1b (correctif qui retire deux vidéos refusées).
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -35,6 +35,16 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
+### 1.2.2 — 1er janvier 2027
+- File privée et dossier visuel pour les nouveaux posts de @viramimoza, @KediVeKokteyl et @u_kiyonma. Ajout à l’application seulement après validation visuelle et vérification de la lecture sans connexion.
+- « Choix de Pascal » : ajout d’un post individuel avec `node tools/pick.mjs <lien X>`. Ces choix suivent la vidéo épinglée et précèdent les comptes prioritaires.
+- Profil de style et recherches multilingues dans `data/reference-picks.json` ; priorité aux vidéos semblables.
+- Filtre contre l’alcool et conservation du blocage permanent du correctif 1.2.1b.
+- Cache hors ligne : tv-ia-1.2.2.
+- Tests : `node tests/v122.mjs` et `node tests/v122-picks.mjs` (`--prove-fail` rejoue la 1.2.1).
+
+### 1.2.1b — 1er janvier 2027
+- Retrait définitif de deux vidéos de @viramimoza refusées pour alcool ou contenu suggestif (`blockedIds`). Correction de la légende 2138943970646376802.
 ### 1.2.1 — 1er janvier 2027
 - Mode cinéma : grand bouton sur le lecteur et bouton dans la barre de commandes. L’intégration officielle de X est agrandie et recadrée sur la vidéo, sans modifier le contenu de X. La vidéo entière reste visible ; des bandes sombres apparaissent si son format diffère de celui de l’écran.
 - Il faut toucher le bouton Lecture de X pour démarrer la vidéo. Toucher l’écran affiche « Quitter » pendant 3 secondes ; Retour, Échap et la touche 10009 quittent aussi ce mode. Suivante, précédente, glissement et Auto-suivant conservent le mode cinéma.
@@ -88,7 +98,7 @@ Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 ## Prochaines étapes
 - Test du Testeur QA.
 - Revue sur une vraie tablette.
-- Continuer l’importation de @viramimoza et vérifier les vidéos en attente de révision.
+- Faire vérifier visuellement les choix de Pascal et les autres vidéos de la file privée, notamment toutes celles de @KediVeKokteyl, puis demander l’accord de Pascal avant publication.
 
 ## Télécommande Samsung (1.1.0)
 

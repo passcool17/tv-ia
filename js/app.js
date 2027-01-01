@@ -1,7 +1,7 @@
 import { createExtras, readStore, writeStore } from "./extras.js";
 import { createCinema } from "./cinema.js";
 import { initParentalStore } from "./parental.js";
-import { compareApp, funnyScore, weightedPick, priorityDiff, isFeaturedAuthor } from "./ranking.js";
+import { compareApp, funnyScore, weightedPick, priorityDiff, isFeaturedAuthor, authorRank, compareRecent } from "./ranking.js";
 
 const FAV_KEY = "tv-ia-favorites";
 const AUTO_KEY = "tv-ia-autonext";
@@ -88,8 +88,11 @@ function channelVideos(channel = state.channel) {
   return [...list].sort((a, b) => {
     const pinnedDiff = Number(b.pinned === true) - Number(a.pinned === true);
     if (pinnedDiff) return pinnedDiff;
-    if (channel === "chats") {
-      const featuredDiff = Number(isFeaturedAuthor(b)) - Number(isFeaturedAuthor(a));
+    if (channel === "recent") {
+      const recentDiff = compareRecent(a, b);
+      if (recentDiff) return recentDiff;
+    } else if (channel === "chats" || (!["favoris", "recent"].includes(channel) && (a.pascalPick === true || b.pascalPick === true))) {
+      const featuredDiff = authorRank(a) - authorRank(b);
       if (featuredDiff) return featuredDiff;
     }
     if (channel === "favoris") {
@@ -480,15 +483,20 @@ function autoNext() {
   const choices = list.filter((v) => v.id !== cur?.id);
   let next = null;
   const hasPinned = list.some((v) => v.pinned === true);
-  const featuredChannel = state.channel === "chats" && list.some(isFeaturedAuthor);
+  const inPriority = (v) => state.channel === "chats" ? isFeaturedAuthor(v)
+    : (!["favoris", "recent"].includes(state.channel) && v.pascalPick === true);
+  const featuredChannel = list.some(inPriority);
   if (hasPinned || featuredChannel) {
     if (cur) autoSeen.add(cur.id);
     const pinned = list.find((v) => v.pinned === true && !autoSeen.has(v.id) && v.id !== cur?.id);
-    const featured = featuredChannel ? choices.filter((v) => isFeaturedAuthor(v) && v.pinned !== true && !autoSeen.has(v.id)) : [];
+    const featured = featuredChannel ? choices.filter((v) => inPriority(v) && v.pinned !== true && !autoSeen.has(v.id)) : [];
     if (pinned) next = pinned;
-    else if (featured.length) next = weightedPick(featured);
+    else if (featured.length) {
+      const bestRank = Math.min(...featured.map(authorRank));
+      next = weightedPick(featured.filter((v) => authorRank(v) === bestRank));
+    }
     else {
-      const ordinary = choices.filter((v) => v.pinned !== true && !(featuredChannel && isFeaturedAuthor(v)));
+      const ordinary = choices.filter((v) => v.pinned !== true && !(featuredChannel && inPriority(v)));
       next = weightedPick(ordinary.length ? ordinary : choices);
       autoFollowing++;
       if (autoFollowing >= Math.max(1, ordinary.length)) {

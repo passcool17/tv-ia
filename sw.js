@@ -1,4 +1,4 @@
-const VERSION = '1.2.1';
+const VERSION = '1.2.2';
 const CACHE = 'tv-ia-' + VERSION;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js', 'js/extras.js', 'js/ranking.js', 'js/cinema.js', 'js/parental.js',
@@ -57,6 +57,12 @@ async function networkFirst(req) {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  const segments = new URL(req.url).pathname.split("/").filter(Boolean);
+  if (segments.some((part, i) => (part === "data" && ["pending.json", "rejected.json"].includes(segments[i + 1]))
+      || (part === "tools" && segments[i + 1] === "pending"))) {
+    e.respondWith(Promise.resolve(new Response('Not found', { status: 404 })));
+    return;
+  }
   const u = new URL(req.url);
   if (u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
   if (req.mode === 'navigate') {

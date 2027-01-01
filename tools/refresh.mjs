@@ -6,38 +6,64 @@
 //   node tools/refresh.mjs dump.json --since 4h --check
 //   node tools/refresh.mjs dump.json --since 24h --check --dry-run
 import fs from 'fs';
-import { heuristicFunny, isMusicContent, funnyScore, compareRefresh, compareDaily, isFeaturedAuthor, priorityDiff } from '../js/ranking.js';
+import os from 'os';
+import { heuristicFunny, isMusicContent, funnyScore, compareRefresh, compareDaily, isFeaturedAuthor, priorityDiff, setReferenceProfile, similarityScore, compareRecent } from '../js/ranking.js';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import {
+  AUTHORS, authorOf, loadReview, saveReview, lockReview, writeJson,
+  BAD, SUGGESTIVE, isDinosaur, reviewReason, isAlcohol
+} from './review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = path.join(root, 'data', 'videos.json');
+const referencePath = path.join(root, 'data', 'reference-picks.json');
+const reference = fs.existsSync(referencePath) ? JSON.parse(fs.readFileSync(referencePath, 'utf8')) : null;
+if (reference) setReferenceProfile(reference);
 const args = process.argv.slice(2);
-const optionValues = new Set(['--since', '--author-dump']);
+const optionValues = new Set(['--since', '--author-dump', '--backfill-dump', '--pick-dump']);
 const dumpPath = args.find((a, i) => !a.startsWith('--') && !optionValues.has(args[i - 1]));
-const authorDumpPath = args.includes('--author-dump') ? args[args.indexOf('--author-dump') + 1] : null;
+function optionPaths(name) {
+  const out = [];
+  args.forEach((a, i) => {
+    if (a === name) {
+      if (!args[i + 1] || args[i + 1].startsWith('--')) {
+        console.error(name + ' requires a file');
+        process.exit(2);
+      }
+      out.push(args[i + 1]);
+    }
+  });
+  return out;
+}
+const authorDumpPaths = optionPaths('--author-dump');
+const backfillDumpPaths = optionPaths('--backfill-dump');
+const pickDumpPaths = optionPaths('--pick-dump');
 const sinceArg = args.includes('--since') ? args[args.indexOf('--since') + 1] : null;
 const doCheck = args.includes('--check');
 const dry = args.includes('--dry-run');
 
-function authorQueries() {
+function authorQueries(account) {
   const initial = fs.existsSync(dataPath) ? JSON.parse(fs.readFileSync(dataPath, 'utf8')) : {};
-  const sync = initial.authorSync?.viramimoza || {};
+  const sync = initial.authorSync?.[account.key] || {};
+  const review = loadReview(root);
   return {
-    query: 'from:viramimoza has:videos -is:retweet',
+    query: 'from:' + account.handle + ' has:videos -is:retweet',
     sort_order: 'recency',
     since_id: sync.lastSeenId || null,
     paginateAll: true,
     timeWindowHours: null,
     backfill: sync.backfillComplete ? null : { until_id: sync.backfillUntilId || null },
-    pendingReview: (sync.pendingReview || []).length
+    pendingReview: review.pending.posts.filter((p) => authorOf(p.author)?.key === account.key).length
+      + (sync.pendingReview || []).filter((id) => !review.pending.posts.some((p) => p.id === id)).length
   };
 }
 
 if (args.includes('--print-queries')) {
   const queries = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'search-queries.json'), 'utf8'));
-  queries.authorPriority = { viramimoza: authorQueries() };
+  queries.authorPriority = Object.fromEntries(AUTHORS.map((a) => [a.key, authorQueries(a)]));
+  if (reference) queries.referenceSimilar = { timeWindowHours: 4, search_keywords: reference.search_keywords };
   console.log(JSON.stringify(queries, null, 2));
   process.exit(0);
 }
@@ -47,30 +73,18 @@ if (!dumpPath) {
   process.exit(2);
 }
 
-const BAD = /\b(nsfw|porn|sexy|nude|fuck|shit|gore|onlyfans|18\+)\b/i;
-// Suggestive words and song titles in captions; boundaries keep words such as Essex allowed.
-const SUGGESTIVE = /(?<![\p{L}\p{N}])(?:sexy|sexier|sexiest|sex|sexes|sexual|sexualized|sexually|sexe|sexuel(?:le)?s?|nsfw|hot[\s_-]+girls?|twerk(?:s|ing)?|onlyfans|thirst(?:y)?|lingerie|erotic[a]?|érotiques?|striptease|stripper|suggestive|suggestif)(?![\p{L}\p{N}])/iu;
 const isSuggestive = (...values) => values.some((v) => SUGGESTIVE.test(String(v || '').normalize('NFKC')));
-// Permanent rule: no dinosaur content in TV IA.
-const DINOSAUR = /(?<![\p{L}\p{N}])(?:dinosaurs?|dinosaures?|dinos?|t[\s‐‑–—_-]*rex(?:es)?|tyrannosaur(?:e|us|es|uses)?|raptors?|velociraptors?|vélociraptors?|jurassic|jurassiques?|triceratops|tricératops|brachiosaur(?:e|us)?s?|stegosaur(?:e|us)?s?|stégosaures?|pterodactyl(?:e|es|s)?|ptérodactyles?|pteranodons?|ptéranodons?|spinosaur(?:e|us)?s?|diplodocus|allosaur(?:e|us)?s?|ankylosaur(?:e|us)?s?|prehistoric[\s_-]+reptiles?|reptiles?[\s_-]+préhistoriques?)(?![\p{L}\p{N}])/iu;
-
-function isDinosaur(...values) {
-  return values.some((value) => {
-    const text = String(value || '').normalize('NFKC');
-    if (DINOSAUR.test(text)) return true;
-    const split = text
-      .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
-      .replace(/_/g, ' ');
-    return DINOSAUR.test(split);
-  });
-}
 
 
 const AI = /(made with ai|ai[- ]generated|#aivideo|#aianimation|grok imagine|\bsora\b|\bveo\b|kling|hailuo|runway|seedance|higgsfield|latent creations|\bai\b|\bia\b)/i;
 
-function loadDump(file) {
+function pagesOf(file) {
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const dumps = Array.isArray(raw) ? raw : [raw];
+  return Array.isArray(raw) ? raw : [raw];
+}
+
+function loadDump(file) {
+  const dumps = pagesOf(file);
   const posts = [];
   for (const d of dumps) {
     const users = Object.fromEntries((d.includes?.users || []).map((u) => [u.id, u]));
@@ -79,8 +93,14 @@ function loadDump(file) {
       const vids = (p.attachments?.media_keys || []).map((k) => media[k]).filter((m) => m && m.type === 'video');
       if (!vids.length) continue;
       const u = users[p.author_id] || {};
+      const attached = (p.attachments?.media_keys || []).map((k) => media[k]).filter(Boolean);
+      const hashtags = [
+        ...(p.entities?.hashtags || []).map((h) => h.tag),
+        ...(p.note_tweet?.entities?.hashtags || []).map((h) => h.tag),
+        ...(Array.isArray(p.hashtags) ? p.hashtags : [])
+      ];
       posts.push({
-        id: p.id,
+        id: String(p.id),
         handle: u.username || '',
         name: u.name || u.username || '',
         text: (p.note_tweet?.text || p.text || '').replace(/https:\/\/t\.co\/\S+/g, '').replace(/\s+/g, ' ').trim(),
@@ -90,6 +110,29 @@ function loadDump(file) {
         created_at: p.created_at || null,
         lang: p.lang || null,
         sensitive: !!p.possibly_sensitive,
+        check_fields: [
+          p.alt, p.alt_text,
+          ...attached.flatMap((m) => [m.alt_text, m.alt, m.description]),
+          ...hashtags.map((h) => '#' + h)
+        ].filter((x) => typeof x === 'string' && x),
+        media: attached.map((m) => ({
+          media_key: m.media_key,
+          type: m.type,
+          preview_image_url: m.preview_image_url || (m.type === 'photo' ? m.url : null) || null,
+          url: m.url || null,
+          width: m.width || null,
+          height: m.height || null,
+          duration_ms: m.duration_ms || null,
+          variants: m.variants || [],
+          thumbnails: [
+            m.preview_image_url, m.thumbnail_url, m.type === 'photo' ? m.url : null,
+            ...(Array.isArray(m.thumbnails) ? m.thumbnails : []),
+            ...(m.variants || []).flatMap((v) => [
+              v.thumbnail_url, v.preview_image_url,
+              String(v.content_type || '').startsWith('image/') ? v.url : null
+            ])
+          ].map((x) => typeof x === 'string' ? x : x?.url).filter((x) => typeof x === 'string' && x)
+        })),
         reviewedAI: typeof d.reviewedAI === 'string' ? d.reviewedAI : '',
         funnyOverride: p.funnyOverride,
         category: CATEGORIES.includes(p.category) ? p.category : CATEGORIES.includes(d.category) ? d.category : null,
@@ -129,23 +172,67 @@ function guessCategory(text) {
 }
 
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-const authorRaw = authorDumpPath ? JSON.parse(fs.readFileSync(authorDumpPath, 'utf8')) : [];
-const authorPages = Array.isArray(authorRaw) ? authorRaw : [authorRaw];
-const incomingPosts = [
-  ...loadDump(dumpPath),
-  ...(authorDumpPath ? loadDump(authorDumpPath).filter((post) => String(post.handle).toLowerCase() === 'viramimoza').map((post) => ({ ...post, authorImport: true, category: 'chats' })) : [])
-];
-const authorSync = data.authorSync?.viramimoza;
-const authorSkipped = new Set((authorSync?.skipped || []).map((x) => x.id));
-function recordAuthorSkip(postId, reason) {
-  if (reason === 'dinosaur') reason = 'excluded-content';
-  if (!authorSync) return;
-  if (!authorSkipped.has(postId)) {
-    authorSync.skipped ||= [];
-    authorSync.skipped.push({ id: postId, reason });
-    authorSkipped.add(postId);
+if (!dry) lockReview(root);
+const review = loadReview(root);
+const rejectedIds = new Set([
+  ...(data.blockedIds || []).map(String),
+  ...review.rejected.posts.map((p) => String(p.id)),
+  ...(data.rejectedPicks || []).map(String)
+]);
+for (const sync of Object.values(data.authorSync || {})) {
+  for (const item of sync.skipped || []) if (item.id) rejectedIds.add(String(item.id));
+}
+
+const authorBatches = authorDumpPaths.map((file) => ({ file, pages: pagesOf(file), backfill: false }));
+const backfillBatches = backfillDumpPaths.map((file) => ({ file, pages: pagesOf(file), backfill: true }));
+const pickSettings = new Map();
+const pickedPosts = [];
+for (const file of pickDumpPaths) {
+  for (const page of pagesOf(file)) {
+    for (const [id, settings] of Object.entries(page.picks || {})) pickSettings.set(String(id), settings || {});
   }
-  authorSync.pendingReview = (authorSync.pendingReview || []).filter((id) => id !== postId);
+  for (const post of loadDump(file)) {
+    if (pickSettings.has(post.id) && !pickedPosts.some((p) => p.id === post.id)) {
+      pickedPosts.push({ ...post, pick: true });
+    }
+  }
+}
+// Explicit picks take precedence over duplicate copies from ordinary searches.
+const incomingPosts = [
+  ...pickedPosts,
+  ...[
+    ...loadDump(dumpPath),
+    ...[...authorBatches, ...backfillBatches].flatMap(({ file }) =>
+      loadDump(file).filter((post) => authorOf(post.handle)).map((post) => ({ ...post, authorImport: true, category: 'chats' })))
+  ].filter((post) => !pickSettings.has(post.id))
+];
+
+function syncFor(handle) {
+  const account = authorOf(handle);
+  if (!account) return null;
+  data.authorSync ||= {};
+  data.authorSync[account.key] ||= { lastSeenId: null, backfillUntilId: null, backfillComplete: false, skipped: [] };
+  return data.authorSync[account.key];
+}
+function recordAuthorSkip(postId, reason, handle) {
+  if (reason === 'dinosaur') reason = 'excluded-content';
+  if (!handle) handle = incomingPosts.find((p) => p.id === postId)?.handle;
+  const sync = syncFor(handle);
+  if (!sync) {
+    if (pickSettings.has(String(postId)) || review.pending.posts.some((p) => String(p.id) === String(postId) && p.pascalPick)) {
+      if (!review.rejected.posts.some((p) => String(p.id) === String(postId))) {
+        review.rejected.posts.push({ id: String(postId), author: handle, reason, rejectedAt: new Date().toISOString() });
+      }
+      rejectedIds.add(String(postId));
+      review.pending.posts = review.pending.posts.filter((p) => String(p.id) !== String(postId));
+    }
+    return;
+  }
+  sync.skipped ||= [];
+  if (!sync.skipped.some((x) => String(x.id) === String(postId))) sync.skipped.push({ id: postId, reason });
+  rejectedIds.add(String(postId));
+  if (sync.pendingReview) sync.pendingReview = sync.pendingReview.filter((id) => id !== postId);
+  review.pending.posts = review.pending.posts.filter((p) => p.id !== postId);
 }
 const incomingDinos = new Set(incomingPosts.filter((p) => p.dino).map((p) => p.id));
 const removedExisting = data.videos.filter((v) =>
@@ -168,6 +255,22 @@ const removedExisting = data.videos.filter((v) =>
     }
   }
 }
+// A private rejection also applies if an earlier approval was interrupted.
+{
+  const privateRejected = new Set([
+    ...(data.blockedIds || []).map(String),
+    ...review.rejected.posts.map((p) => String(p.id)),
+    ...(data.rejectedPicks || []).map(String)
+  ]);
+  if (data.videos.some((v) => privateRejected.has(String(v.id)))) {
+    data.videos = data.videos.filter((v) => !privateRejected.has(String(v.id)));
+    if (data.recent?.ids) data.recent.ids = data.recent.ids.filter((id) => !privateRejected.has(String(id)));
+    for (const c of data.channels || []) {
+      if (Array.isArray(c.ids)) c.ids = c.ids.filter((id) => !privateRejected.has(String(id)));
+      if (Array.isArray(c.videos)) c.videos = c.videos.filter((id) => !privateRejected.has(String(id)));
+    }
+  }
+}
 for (const v of data.videos) if (!v.addedAt) v.addedAt = INITIAL_ADDED_AT;
 data.channels ||= [];
 for (const id of ['bebes', 'espace', 'musique']) {
@@ -179,35 +282,100 @@ const refreshTime = new Date().toISOString();
 const known = new Map(data.videos.map((v) => [v.id, v]));
 const incoming = incomingPosts;
 const added = [];
+const queued = [];
 const skipped = [];
+const pendingIds = new Set(review.pending.posts.map((p) => String(p.id)));
+
+// Reapply current filters to posts that are still waiting for visual review.
+for (const entry of [...review.pending.posts]) {
+  const reason = reviewReason(entry);
+  if (reason) {
+    skipped.push([entry.id, reason]);
+    recordAuthorSkip(entry.id, reason, entry.author);
+    pendingIds.delete(entry.id);
+  }
+}
+review.pending.posts = review.pending.posts.filter((p) => !known.has(p.id) && !rejectedIds.has(String(p.id)));
+
+const CHANNEL_NAMES = {
+  chats: 'Chats drôles', animaux: 'Animaux', bebes: 'Bébés animaux',
+  cinema: 'Cinéma', espace: 'Espace', absurde: 'Absurde', musique: 'Musique & danse'
+};
+function markPick(entry, p) {
+  const settings = pickSettings.get(String(p.id)) || {};
+  const previous = entry.pascalPick ? entry.suggested_channel : null;
+  const channel = settings.channel || reference?.picks?.find((x) => String(x.id) === String(p.id))?.suggested_channel || previous
+    || (/猫|ネコ|ねこ|🐾|🐱|🐈|😸|🐱|(?<![a-z])(?:cats?|kittens?|chats?|chatons?|kedi|kediler)(?![a-z])/iu.test(p.text + ' ' + p.handle + ' ' + p.name)
+      ? 'chats' : guessCategory(p.text));
+  if (!Object.hasOwn(CHANNEL_NAMES, channel)) throw new Error('Unknown channel: ' + channel);
+  entry.pascalPick = true;
+  entry.review_group = 'Choix de Pascal';
+  entry.suggested_channel = channel;
+  entry.suggested_channel_name = CHANNEL_NAMES[channel];
+  entry.suggested_rank = 'Juste après la vidéo épinglée, avant les trois comptes prioritaires';
+  entry.pickedAt ||= refreshTime;
+  entry.pickOrder ??= [...pickSettings.keys()].indexOf(String(p.id));
+  entry.video.category = channel;
+  entry.video.pascalPick = true;
+  entry.video.funny = 9;
+  entry.video.funnySource = 'manual';
+  entry.video.ai_evidence = 'Post individuel choisi par Pascal. Revue enfant à faire avant publication.';
+}
+
 for (const p of incoming) {
-  const featured = String(p.handle).toLowerCase() === 'viramimoza';
-  if (p.dino) {
+  const featured = Boolean(authorOf(p.handle) || p.pick);
+  if (p.dino || (featured && isDinosaur(p.text, ...p.check_fields, p.name, p.handle))) {
     skipped.push([p.id, 'dinosaur']);
-    if (featured) recordAuthorSkip(p.id, 'dinosaur');
+    if (featured) recordAuthorSkip(p.id, 'dinosaur', p.handle);
+    continue;
+  }
+  if (rejectedIds.has(p.id) && (featured || review.rejected.posts.some((r) => String(r.id) === p.id)
+      || (data.rejectedPicks || []).map(String).includes(String(p.id))
+      || (data.blockedIds || []).map(String).includes(String(p.id)))) {
+    skipped.push([p.id, 'previously-skipped']);
     continue;
   }
   if (known.has(p.id)) continue;
-  if (featured && authorSkipped.has(p.id)) { skipped.push([p.id, 'previously-skipped']); continue; }
+  // A general search must not publish a post that is already waiting for visual review.
+  if (!featured && (pendingIds.has(String(p.id)) || reference?.picks?.some((x) => String(x.id) === String(p.id)))) {
+    skipped.push([p.id, 'awaiting-visual-review']);
+    continue;
+  }
   if (featured) {
-    const reason = isSuggestive(p.text, p.name, p.handle) || p.text.includes('👙') ? 'suggestive-text'
-      : p.sensitive || BAD.test(p.text) || BAD.test(p.name) ? 'unsafe-text' : null;
+    const reason = reviewReason(p);
     if (reason) {
       skipped.push([p.id, reason]);
-      recordAuthorSkip(p.id, reason);
+      recordAuthorSkip(p.id, reason, p.handle);
       continue;
     }
+    if (pendingIds.has(p.id)) {
+      const existing = review.pending.posts.find((x) => String(x.id) === String(p.id));
+      if (p.pick && existing && !existing.pascalPick) markPick(existing, p);
+      else if (p.pick && existing && pickSettings.get(p.id)?.channel) markPick(existing, p);
+      continue;
+    }
+  } else {
+    if (isSuggestive(p.text, p.name, p.handle)) { skipped.push([p.id, 'suggestive-text']); continue; }
+    if (p.sensitive || BAD.test(p.text) || BAD.test(p.name)) { skipped.push([p.id, 'unsafe-text']); continue; }
+    if (isAlcohol(p.text, ...p.check_fields, p.name)) { skipped.push([p.id, 'alcohol-text']); continue; }
+    const m = p.media.find((x) => x.type === 'video');
+    const score = similarityScore({ text: p.text, author_handle: p.handle, check_fields: p.check_fields,
+      duration_s: p.duration_s, mediaRatio: m?.width && m?.height ? m.width / m.height : null });
+    const similar = score >= (reference?.threshold ?? 7);
+    if (p.lang && !['en', 'fr', 'zxx', 'und', 'qme', 'qht'].includes(p.lang) && !similar) { skipped.push([p.id, 'lang ' + p.lang]); continue; }
+    if (similar) {
+      const reason = reviewReason(p);
+      if (reason) { skipped.push([p.id, reason]); continue; }
+    }
+    const multilingualAI = /yapay zeka|人工知能|生成AI|AI動画|inteligencia artificial|intelligenza artificiale|人工智能|KI[- ]?(?:Katze|Video)/iu.test(p.text);
+    if (!AI.test(p.text) && !AI.test(p.name) && !p.reviewedAI && !(similar && multilingualAI)) { skipped.push([p.id, 'not-clearly-ai']); continue; }
   }
-  if (isSuggestive(p.text, p.name, p.handle)) { skipped.push([p.id, 'suggestive-text']); continue; }
-  if (p.sensitive || BAD.test(p.text) || BAD.test(p.name)) { skipped.push([p.id, 'unsafe-text']); continue; }
-  if (!featured && p.lang && !['en', 'fr', 'zxx', 'und', 'qme', 'qht'].includes(p.lang)) { skipped.push([p.id, 'lang ' + p.lang]); continue; }
-  if (!featured && !AI.test(p.text) && !AI.test(p.name) && !p.reviewedAI) { skipped.push([p.id, 'not-clearly-ai']); continue; }
   const v = {
     id: p.id,
     url: 'https://x.com/' + p.handle + '/status/' + p.id,
     author_handle: p.handle,
     author_name: p.name,
-    text: p.text.slice(0, 140),
+    text: Array.from(p.text).slice(0, 140).join(''),
     category: featured ? 'chats' : (p.category || guessCategory(p.text)),
     likes: p.likes,
     views: p.views,
@@ -223,8 +391,41 @@ for (const p of incoming) {
     funnySource: 'heuristic',
     music: isMusicContent(p.text),
   };
+  const styleMedia = p.media.find((m) => m.type === 'video');
+  if (styleMedia?.width && styleMedia?.height) v.mediaRatio = Number((styleMedia.width / styleMedia.height).toFixed(4));
+  v.similarity = similarityScore({ ...v, text: p.text, check_fields: p.check_fields });
+  if (p.check_fields.length && similarityScore(v) !== v.similarity) v.styleFields = p.check_fields;
+  v.similarToPicks = v.similarity >= (reference?.threshold ?? 7);
+  if (!featured && v.similarToPicks && !p.category) v.category = 'chats';
   if (typeof p.funnyOverride === 'number' && Number.isFinite(p.funnyOverride)) {
     v.funnyOverride = Math.max(0, Math.min(10, p.funnyOverride));
+  }
+  if (featured || v.similarToPicks) {
+    const firstVideo = p.media.find((m) => m.type === 'video');
+    if (firstVideo?.width && firstVideo?.height) v.mediaRatio = Number((firstVideo.width / firstVideo.height).toFixed(4));
+    const thumbnails = [...new Set(p.media.flatMap((m) => m.thumbnails))];
+    review.pending.posts.push({
+      id: p.id,
+      author: p.handle,
+      author_name: p.name,
+      url: v.url,
+      caption: p.text,
+      preview_image_url: firstVideo?.preview_image_url || thumbnails[0] || null,
+      media_thumbnails: thumbnails,
+      media: p.media,
+      check_fields: p.check_fields.filter((x) => x !== undefined),
+      sensitive: p.sensitive,
+      queuedAt: refreshTime,
+      video: v
+    });
+    if (p.pick) markPick(review.pending.posts[review.pending.posts.length - 1], p);
+    pendingIds.add(p.id);
+    queued.push(p.id);
+    syncFor(p.handle);
+    for (const sync of Object.values(data.authorSync || {})) {
+      if (sync.pendingReview) sync.pendingReview = sync.pendingReview.filter((id) => id !== p.id);
+    }
+    continue;
   }
   known.set(p.id, v);
   data.videos.push(v);
@@ -232,6 +433,10 @@ for (const p of incoming) {
 }
 
 for (const v of data.videos) {
+  if (reference) {
+    v.similarity = similarityScore(v);
+    v.similarToPicks = v.similarity >= (reference.threshold ?? 7);
+  }
   if (isFeaturedAuthor(v)) v.authorPriority = true;
   else delete v.authorPriority;
   if (typeof v.pinned !== 'boolean') v.pinned = false;
@@ -264,7 +469,7 @@ if (sinceArg || args.includes('--since')) {
 if (windowHours) {
   const eligible = (hours) => data.videos
     .filter((v) => v.kid_safe === true && v.logged_out_play?.ok !== false && inWindow(v, hours, now))
-    .sort((a, b) => Number(b.pinned === true) - Number(a.pinned === true) || funnyScore(b) - funnyScore(a) || ((b.likes || 0) * 10 + (b.views || 0)) - ((a.likes || 0) * 10 + (a.views || 0)));
+    .sort(compareRecent);
   let hours = windowHours;
   let list = eligible(hours);
   let fallback = false;
@@ -311,48 +516,101 @@ if (doCheck && added.length) {
   fs.rmSync(tmp, { force: true });
 }
 
-if (authorSync) {
-  const present = new Set(data.videos.map((v) => v.id));
-  if (authorDumpPath) {
-    const newIds = incomingPosts.filter((post) => post.authorImport).map((post) => String(post.id));
-    const pending = new Set(authorSync.pendingReview || []);
-    for (const postId of newIds) {
-      if (!present.has(postId) && !authorSkipped.has(postId)) pending.add(postId);
-    }
-    authorSync.pendingReview = [...pending];
-
-    // Advance only after every page of the incremental search has been supplied.
-    const complete = authorPages.length > 0 && !args.includes('--author-partial')
-      && !authorPages.some((page, i) => page.meta?.next_token && i === authorPages.length - 1);
-    if (complete) {
-      let latest = authorSync.lastSeenId || '0';
-      for (const postId of newIds) {
-        if (/^\d+$/.test(postId) && BigInt(postId) > BigInt(latest)) latest = postId;
+function idCompare(a, b) {
+  return BigInt(a) < BigInt(b) ? -1 : BigInt(a) > BigInt(b) ? 1 : 0;
+}
+for (const batch of [...authorBatches, ...backfillBatches]) {
+  const posts = loadDump(batch.file).filter((p) => authorOf(p.handle));
+  const accounts = new Map();
+  for (const p of posts) accounts.set(authorOf(p.handle).key, authorOf(p.handle));
+  for (const page of batch.pages) {
+    const account = authorOf(page.author || page.author_handle);
+    if (account) accounts.set(account.key, account);
+  }
+  for (const account of accounts.values()) {
+    const sync = syncFor(account.handle);
+    const ids = posts.filter((p) => authorOf(p.handle)?.key === account.key)
+      .map((p) => String(p.id)).filter((id) => /^\d+$/.test(id)).sort(idCompare);
+    if (batch.backfill) {
+      if (ids.length && (!sync.backfillUntilId || idCompare(ids[0], String(sync.backfillUntilId)) < 0)) {
+        sync.backfillUntilId = ids[0];
       }
-      authorSync.lastSeenId = latest;
+      for (const page of batch.pages) {
+        if (page.backfillComplete === true && authorOf(page.author)?.key === account.key) sync.backfillComplete = true;
+      }
+      continue;
+    }
+    const pages = batch.pages.filter((page) => {
+      const explicit = authorOf(page.author || page.author_handle);
+      if (explicit) return explicit.key === account.key;
+      const users = Object.fromEntries((page.includes?.users || []).map((u) => [u.id, u]));
+      if ((page.data || []).length) {
+        return page.data.some((p) => authorOf(users[p.author_id]?.username)?.key === account.key);
+      }
+      return accounts.size === 1;
+    });
+    const last = pages[pages.length - 1];
+    const complete = pages.length > 0 && !args.includes('--author-partial') && !last?.meta?.next_token;
+    // First import: remember where the collected history stops.
+    if (!sync.lastSeenId && !sync.backfillUntilId && ids.length) sync.backfillUntilId = ids[0];
+    if (complete) {
+      let latest = sync.lastSeenId || '0';
+      if (ids.length && idCompare(ids[ids.length - 1], String(latest)) > 0) latest = ids[ids.length - 1];
+      sync.lastSeenId = latest;
     } else {
-      console.error('Author sync incomplete: lastSeenId unchanged.');
+      console.error('Author sync incomplete for @' + account.handle + ': lastSeenId unchanged.');
     }
   }
-  for (const [postId, reason] of skipped) {
-    const post = incomingPosts.find((x) => x.id === postId);
-    if (post && String(post.handle).toLowerCase() === 'viramimoza'
-        && ['dinosaur', 'suggestive-text', 'unsafe-text'].includes(reason)) recordAuthorSkip(postId, reason);
-  }
-  for (const postId of added) {
-    if (!present.has(postId)) {
-      const post = incomingPosts.find((x) => x.id === postId);
-      if (post && String(post.handle).toLowerCase() === 'viramimoza') recordAuthorSkip(postId, 'logged-out-playback-failed');
-    }
-  }
-  authorSync.pendingReview = (authorSync.pendingReview || []).filter((id) => !present.has(id) && !authorSkipped.has(id));
 }
 
 chooseDaily();
 
-if (!dry) fs.writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
+if (!dry) {
+  if (args.includes('--private-picks')) {
+    // Individual choices remain entirely private until visual approval.
+    for (const [id, reason] of skipped) {
+      if (!pickSettings.has(String(id)) || reason === 'previously-skipped') continue;
+      if (!review.rejected.posts.some((p) => String(p.id) === String(id))) {
+        const p = incomingPosts.find((x) => String(x.id) === String(id));
+        review.rejected.posts.push({
+          id: String(id), author: p?.handle || '',
+          reason: reason === 'dinosaur' ? 'excluded-content' : reason,
+          rejectedAt: new Date().toISOString()
+        });
+      }
+    }
+    saveReview(review);
+  } else {
+    // Save the private queue before advancing public cursors.
+    saveReview(review);
+    writeJson(dataPath, data);
+  }
+}
+// Every import prepares visual frames for newly queued posts.
+// Tests and isolated checkouts can choose a separate private review directory.
+const sharedCheckout = path.dirname(root) === '/workspace/apps' && /^tv-ia(?:-\d+)?$/.test(path.basename(root));
+const automaticPack = (sharedCheckout && !process.env.TV_IA_PENDING_DIR) || Boolean(process.env.TV_IA_REVIEW_DIR);
+if (!dry && !args.includes('--private-picks') && !args.includes('--no-review-pack')
+    && queued.length && (automaticPack || args.includes('--review-pack'))) {
+  const packTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tv-ia-import-pack-'));
+  try {
+    const idsFile = path.join(packTmp, 'ids.json');
+    fs.writeFileSync(idsFile, JSON.stringify(queued));
+    const packArgs = [path.join(root, 'tools', 'review-pack.mjs'), '--ids-file', idsFile];
+    const target = process.env.TV_IA_REVIEW_DIR || (!sharedCheckout ? path.join(review.dir, 'packs') : null);
+    if (target) packArgs.push('--out', target);
+    if (process.env.TV_IA_REVIEW_CACHE) packArgs.push('--cache', process.env.TV_IA_REVIEW_CACHE);
+    const r = spawnSync(process.execPath, packArgs, { encoding: 'utf8', env: process.env, maxBuffer: 20 * 1024 * 1024 });
+    if (r.status !== 0) console.error('Review pack failed: ' + (r.stderr || r.stdout || (r.error && r.error.message) || 'unknown error'));
+    else console.error(r.stdout.trim());
+  } finally {
+    fs.rmSync(packTmp, { recursive: true, force: true });
+  }
+}
+
 console.log(JSON.stringify({
   added,
+  queued,
   skipped: skipped.length,
   recent: data.recent || null,
   daily: data.daily || null,

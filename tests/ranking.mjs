@@ -108,7 +108,9 @@ const fixture=structuredClone(data);
 function withoutPriority(d) {
  for (const v of d.videos) {
    v.pinned = false;
-   if (v.author_handle?.toLowerCase() === 'viramimoza') v.author_handle = 'test-cat-author';
+   if (['viramimoza', 'kedivekokteyl', 'u_kiyonma'].includes(v.author_handle?.toLowerCase())) v.author_handle = 'test-cat-author';
+   delete v.pascalPick;
+   v.similarToPicks = false;
  }
  return d;
 }
@@ -140,15 +142,16 @@ cats[2].funny=9;cats[2].created_at='2026-12-25T00:00:00Z';
   const make=(id,text,likes=0,extra={})=>({id:String(id),author_id:'u',lang:'en',text:'Made with AI. '+text,created_at:now,attachments:{media_keys:['m']},public_metrics:{like_count:likes},...extra});
   const dump={data:[
    make(991001,'Oscar sings a new song from our playlist 🎵',100000),
-   make(991002,'Funny slapstick cat, lol 😂',1),
+   make(991002,'Funny slapstick dog, lol 😂',1),
    make(991003,'A quiet scene in a garden',50000),
-   make(991004,'A funny cat with background music',0),
+   make(991004,'A funny dog with background music',0),
    make(991005,'A calm scene',0,{funnyOverride:10}),
    make(991006,'A funny sexy dance song',0),
    make(991007,'A funny dinosaur song',0)
   ],includes:{users:[{id:'u',username:'tester',name:'Tester'}],media:[{media_key:'m',type:'video',duration_ms:10000}]}};
   fs.writeFileSync(path.join(tmp,'dump.json'),JSON.stringify(dump));
-  const run=(...a)=>spawnSync(process.execPath,[path.join(tmp,'tools/refresh.mjs'),...a],{encoding:'utf8'});
+  fs.copyFileSync(path.join(root,'tools','review.mjs'),path.join(tmp,'tools','review.mjs'));
+ const run=(...a)=>spawnSync(process.execPath,[path.join(tmp,'tools/refresh.mjs'),...a],{encoding:'utf8'});
   let r=run(path.join(tmp,'dump.json'),'--since','24h');
   let out=JSON.parse(fs.readFileSync(path.join(tmp,'data/videos.json')));
   const get=id=>out.videos.find(v=>v.id===String(id));

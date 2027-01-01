@@ -45,6 +45,7 @@ try{
  fs.mkdirSync(path.join(tmp,'tools')); fs.mkdirSync(path.join(tmp,'data'));
  fs.mkdirSync(path.join(tmp,'js'),{recursive:true}); fs.copyFileSync(path.join(root,'js','ranking.js'),path.join(tmp,'js','ranking.js'));
  fs.writeFileSync(path.join(tmp,'tools/refresh.mjs'),source('tools/refresh.mjs'));
+ fs.copyFileSync(path.join(root,'tools','review.mjs'),path.join(tmp,'tools','review.mjs'));
  const fixture=structuredClone(data);
  const existing={...structuredClone(data.videos[0]),id:'810001',text:'Made with AI. Dinosaur dance',category:'animaux'};
  fixture.videos.push(existing);
@@ -78,13 +79,16 @@ try{
  const run=spawnSync(process.execPath,[path.join(tmp,'tools/refresh.mjs'),dump,'--since','8h'],{encoding:'utf8'});
  ok(run.status===0,'refresh exit 0 '+(run.stderr||'').slice(0,400));
  const out=JSON.parse(fs.readFileSync(path.join(tmp,'data/videos.json'),'utf8'));
- const kept=new Set(out.videos.map(v=>v.id));
+ const privateFile=path.join(tmp+'-pending','data','pending.json');
+ const queued=fs.existsSync(privateFile)?JSON.parse(fs.readFileSync(privateFile,'utf8')).posts:[];
+ const kept=new Set([...out.videos.map(v=>v.id),...queued.map(v=>v.id)]);
  cases.forEach((c,i)=>ok(kept.has(String(820000+i))===!c.reject,(c.reject?'rejeté : ':'gardé : ')+c.label));
  ok(!JSON.stringify({videos:out.videos.map(v=>v.id),daily:out.daily,recent:out.recent,channels:out.channels}).includes(existing.id),
    'vidéo existante retirée de la liste, daily, recent et chaînes');
  ok(!kept.has(known.id),'vidéo existante retirée si les nouveaux métadonnées montrent un dinosaure');
 }finally{
  fs.rmSync(tmp,{recursive:true,force:true});
+ fs.rmSync(tmp+'-pending',{recursive:true,force:true});
 }
 console.log((n-fail)+'/'+n+' passed, '+fail+' failed');
 process.exit(fail?1:0);

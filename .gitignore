@@ -1,3 +1,8 @@
 node_modules/
 .DS_Store
 data/.refresh-*
+data/pending.json
+data/rejected.json
+data/approvals*.json
+tools/pending/
+__pycache__/

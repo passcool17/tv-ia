@@ -53,7 +53,8 @@ const wrongPin=String((Number(testPin)-1000+1)%9000+1000);
    make(990005,'Sexy dancing astronaut'),
    make(990006,'Reviewed choice')
   ],includes:{users:[{id:'u',username:'tester',name:'Tester'}],media:[{media_key:'m',type:'video',duration_ms:10000}]}};
-  const dp=path.join(tmp,'dump.json');fs.writeFileSync(dp,JSON.stringify(dump));
+  fs.copyFileSync(path.join(root,'tools','review.mjs'),path.join(tmp,'tools','review.mjs'));
+ const dp=path.join(tmp,'dump.json');fs.writeFileSync(dp,JSON.stringify(dump));
   const start=Date.now();
   let r=spawnSync(process.execPath,[path.join(tmp,'tools/refresh.mjs'),dp],{encoding:'utf8'});
   let out=JSON.parse(fs.readFileSync(fp));

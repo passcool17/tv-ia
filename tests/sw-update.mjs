@@ -27,7 +27,9 @@ const candidate = {};
 candidate['index.html'] = await load('index.html');
 candidate['sw.js'] = await load('sw.js');
 candidate['data/videos.json'] = await load('data/videos.json');
-const shell = [...candidate['sw.js'].toString().matchAll(/'([^']+)'/g)].map(m => m[1]).filter(x => x.includes('/') || ['index.html','manifest.webmanifest','og-card.png'].includes(x)).filter(x => x !== './');
+const swText = candidate['sw.js'].toString();
+const shellList = swText.match(/const SHELL\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? swText;
+const shell = [...shellList.matchAll(/'([^']+)'/g)].map(m => m[1]).filter(x => x.includes('/') || ['index.html','manifest.webmanifest','og-card.png'].includes(x)).filter(x => x !== './');
 for (const f of [...new Set([...shell, 'js/app.js', 'css/style.css', 'strings/fr.json'])]) {
   if (!candidate[f]) candidate[f] = await load(f);
 }

@@ -42,6 +42,7 @@ function tmpRun(fn){
   for(const f of ['tools/refresh.mjs','tools/search-queries.json','js/ranking.js']){
    const b=source(f);if(b)fs.writeFileSync(path.join(tmp,f),b);
   }
+  fs.copyFileSync(path.join(root,'tools','review.mjs'),path.join(tmp,'tools','review.mjs'));
   const dp=path.join(tmp,'data/videos.json'),input=path.join(tmp,'input.json');
   const make=(i,hours,funny,handle='tester',text='Made with AI. A funny cat')=>({
    id:String(800000+i),url:'https://x.com/'+handle+'/status/'+(800000+i),
@@ -92,9 +93,11 @@ try{
   r=run(['--author-dump',author]);
   const vs=r.data.videos;
   ok(r.status===0&&vs[0]?.id==='800001'&&vs[0].pinned===true,'épinglage conservé après rafraîchissement');
-  ok(vs.slice(1,3).length===2&&vs.slice(1,3).every(v=>v.author_handle==='viramimoza'),'@viramimoza juste après la vidéo épinglée');
-  const fresh=vs.find(v=>v.id==='810001');
-  ok(!!fresh&&fresh.category==='chats'&&fresh.kid_safe===false&&fresh.needs_review===true,'nouvelle vidéo ancienne de 48 h importée pour révision');
+  ok(vs[1]?.author_handle==='viramimoza','@viramimoza juste après la vidéo épinglée');
+  const queuePath=path.join(path.dirname(tmp),path.basename(tmp)+'-pending','data','pending.json');
+  const queue=fs.existsSync(queuePath)?JSON.parse(fs.readFileSync(queuePath,'utf8')).posts:[];
+  const fresh=queue.find(v=>v.id==='810001');
+  ok(!!fresh&&fresh.video.category==='chats'&&!vs.some(v=>v.id==='810001'),'nouvelle vidéo ancienne de 48 h placée dans la file privée pour révision');
   ok(!vs.some(v=>['810002','810003'].includes(v.id)),'@viramimoza : dinosaures et contenu suggestif rejetés');
   ok(r.data.authorSync?.viramimoza?.lastSeenId==='810004'||r.data.authorSync?.viramimoza?.lastSeenId==='810003','dernier id de @viramimoza enregistré');
   const q=spawnSync(process.execPath,[path.join(tmp,'tools/refresh.mjs'),'--print-queries'],{encoding:'utf8'});

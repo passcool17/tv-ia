@@ -34,21 +34,58 @@ node tools/refresh.mjs /chemin/dump-recherche.json --since 4h --dry-run
 
 Affiche le résultat sans écrire `data/videos.json`.
 
-## Priorité à @viramimoza (1.2.1)
+## Comptes prioritaires et révision visuelle privée (1.2.2)
 
-À chaque rafraîchissement de 4 heures, exécuter `node tools/refresh.mjs --print-queries`. La section `authorPriority.viramimoza` fournit la recherche `from:viramimoza has:videos -is:retweet` et `since_id`, lu dans `data/videos.json` → `authorSync.viramimoza.lastSeenId`. Cette recherche n’a **aucune limite de 4 heures**. Récupérer toutes les pages depuis ce dernier id, en gardant au moins 150 lectures X de réserve pour les prochains rafraîchissements.
+À chaque rafraîchissement de 4 heures, exécuter `node tools/refresh.mjs --print-queries`. `authorPriority` contient une recherche et un curseur distinct pour @viramimoza, @KediVeKokteyl et @u_kiyonma. Récupérer toutes les pages depuis le dernier `since_id`, **sans limite de 4 heures**, en gardant au moins 150 lectures X en réserve.
 
-```
-node tools/refresh.mjs /chemin/dump-recherche.json --author-dump /chemin/viramimoza.json --since 4h --check
-```
+    node tools/refresh.mjs /chemin/dump-recherche.json --author-dump /chemin/viramimoza.json --author-dump /chemin/kedi.json --author-dump /chemin/kiyonma.json --since 4h --check
 
-Le fichier de l’auteur est un résultat X ou une liste de toutes ses pages, dans l’ordre. Si la dernière page contient encore `meta.next_token`, ou avec `--author-partial`, `lastSeenId` ne change pas. Les posts écartés sont inscrits avec leur raison dans `authorSync.viramimoza.skipped`.
+Chaque fichier est un résultat X ou une liste de pages dans l’ordre. Si la dernière page contient encore `meta.next_token`, ou avec `--author-partial`, `lastSeenId` ne change pas. Pour l’historique, utiliser `--backfill-dump`, qui a son propre curseur `backfillUntilId`. X a déjà renvoyé une page vide alors que des posts plus anciens existaient ; vérifier avant de déclarer l’historique terminé.
 
-Les nouveaux posts de ce compte sont ajoutés dans Chats drôles, même lorsque leur légende ne contient que des émojis. Ils restent `kid_safe: false` et `needs_review: true`, et sont masqués dans l’application jusqu’à la vérification visuelle. Vérifier aussi la lecture sans connexion. Après ces vérifications, mettre `kid_safe: true`, retirer `needs_review` et renseigner `logged_out_play`. Retirer une vidéo refusée et inscrire son id et la raison dans `skipped`. Les filtres contre les dinosaures et le contenu suggestif s’appliquent toujours.
+Aucune nouvelle vidéo de ces trois comptes n’est publiée automatiquement. Après les filtres, elles vont dans la file privée `/workspace/apps/tv-ia-pending/data/pending.json`, hors du dépôt publié et du cache hors ligne. `TV_IA_PENDING_DIR` permet de choisir un autre dossier privé ; un dossier situé dans le dépôt est refusé. Chaque entrée contient `id`, `author`, `caption`, `preview_image_url` et `media_thumbnails`.
 
-Chaque rafraîchissement place la vidéo `pinned: true` en premier, puis @viramimoza, puis les autres vidéos selon leur note comique. Le champ `pinned` existant est conservé. Dans l’application, la priorité de @viramimoza s’applique à Chats drôles et à son Auto-suivant ; la vidéo épinglée apparaît aussi en premier dans les autres listes qui la contiennent.
+Les nouveaux posts des comptes prioritaires, les choix de Pascal et les vidéos semblables aux choix de Pascal passent tous par cette file. Sur l’ordinateur partagé, chaque import prépare aussi un dossier visuel dans `/workspace/qa/tv-ia/pending/AAAA-MM-JJ/`, avec cinq images extraites par vidéo. `--no-review-pack` reporte cette étape. Dans une autre copie, `--review-pack` la déclenche. `TV_IA_REVIEW_DIR` change le dossier de destination. Il faut Python avec Pillow et ffmpeg.
 
-Historique : pour importer d’anciennes pages, passer leur résultat dans le fichier principal ou dans `--author-dump`. Si `--author-dump` sert uniquement à l’historique, ajouter `--author-partial` pour conserver le curseur des nouveaux posts, puis mettre à jour manuellement `backfillUntilId` avec le plus ancien id récupéré. X a déjà renvoyé une page vide alors que des posts plus anciens existaient ; vérifier avant de déclarer l’historique terminé. Les résultats déjà récupérés mais pas encore vérifiés sont listés dans `pendingReview`.
+    node tools/review-pack.mjs --author viramimoza --limit 48 --out /workspace/qa/tv-ia/pending/viramimoza-1
+
+Les options comprennent `--author`, `--limit`, `--date`, `--out`, `--cache`, `--preview-only` et `--picks --merge`. Les planches `contact-*.png` montrent jusqu’à 12 vidéos, 4 colonnes × 3 lignes, avec leur identifiant. `index.html` donne la liste complète. Les décisions déjà inscrites sont conservées.
+
+Dans `approvals.json`, le Testeur QA écrit `"approve"`, `"reject"` ou laisse `null`, avec une raison. Chercher alcool, lingerie, contenu suggestif et dinosaures dans toutes les images, et ouvrir la vidéo originale en cas de doute. L’extraction ne détecte pas automatiquement ces éléments. Pour @KediVeKokteyl, dont le nom et la biographie mentionnent des cocktails, approuver seulement les vidéos de chats clairement sans alcool.
+
+    node tools/approve.mjs /workspace/qa/tv-ia/pending/AAAA-MM-JJ/approvals.json --dry-run
+    node tools/approve.mjs /workspace/qa/tv-ia/pending/AAAA-MM-JJ/approvals.json
+
+L’approbation vérifie la lecture dans X sans connexion avant d’ajouter la vidéo à `data/videos.json`. Le refus est enregistré dans `rejected.json` privé et dans les listes publiques d’identifiants écartés ; un refus ne revient jamais dans la file. `blockedIds` contient aussi les deux vidéos retirées par le correctif 1.2.1b. Ces commandes modifient seulement les fichiers locaux ; publier demande un accord séparé.
+
+Ordre dans Chats drôles : vidéo épinglée `2137938660053991446`, puis choix individuels de Pascal, @viramimoza, @KediVeKokteyl, @u_kiyonma, vidéos semblables aux choix de Pascal, puis les autres.
+
+## Choix de Pascal : un seul post
+
+    node tools/pick.mjs https://x.com/auteur/status/123456789
+
+Cette commande ajoute uniquement le post indiqué au groupe « Choix de Pascal », en tête du dossier visuel. Elle retire les doublons selon l’identifiant du post et vérifie la lecture sans connexion. Options : `--channel chats`, `--dump résultat.json`, `--out dossier`. Le post reste privé jusqu’à l’approbation visuelle.
+
+## Profil de style des 12 choix de Pascal
+
+Les 12 références sont dans `data/reference-picks.json`. Ce fichier sert seulement de référence et n’ajoute aucune vidéo à l’application.
+
+- Des chats réalistes créés par IA, seuls ou en famille.
+- Ils font des activités humaines : cuisiner, manger de gros repas, nettoyer et conduire.
+- Comédie visuelle douce et absurde, compréhensible même sans légende.
+- Vidéos verticales, avec des plans rapprochés et des décors du quotidien.
+- Durée de 7 à 109 secondes, le plus souvent autour de 20 secondes.
+
+À chaque rafraîchissement, `tools/refresh.mjs` calcule une ressemblance de 0 à 10 à partir des légendes, mots-dièses, textes alternatifs, de l’auteur, du format et de la durée. À partir de 7, la vidéo est considérée comme semblable et attend une validation visuelle. Une nouvelle vidéo semblable passe dans Chats drôles si aucune catégorie n’est imposée. Tous les filtres restent actifs. La ressemblance ne repose pas sur une analyse des images.
+
+Alterner quelques recherches parmi les suivantes en respectant la réserve de 150 lectures X. Elles sont aussi affichées par `--print-queries` dans `referenceSimilar`.
+
+- Anglais : `AI cat cooking`, `AI cats kitchen funny`, `AI cat eating noodles`, `AI cats acting like humans`, `funny AI kitten family`, `AI cat wearing clothes funny`.
+- Français : `chat IA cuisine`, `chats IA qui cuisinent`, `chat IA drôle repas`, `chats IA comme des humains`, `chatons IA famille drôle`.
+- Turc : `yapay zeka kedi yemek`, `yapay zeka komik kedi`, `AI kedi mutfak`, `komik kedi şef`.
+- Japonais : `AI猫 料理`, `AI猫 面白い`, `猫 面白い ドタバタ`, `AI猫 ご飯`.
+- Espagnol : `gato IA cocinando`, `gatos IA divertidos`.
+- Allemand : `KI Katze kocht`, `lustige KI Katzen`.
+- Chinois : `AI猫咪 做饭`, `AI猫咪 搞笑`.
 
 Vérifier la lecture sans connexion de toute la liste :
 
@@ -98,9 +135,13 @@ funny est une note de 0 à 10 :
 
 Les vidéos relues ont funnySource: "manual" et gardent leur note. Les nouvelles vidéos reçoivent une estimation automatique (funnySource: "heuristic") à partir de mots comme funny, lol, slapstick, meme, drôle et des émojis 😂 🤣. Les chansons restent permises si elles conviennent aux enfants ; elles sont marquées music: true et reçoivent une note plus basse. Une musique de fond sous un gag ne suffit pas à réduire la note. Pour une correction qui prime sur tout, écris funnyOverride entre 0 et 10.
 
-Dans l’appli, chaque chaîne est triée par note comique décroissante, puis par date de publication décroissante. Le script trie par note comique, puis par mentions J’aime et vues. La vidéo du jour est la vidéo sûre et lisible la plus drôle de toute la liste. « Surprise » et « Auto-suivant » utilisent un tirage pondéré : chaque tranche de 2,5 points double le poids.
+Dans l’appli, après les priorités décrites plus haut, chaque chaîne est triée par note comique décroissante, puis par date de publication décroissante. Le script trie par note comique, puis par mentions J’aime et vues. La vidéo du jour est la vidéo sûre et lisible la plus drôle de toute la liste. « Surprise » et « Auto-suivant » utilisent un tirage pondéré : chaque tranche de 2,5 points double le poids.
 
 Les votes « J’aime » et « J’aime moins » restent dans le navigateur du spectateur et modifient seulement son affichage. Le script de rafraîchissement ne peut pas les lire.
 
 ## Mode cinéma (1.2.1)
 js/cinema.js contient le format des vidéos non carrées et les hauteurs mesurées des intégrations X à 550 px. Pour une nouvelle vidéo, mediaRatio peut être ajouté à son entrée dans data/videos.json (largeur / hauteur de la zone vidéo). Sans cette valeur, le mode cinéma suppose une zone carrée, le format le plus courant. La position est calculée à partir de la hauteur de l’iframe communiquée par X.
+
+## Alcool et contenus suggestifs (1.2.2)
+
+tools/review.mjs filtre les légendes qui mentionnent de l’alcool en turc, anglais, français et en japonais, ainsi que les contenus suggestifs. Le nom du compte @KediVeKokteyl et sa biographie ne suffisent pas à rejeter une vidéo ; chaque image doit quand même être vérifiée par une personne.

@@ -24,6 +24,7 @@ try {
   let script = fs.readFileSync(path.join(root, 'tools/refresh.mjs'), 'utf8');
   if (prove) script = script.replace(/const isSuggestive = .*;/, 'const isSuggestive = () => false;');
   fs.writeFileSync(path.join(tmp, 'tools/refresh.mjs'), script);
+  fs.copyFileSync(path.join(root,'tools','review.mjs'),path.join(tmp,'tools','review.mjs'));
 
   const bad = ['SEXY', 'sex', 'NSFW', 'Hot Girl', 'TWERK', 'OnlyFans', 'thirst trap', 'Hot Chocolate - You Sexy Thing', '#twerking'];
   const good = ['Essex cats', 'sextet of cats', 'hot chocolate', 'AI cat dancing', 'Thirstless'];
