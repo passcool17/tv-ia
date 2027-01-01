@@ -185,6 +185,7 @@ function renderDaily() {
   btn.id = "dailyWatch";
   btn.textContent = t("dailyWatch");
   btn.addEventListener("click", () => {
+    pushView();
     state.channel = v.category;
     const list = channelVideos();
     state.index = Math.max(0, list.findIndex((x) => x.id === v.id));
@@ -211,9 +212,11 @@ function renderChannels() {
     const label = id === "recent" ? recentLabel() : t("ch_" + id);
     b.textContent = label + " · " + n;
     b.addEventListener("click", () => {
+      pushView();
       state.channel = id;
       state.index = 0;
       renderAll();
+      document.querySelector('.channel[data-channel="' + id + '"]')?.focus({ preventScroll: true });
     });
     root.append(b);
   }
@@ -236,7 +239,7 @@ function renderPlaylist() {
     b.type = "button";
     b.className = "daily-watch";
     b.textContent = t("emptyFavAction");
-    b.addEventListener("click", () => { state.channel = "chats"; state.index = 0; renderAll(); });
+    b.addEventListener("click", () => { pushView(); state.channel = "chats"; state.index = 0; renderAll(); });
     empty.append(h, p, b);
     return;
   }
@@ -261,7 +264,7 @@ function renderPlaylist() {
     c.className = "c";
     c.textContent = "@" + v.author_handle + " · " + (i + 1);
     b.append(title, c);
-    b.addEventListener("click", () => { state.index = i; renderAll(); });
+    b.addEventListener("click", () => { pushView(); state.index = i; renderAll(); document.querySelector('#playlist button[data-id="' + v.id + '"]')?.focus({ preventScroll: true }); });
     li.append(b);
     ol.append(li);
   });
@@ -319,6 +322,7 @@ function renderAll() {
 function step(dir) {
   const list = channelVideos();
   if (!list.length) return;
+  pushView();
   state.index = (state.index + dir + list.length) % list.length;
   renderAll();
   navigator.vibrate?.(10);
@@ -359,17 +363,99 @@ function bindSwipe() {
   }
 }
 
+const viewHistory = [];
+
+function snapshotView() {
+  return { channel: state.channel, index: state.index };
+}
+
+function pushView() {
+  const snap = snapshotView();
+  const last = viewHistory[viewHistory.length - 1];
+  if (last && last.channel === snap.channel && last.index === snap.index) return;
+  viewHistory.push(snap);
+  if (viewHistory.length > 30) viewHistory.shift();
+}
+
+function focusables() {
+  const dlg = $("aboutDlg");
+  const root = dlg.open ? dlg : document;
+  return [...root.querySelectorAll("button:not([disabled]), a[href]")].filter((el) => {
+    if (el.closest("[hidden]")) return false;
+    if (el.classList.contains("skip") && document.activeElement !== el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  });
+}
+
+function moveFocus(dir) {
+  document.body.classList.add("key-nav");
+  const items = focusables();
+  if (!items.length) return;
+  const cur = document.activeElement;
+  if (!items.includes(cur)) {
+    items[0].focus({ preventScroll: true });
+    items[0].scrollIntoView({ block: "nearest", inline: "nearest" });
+    return;
+  }
+  const a = cur.getBoundingClientRect();
+  const ax = a.left + a.width / 2;
+  const ay = a.top + a.height / 2;
+  let best = null;
+  let bestScore = Infinity;
+  for (const el of items) {
+    if (el === cur) continue;
+    const b = el.getBoundingClientRect();
+    const dx = b.left + b.width / 2 - ax;
+    const dy = b.top + b.height / 2 - ay;
+    let primary;
+    let secondary;
+    if (dir === "left") { if (dx >= -6) continue; primary = -dx; secondary = Math.abs(dy); }
+    else if (dir === "right") { if (dx <= 6) continue; primary = dx; secondary = Math.abs(dy); }
+    else if (dir === "up") { if (dy >= -6) continue; primary = -dy; secondary = Math.abs(dx); }
+    else { if (dy <= 6) continue; primary = dy; secondary = Math.abs(dx); }
+    const score = primary + secondary * 2.4;
+    if (score < bestScore) { bestScore = score; best = el; }
+  }
+  if (!best) return;
+  best.focus({ preventScroll: true });
+  best.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+function goBack() {
+  const dlg = $("aboutDlg");
+  if (dlg.open) { dlg.close(); $("aboutBtn").focus({ preventScroll: true }); return; }
+  if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+  const prev = viewHistory.pop();
+  if (!prev) return;
+  state.channel = prev.channel;
+  state.index = prev.index;
+  renderAll();
+}
+
 function bindKeys() {
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest("dialog, input, textarea")) return;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-    else if (e.key === " " || e.code === "Space") {
-      if (e.target.closest("button")) return;
+    const back = e.key === "Escape" || e.key === "Backspace" || e.key === "BrowserBack" || e.keyCode === 10009;
+    if (back) {
+      if (e.target instanceof Element && e.target.closest("input, textarea")) return;
+      e.preventDefault();
+      goBack();
+      return;
+    }
+    if (e.target instanceof Element && e.target.closest("input, textarea")) return;
+    const arrows = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+    if (arrows[e.key]) {
+      e.preventDefault();
+      moveFocus(arrows[e.key]);
+      return;
+    }
+    if (e.key === " " || e.code === "Space") {
+      if (e.target.closest("button, a")) return;
       e.preventDefault();
       toggleAuto();
     }
   });
+  document.addEventListener("pointerdown", () => document.body.classList.remove("key-nav"), true);
 }
 
 function toggleAuto() {

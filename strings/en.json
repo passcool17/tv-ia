@@ -31,7 +31,7 @@
   "loading": "Loading the video…",
   "position": "{i} / {n}",
   "hintSwipe": "Swipe up or down to change video.",
-  "hintKeys": "Arrow keys change video. Space turns auto-next on or off.",
+  "hintKeys": "On a remote, arrows move focus and OK selects. Back returns to the previous view.",
   "about": "About",
   "aboutText": "AI TV shows original posts from X with the official X player. Videos are not copied or hosted here. Each video credits its author.",
   "kidsNote": "Picked to be fine for ages 13 and up.",

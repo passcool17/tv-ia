@@ -63,11 +63,10 @@ await page.locator('#prevBtn').click();
 await page.waitForTimeout(300);
 ok(await page.locator('#nowTitle').innerText() === title1, 'bouton précédente revient');
 await page.keyboard.press('ArrowRight');
-await page.waitForTimeout(300);
-ok(await page.locator('#nowTitle').innerText() === title2, 'flèche droite suivante');
-await page.keyboard.press('ArrowLeft');
-await page.waitForTimeout(300);
-ok(await page.locator('#nowTitle').innerText() === title1, 'flèche gauche précédente');
+await page.waitForTimeout(200);
+ok(await page.locator('#nowTitle').innerText() === title1, 'flèche droite déplace le focus, ne change pas la vidéo');
+const focused = await page.evaluate(() => document.activeElement && document.activeElement.id);
+ok(!!focused || await page.evaluate(() => document.activeElement !== document.body), 'une flèche donne le focus à un élément: ' + focused);
 
 await page.locator('#favBtn').click();
 const favs = await page.evaluate(() => JSON.parse(localStorage.getItem('tv-ia-favorites') || '[]'));

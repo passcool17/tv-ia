@@ -31,7 +31,7 @@
   "loading": "Chargement de la vidéo…",
   "position": "{i} / {n}",
   "hintSwipe": "Glisse vers le haut ou le bas pour changer de vidéo.",
-  "hintKeys": "Les flèches changent de vidéo. Espace active ou coupe l’auto-suivant.",
+  "hintKeys": "Sur une télécommande, les flèches déplacent le focus et OK choisit. Retour revient en arrière.",
   "about": "À propos",
   "aboutText": "TV IA montre les posts originaux de X avec le lecteur officiel de X. Les vidéos ne sont ni copiées ni hébergées ici. Chaque vidéo crédite son auteur.",
   "kidsNote": "Choisies pour convenir dès 13 ans.",
