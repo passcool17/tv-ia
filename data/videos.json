@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1b",
   "updated": "2027-01-01",
   "channels": [
     {
@@ -520,82 +520,6 @@
       }
     },
     {
-      "id": "2138952596509360488",
-      "url": "https://x.com/viramimoza/status/2138952596509360488",
-      "author_handle": "viramimoza",
-      "author_name": "viramimoza",
-      "text": "Des chats organisent une grande fête de fin d’année.",
-      "category": "chats",
-      "likes": 276,
-      "views": 3127,
-      "duration_s": 51,
-      "created_at": "2027-01-01T10:56:53.000Z",
-      "added": "2027-01-01",
-      "addedAt": "2027-01-01T17:22:20.847Z",
-      "lang": "qme",
-      "kid_safe": true,
-      "ai_evidence": "Vidéo de @viramimoza vérifiée visuellement : scène animée adaptée aux 13 ans et plus.",
-      "funny": 6,
-      "funnySource": "manual",
-      "music": true,
-      "authorPriority": true,
-      "pinned": false,
-      "logged_out_play": {
-        "ok": true,
-        "checked": "2027-01-01",
-        "profile": "Chrome neuf, sans connexion X"
-      },
-      "mediaRatio": 1,
-      "embedLayout": {
-        "compact": [
-          742,
-          120.51
-        ],
-        "spacious": [
-          753,
-          127.51
-        ]
-      }
-    },
-    {
-      "id": "2138950556911542362",
-      "url": "https://x.com/viramimoza/status/2138950556911542362",
-      "author_handle": "viramimoza",
-      "author_name": "viramimoza",
-      "text": "Des chats se retrouvent dans la neige pour les fêtes.",
-      "category": "chats",
-      "likes": 206,
-      "views": 1260,
-      "duration_s": 15,
-      "created_at": "2027-01-01T10:48:47.000Z",
-      "added": "2027-01-01",
-      "addedAt": "2027-01-01T17:22:20.847Z",
-      "lang": "qme",
-      "kid_safe": true,
-      "ai_evidence": "Vidéo de @viramimoza vérifiée visuellement : scène animée adaptée aux 13 ans et plus.",
-      "funny": 6,
-      "funnySource": "manual",
-      "music": false,
-      "authorPriority": true,
-      "pinned": false,
-      "logged_out_play": {
-        "ok": true,
-        "checked": "2027-01-01",
-        "profile": "Chrome neuf, sans connexion X"
-      },
-      "mediaRatio": 1,
-      "embedLayout": {
-        "compact": [
-          742,
-          120.51
-        ],
-        "spacious": [
-          753,
-          127.51
-        ]
-      }
-    },
-    {
       "id": "2138944909964980658",
       "url": "https://x.com/viramimoza/status/2138944909964980658",
       "author_handle": "viramimoza",
@@ -638,7 +562,7 @@
       "url": "https://x.com/viramimoza/status/2138943970646376802",
       "author_handle": "viramimoza",
       "author_name": "viramimoza",
-      "text": "Des oiseaux construisent un énorme bonhomme de neige.",
+      "text": "Dans la neige, des chatons en haut-de-forme passent de 2026 à 2027.",
       "category": "chats",
       "likes": 168,
       "views": 617,
@@ -4204,8 +4128,20 @@
         {
           "id": "2131313507450707975",
           "reason": "possibly-suggestive"
+        },
+        {
+          "id": "2138952596509360488",
+          "reason": "qa-alcohol-and-suggestive"
+        },
+        {
+          "id": "2138950556911542362",
+          "reason": "qa-alcohol"
         }
       ]
     }
-  }
+  },
+  "blockedIds": [
+    "2138952596509360488",
+    "2138950556911542362"
+  ]
 }

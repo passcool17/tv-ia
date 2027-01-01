@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.2.1, prototype publié. La 1.2.0 a été testée par le Testeur QA (réussie) ; la 1.2.1 attend sa vérification.
+État : version 1.2.1b, correctif publié. Le Testeur QA a vérifié la 1.2.1 : tout était réussi sauf deux vidéos refusées, retirées dans ce correctif.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -35,6 +35,11 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
+### 1.2.1b — 1er janvier 2027
+- Retrait de deux vidéos de @viramimoza refusées par le Testeur QA (alcool ou contenu suggestif). Leurs identifiants sont dans blockedIds de data/videos.json ; le rafraîchissement ne les réajoute pas.
+- Correction de la légende de la vidéo 2138943970646376802.
+- Cache hors ligne : tv-ia-1.2.1b.
+
 ### 1.2.1 — 1er janvier 2027
 - Mode cinéma : grand bouton sur le lecteur et bouton dans la barre de commandes. L’intégration officielle de X est agrandie et recadrée sur la vidéo, sans modifier le contenu de X. La vidéo entière reste visible ; des bandes sombres apparaissent si son format diffère de celui de l’écran.
 - Il faut toucher le bouton Lecture de X pour démarrer la vidéo. Toucher l’écran affiche « Quitter » pendant 3 secondes ; Retour, Échap et la touche 10009 quittent aussi ce mode. Suivante, précédente, glissement et Auto-suivant conservent le mode cinéma.

@@ -1,4 +1,4 @@
-const VERSION = '1.2.1';
+const VERSION = '1.2.1b';
 const CACHE = 'tv-ia-' + VERSION;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js', 'js/extras.js', 'js/ranking.js', 'js/cinema.js', 'js/parental.js',

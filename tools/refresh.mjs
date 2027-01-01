@@ -148,7 +148,9 @@ function recordAuthorSkip(postId, reason) {
   authorSync.pendingReview = (authorSync.pendingReview || []).filter((id) => id !== postId);
 }
 const incomingDinos = new Set(incomingPosts.filter((p) => p.dino).map((p) => p.id));
+const blockedIds = new Set((data.blockedIds || []).map(String));
 const removedExisting = data.videos.filter((v) =>
+  blockedIds.has(String(v.id)) ||
   isSuggestive(v.text, v.author_name, v.author_handle) ||
   isDinosaur(v.text, v.author_name, v.author_handle, v.alt, v.alt_text, ...(Array.isArray(v.hashtags) ? v.hashtags : [])) ||
   incomingDinos.has(v.id)
@@ -181,6 +183,7 @@ const incoming = incomingPosts;
 const added = [];
 const skipped = [];
 for (const p of incoming) {
+  if (blockedIds.has(String(p.id))) { skipped.push([p.id, 'permanently-blocked']); continue; }
   const featured = String(p.handle).toLowerCase() === 'viramimoza';
   if (p.dino) {
     skipped.push([p.id, 'dinosaur']);
@@ -345,7 +348,7 @@ if (authorSync) {
       if (post && String(post.handle).toLowerCase() === 'viramimoza') recordAuthorSkip(postId, 'logged-out-playback-failed');
     }
   }
-  authorSync.pendingReview = (authorSync.pendingReview || []).filter((id) => !present.has(id) && !authorSkipped.has(id));
+  authorSync.pendingReview = (authorSync.pendingReview || []).filter((id) => !present.has(id) && !authorSkipped.has(id) && !blockedIds.has(String(id)));
 }
 
 chooseDaily();
