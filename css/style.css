@@ -779,3 +779,26 @@ body.app-fullscreen:not(.cinema-mode) #controls .phone-ctrl-label { display: non
     grid-column: 1 / -1; grid-row: 5;
   }
 }
+
+/* 1.2.3: separate row for cinema entry, below the entire X post and its links. */
+body:not(.app-fullscreen) #cinemaBigBtn {
+  position: relative;
+  display: flex;
+  inset: auto;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin: 4px auto 8px;
+  min-height: 44px;
+  padding: 4px 14px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: .95rem;
+}
+body:not(.app-fullscreen) #cinemaBigBtn svg { width: 22px; height: 22px; }
+body:not(.app-fullscreen) #stage { padding-bottom: 0; }
+body:not(.app-fullscreen) .swipe-zone.bottom { bottom: 56px; }
+body:not(.app-fullscreen) .swipe-zone.left,
+body:not(.app-fullscreen) .swipe-zone.right { bottom: 56px; }
+/* Full screen already provides a cinema button in the control bar. */
+body.app-fullscreen:not(.cinema-mode) #cinemaBigBtn { display: none; }
+#meta .credit a { white-space: nowrap; }

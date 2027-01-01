@@ -39,7 +39,7 @@ try {
       attachments: { media_keys: ['m' + i] },
       public_metrics: { like_count: 10 }
     });
-    media.push({ media_key: 'm' + i, type: 'video', duration_ms: 10000 });
+    media.push({ media_key: 'm' + i, type: 'video', duration_ms: 10000, alt_text: 'A cat' });
   });
 
   const fixture = structuredClone(data);

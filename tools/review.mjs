@@ -156,6 +156,12 @@ export function isAlcohol(...values) {
     const raw = String(value || '').normalize('NFKC');
     if (ALCOHOL_EMOJI.test(raw) || ASIAN_ALCOHOL.test(raw)) return true;
     const n = normalize(raw).replace(/\bfor (?:[a-z]+ ){0,2}sake\b/g, ' ');
+    for (const tag of raw.match(/#[\p{L}\p{N}_]+/gu) || []) {
+      const t = normalize(tag.slice(1));
+      if (/^(?:beer|wine|cocktail|sarap|kokteyl|biere)|^(?:bira|raki|sake)(?:s|cat|cats|kedi|party|lover|time|drinking)?$/u.test(t)
+          || /(?:beer|wine|cocktail|bira|sarap|kokteyl|biere)s?$/u.test(t)) return true;
+    }
+    if (word('sakes|beers?|beer\\p{L}*|cocktail\\p{L}*|vin rouge|vin blanc').test(n)) return true;
     return ALCOHOL.test(n) || /(?:^|[^\p{L}])soû(?:l|le|ls|les)(?:$|[^\p{L}])/iu.test(raw);
   });
 }
@@ -198,12 +204,80 @@ export function isDinosaur(...values) {
   });
 }
 
+// 1.2.3: additional safety and subject filters.
+export function isTurkishVulgar(...values) {
+  return values.some((value) => {
+    const raw = String(value || '').normalize('NFKC').replace(/İ/g, 'i').toLowerCase()
+      .replace(/https?:\/\/\S+/g, ' ');
+    const split = raw.replace(/_/g, ' ');
+    // Preserve Turkish letters: English "got", "sick" and Turkish "sık" are not vulgar.
+    for (const token of split.match(/[\p{L}\p{N}]+/gu) || []) {
+      if (token.startsWith('göt') || token.startsWith('bunak') || token.startsWith('bunağ')) return true;
+      if (token.startsWith('sik')) return true;
+    }
+    return false;
+  });
+}
+
+const CATS = /(?:猫|ねこ|ネコ|にゃ|ニャ|キティ|ハチワレ|二毛|三毛|茶猫|こねこ|[🐱🐈😺😸😹😻😼😽😾😿🙀])|(?:^|[^\p{L}])(?:cats?|cat[sz]|kitt(?:y|ies)|kittens?|meows?|felines?|chats?|chatons?|chattes?|minous?|matous?|kedi[\p{L}]*|kedicik[\p{L}]*|pisi[\p{L}]*|miyav[\p{L}]*|gatos?|gatt[oi]|katzen?)(?=$|[^\p{L}])/iu;
+const CAT_COMPOUND = /(?:funny|ai|cute|baby|orange|black|crazy|silly)cats?|cats?(?:memes?|videos?|lovers?|sof)|kedivideo|kediai|aicat/iu;
+
+const ANIMALS = /(?:犬|いぬ|イヌ|わんこ|動物|どうぶつ|小鳥|鳥|うさぎ|ウサギ|兎|パンダ|柴犬|アヒル|ペンギン|ハムスター|亀|カメ|熊|クマ|狐|キツネ|猿|サル|馬|牛|豚|羊|鶏|ニワトリ|[🐶🐕🦮🐩🐾🐰🐇🐹🐻🐻‍❄️🐼🐨🐯🦁🐮🐷🐸🐵🦊🐧🐦🐤🐥🦆🦉🐴🐔🦢🦭🦦🦫🦔🐊🐬🐳🐠🐘🦒🐑🐐🐺🦝🐁🐀])/u;
+const ANIMAL_WORDS = word([
+ 'dogs?','pupp(?:y|ies)','doggy','dogs','animals?','pets?','wildlife','bunn(?:y|ies)','rabbits?','pandas?','otters?','hamsters?','birds?','parrots?','ducks?','ducklings?','capybaras?','monkeys?','penguins?','goats?','horses?','pon(?:y|ies)','turtles?','tortoises?','raccoons?','bears?','fox(?:es)?','lions?','tigers?','elephants?','giraffes?','zebras?','cows?','pigs?','piglets?','sheeps?','lambs?','chickens?','hens?','roosters?','geese','goose','frogs?','squirrels?','hedgehogs?','mice','mouse','rats?','deers?','wol(?:f|ves)','seals?','dolphins?','whales?','fish','shark','owls?','sloths?','alpacas?','llamas?','donkeys?','puppies','cubs?','zoo',
+ 'chiens?','chiots?','animaux','animal','lapins?','canards?','oiseaux?','pandas?','loutres?','poussins?','poules?','vaches?','chevaux','chevaux','ours','renards?','singes?','tortues?','moutons?','cochons?','chevres?','souris','grenouilles?','poissons?',
+ 'kopek[\p{L}]*','hayvan[\p{L}]*','kus(?:lar[\p{L}]*)?','tavsan[\p{L}]*','ordek[\p{L}]*','tavuk[\p{L}]*','inek[\p{L}]*','koyun[\p{L}]*','fare[\p{L}]*','balik[\p{L}]*','penguen[\p{L}]*',
+ 'perros?','animales'
+].join('|'));
+
+export function hasCatSubject(...values) {
+ return values.some((v) => {
+   const raw=String(v||'').normalize('NFKC').replace(/https?:\/\/\S+/g,' ');
+   const n=normalize(raw).replace(/(\d)/g,' ');
+   return CATS.test(raw) || CATS.test(n) || CAT_COMPOUND.test(n);
+ });
+}
+export function hasAnimalSubject(...values) {
+ if(hasCatSubject(...values))return true;
+ return values.some((v)=>{
+   const raw=String(v||'').normalize('NFKC').replace(/https?:\/\/\S+/g,' ');
+   return ANIMALS.test(raw) || ANIMAL_WORDS.test(normalize(raw))
+      || /(?:funny|cute|ai|baby)(?:dogs?|animals?|pets?)|(?:dogs?|animals?)(?:memes?|videos?)/iu.test(normalize(raw));
+ });
+}
+
+const SPORT = word(['dodgers?','baseball','mlb','sumo','marathons?','marathon[\p{L}]*','boxing','boxer','boxe','kickboxing'].join('|'));
+const JAPANESE_SPORT=/ドジャース|野球|相撲|マラソン|ボクシング|キックボクシング/u;
+
+export function subjectReason(p) {
+ const content=[p.text??p.caption??'',...(p.check_fields||[])].map(v=>String(v||''));
+ const handle=String(p.handle??p.author_handle??p.author??'').replace(/^@/,'').toLowerCase();
+ if(handle==='u_kiyonma' && content.some(v=>SPORT.test(normalize(v))||JAPANESE_SPORT.test(v.normalize('NFKC'))) && !hasCatSubject(...content)) return 'sport-without-cat';
+ if(p.pick)return null;
+ const priority=!!authorOf(handle);
+ const category=p.category || null;
+ if(!priority && category && !['chats','animaux','bebes'].includes(category))return null;
+ if(hasAnimalSubject(...content))return null;
+
+ // An empty caption or neutral emojis cannot identify the subject.
+ // Priority accounts may send such posts to private visual review only.
+ const meaningful=content.join(' ').replace(/https?:\/\/\S+/g,' ').replace(/[\p{P}\p{S}\p{Z}\p{C}\p{N}\s]/gu,'');
+ if(priority && !meaningful)return null;
+
+ if(!priority && !category){
+   const t=normalize(content.join(' '));
+   if(word('space|outer space|astronauts?|galax(?:y|ies)|planets?|saturn|jupiter|mars|moon|espace|astronaute|lune|music|musical|dance|dancing|song|songs|musique|danse|trailer|film|cinema|movie|short film').test(t))return null;
+ }
+ return 'no-animal-subject';
+}
+
 export function reviewReason(p) {
   const content = [p.caption ?? p.text ?? '', ...(p.check_fields || [])];
   const author = [p.author_name ?? p.name ?? '', p.author_handle ?? p.author ?? p.handle ?? ''];
   if (p.dino || isDinosaur(...content, ...author)) return 'dinosaur';
   if (isSuggestive(...content, ...author) || isExtraSuggestive(...content, ...author)) return 'suggestive-text';
   if (isAlcohol(...content, p.author_name ?? p.name ?? '')) return 'alcohol-text';
+  if (isTurkishVulgar(...content, ...author)) return 'unsafe-text';
   if (p.sensitive || content.some((v) => BAD.test(String(v || ''))) || author.some((v) => BAD.test(String(v || '')))
       || isExtraUnsafe(...content, ...author)) return 'unsafe-text';
   return null;

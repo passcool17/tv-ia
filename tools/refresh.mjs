@@ -13,7 +13,7 @@ import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import {
   AUTHORS, authorOf, loadReview, saveReview, lockReview, writeJson,
-  BAD, SUGGESTIVE, isDinosaur, reviewReason, isAlcohol
+  BAD, SUGGESTIVE, isDinosaur, reviewReason, isAlcohol, isTurkishVulgar, subjectReason
 } from './review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -336,6 +336,21 @@ for (const p of incoming) {
     continue;
   }
   if (known.has(p.id)) continue;
+  const inferred = featured ? null : guessCategory(p.text);
+  const subject = subjectReason(featured ? p : {
+    ...p,
+    category: p.category || (inferred !== 'absurde' ? inferred : null)
+  });
+  if (subject) {
+    skipped.push([p.id, subject]);
+    if (featured) recordAuthorSkip(p.id, subject, p.handle);
+    continue;
+  }
+  if (isTurkishVulgar(p.text, ...p.check_fields, p.name, p.handle)) {
+    skipped.push([p.id, 'unsafe-text']);
+    if (featured) recordAuthorSkip(p.id, 'unsafe-text', p.handle);
+    continue;
+  }
   // A general search must not publish a post that is already waiting for visual review.
   if (!featured && (pendingIds.has(String(p.id)) || reference?.picks?.some((x) => String(x.id) === String(p.id)))) {
     skipped.push([p.id, 'awaiting-visual-review']);

@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.2.2, prototype publié. Les 12 « Choix de Pascal » ont été approuvés visuellement par le Testeur QA.
+État : version 1.2.3, prototype publié. Les 12 « Choix de Pascal » et les 129 nouvelles vidéos de @KediVeKokteyl et @u_kiyonma ont été approuvés visuellement par le Testeur QA.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -35,6 +35,15 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
+### 1.2.3 — 1er janvier 2027
+- Ajout de 129 vidéos IA approuvées visuellement : 33 de @KediVeKokteyl et 96 de @u_kiyonma, avec des légendes courtes en français.
+- 232 vidéos refusées par le Testeur QA ajoutées au blocage permanent (`blockedIds`). Nouveaux filtres d’importation : sujet animal, vocabulaire vulgaire turc, alcool et sports sans chat.
+- Traduction en français des légendes de deux « Choix de Pascal » (2139024183497564437 et 2139047279277281587).
+- Bouton « Mode cinéma » sur sa propre ligne, sous la carte X et ses liens.
+- Ordre inchangé : vidéo épinglée, 12 « Choix de Pascal », @viramimoza, @KediVeKokteyl, @u_kiyonma, puis les autres. Lecture toujours dans le lecteur officiel de X.
+- Cache hors ligne : tv-ia-1.2.3.
+- Tests : `node tests/v123-filters.mjs` et `node tests/v123-cinema-button.mjs [URL]` (`--prove-fail` rejoue la 1.2.2).
+
 ### 1.2.2 — 1er janvier 2027
 - Ajout des 12 « Choix de Pascal », juste après la vidéo épinglée, dans Chats drôles. Les autres vidéos restent dans la file privée jusqu’à leur validation visuelle.
 - File privée et dossier visuel pour les nouveaux posts de @viramimoza, @KediVeKokteyl et @u_kiyonma. Ajout à l’application seulement après validation visuelle et vérification de la lecture sans connexion.
@@ -99,7 +108,7 @@ Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 ## Prochaines étapes
 - Test du Testeur QA.
 - Revue sur une vraie tablette.
-- Faire vérifier visuellement les choix de Pascal et les autres vidéos de la file privée, notamment toutes celles de @KediVeKokteyl, puis demander l’accord de Pascal avant publication.
+- Faire vérifier visuellement les vidéos restantes de la file privée, puis demander l’accord de Pascal avant publication.
 
 ## Télécommande Samsung (1.1.0)
 

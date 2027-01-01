@@ -145,3 +145,10 @@ js/cinema.js contient le format des vidéos non carrées et les hauteurs mesuré
 ## Alcool et contenus suggestifs (1.2.2)
 
 tools/review.mjs filtre les légendes qui mentionnent de l’alcool en turc, anglais, français et en japonais, ainsi que les contenus suggestifs. Le nom du compte @KediVeKokteyl et sa biographie ne suffisent pas à rejeter une vidéo ; chaque image doit quand même être vérifiée par une personne.
+
+## Filtres d’importation et blocage permanent (1.2.3)
+- Les nouveaux posts des comptes prioritaires et ceux destinés aux chaînes Chats drôles, Animaux et Bébés animaux doivent mentionner un chat ou un autre animal lorsque le texte permet de le vérifier. Les autres chaînes conservent leurs propres sujets. Un post d’un compte prioritaire sans texte peut aller dans la file privée pour une revue visuelle ; un choix individuel de Pascal reste soumis à la revue visuelle.
+- Rejet des termes vulgaires turcs et des mentions d’alcool en turc, anglais, français et japonais.
+- Rejet des posts sportifs de @u_kiyonma qui ne mentionnent pas de chat.
+- Chaque refus appliqué par `tools/approve.mjs` ajoute aussi l’identifiant à `blockedIds`.
+- Test : `node tests/v123-filters.mjs` (`--prove-fail` rejoue la 1.2.2).

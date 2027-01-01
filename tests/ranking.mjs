@@ -144,12 +144,12 @@ cats[2].funny=9;cats[2].created_at='2026-12-25T00:00:00Z';
   const dump={data:[
    make(991001,'Oscar sings a new song from our playlist 🎵',100000),
    make(991002,'Funny slapstick dog, lol 😂',1),
-   make(991003,'A quiet scene in a garden',50000),
+   make(991003,'A quiet scene in a garden',50000,{attachments:{media_keys:['quiet']}}),
    make(991004,'A funny dog with background music',0),
-   make(991005,'A calm scene',0,{funnyOverride:10}),
+   make(991005,'A calm scene',0,{funnyOverride:10,attachments:{media_keys:['quiet']}}),
    make(991006,'A funny sexy dance song',0),
    make(991007,'A funny dinosaur song',0)
-  ],includes:{users:[{id:'u',username:'tester',name:'Tester'}],media:[{media_key:'m',type:'video',duration_ms:10000}]}};
+  ],includes:{users:[{id:'u',username:'tester',name:'Tester'}],media:[{media_key:'m',type:'video',duration_ms:10000},{media_key:'quiet',type:'video',duration_ms:10000,alt_text:'A dog'}]}};
   fs.writeFileSync(path.join(tmp,'dump.json'),JSON.stringify(dump));
   fs.copyFileSync(path.join(root,'tools','review.mjs'),path.join(tmp,'tools','review.mjs'));
  const run=(...a)=>spawnSync(process.execPath,[path.join(tmp,'tools/refresh.mjs'),...a],{encoding:'utf8'});

@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "updated": "2027-01-01",
   "channels": [
     {
@@ -483,7 +483,8 @@
       "url": "https://x.com/BallerToy1327/status/2139024183497564437",
       "author_handle": "BallerToy1327",
       "author_name": "The Toy Baller",
-      "text": "This is why I dont let my cat cook.",
+      "text": "Voilà pourquoi je ne laisse pas mon chat cuisiner.",
+      "original_text": "This is why I dont let my cat cook.",
       "category": "chats",
       "likes": 5,
       "views": 242,
@@ -524,7 +525,8 @@
       "url": "https://x.com/xAIworlds/status/2139047279277281587",
       "author_handle": "xAIworlds",
       "author_name": "🇽 🇦 🇮 🇼 🇴 🇷 🇱 🇩 🇸",
-      "text": "Why does the innocent one always get left with the empty spoon? 😁 #Cats #Comedy #Meme #Funny",
+      "text": "Pourquoi est-ce toujours l’innocent qui se retrouve avec la cuillère vide ? 😁 #Chats #Comédie #Mème #Drôle",
+      "original_text": "Why does the innocent one always get left with the empty spoon? 😁 #Cats #Comedy #Meme #Funny",
       "category": "chats",
       "likes": 4,
       "views": 25,
@@ -1203,6 +1205,3919 @@
           127.51
         ]
       }
+    },
+    {
+      "id": "2133117690055209215",
+      "url": "https://x.com/KediVeKokteyl/status/2133117690055209215",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Après le bain, ces chats préparent un déjeuner en plein air.",
+      "category": "chats",
+      "likes": 19957,
+      "views": 1917986,
+      "duration_s": 56,
+      "created_at": "2026-12-16T08:31:03.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5615,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2134991714796384496",
+      "url": "https://x.com/KediVeKokteyl/status/2134991714796384496",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chaton reçoit un gros câlin.",
+      "category": "bebes",
+      "likes": 13,
+      "views": 569018,
+      "duration_s": 11,
+      "created_at": "2026-12-21T12:37:45.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.7722,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2134756004545880422",
+      "url": "https://x.com/KediVeKokteyl/status/2134756004545880422",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chat et un lapin se frottent le museau.",
+      "category": "animaux",
+      "likes": 23,
+      "views": 489243,
+      "duration_s": 2,
+      "created_at": "2026-12-20T21:01:07.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.5194,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 4
+    },
+    {
+      "id": "2131778375295639974",
+      "url": "https://x.com/KediVeKokteyl/status/2131778375295639974",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Gros plan sur un chat au regard très sérieux.",
+      "category": "chats",
+      "likes": 9,
+      "views": 416542,
+      "duration_s": 7,
+      "created_at": "2026-12-12T15:49:05.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2137452986590712160",
+      "url": "https://x.com/KediVeKokteyl/status/2137452986590712160",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chat regarde tranquillement les feux d’artifice sur le canapé.",
+      "category": "chats",
+      "likes": 26,
+      "views": 294258,
+      "duration_s": 10,
+      "created_at": "2026-12-28T07:37:58.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2128903082029269150",
+      "url": "https://x.com/KediVeKokteyl/status/2128903082029269150",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chaton installé dans un cornet : la surprise la plus mignonne !",
+      "category": "bebes",
+      "likes": 8,
+      "views": 222575,
+      "duration_s": 9,
+      "created_at": "2026-12-04T17:23:42.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2136570748194214147",
+      "url": "https://x.com/KediVeKokteyl/status/2136570748194214147",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Deux chats cuisinent ensemble à la campagne.",
+      "category": "chats",
+      "likes": 1372,
+      "views": 207350,
+      "duration_s": 97,
+      "created_at": "2026-12-25T21:12:16.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2138512735797117266",
+      "url": "https://x.com/KediVeKokteyl/status/2138512735797117266",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Ce chat a trouvé un énorme bol de nouilles.",
+      "category": "chats",
+      "likes": 11,
+      "views": 160311,
+      "duration_s": 9,
+      "created_at": "2026-12-31T05:49:02.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2137814656861569295",
+      "url": "https://x.com/KediVeKokteyl/status/2137814656861569295",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Des chats pêchent dans la neige, puis passent à table.",
+      "category": "chats",
+      "likes": 168,
+      "views": 116899,
+      "duration_s": 60,
+      "created_at": "2026-12-29T07:35:07.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2137081418110865687",
+      "url": "https://x.com/KediVeKokteyl/status/2137081418110865687",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un petit chat se tient derrière une marmite fleurie.",
+      "category": "chats",
+      "likes": 896,
+      "views": 67317,
+      "duration_s": 83,
+      "created_at": "2026-12-27T07:01:29.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2134314095000338808",
+      "url": "https://x.com/KediVeKokteyl/status/2134314095000338808",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Le chat chef surveille sa friture de près.",
+      "category": "chats",
+      "likes": 1707,
+      "views": 53031,
+      "duration_s": 60,
+      "created_at": "2026-12-19T15:45:08.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2135661208984601077",
+      "url": "https://x.com/KediVeKokteyl/status/2135661208984601077",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chat en bonnet prépare un repas d’hiver près du feu.",
+      "category": "chats",
+      "likes": 18,
+      "views": 67928,
+      "duration_s": 74,
+      "created_at": "2026-12-23T08:58:05.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2134573456322658517",
+      "url": "https://x.com/KediVeKokteyl/status/2134573456322658517",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Les chats et la poule préparent un pique-nique avec des tomates.",
+      "category": "chats",
+      "likes": 865,
+      "views": 52423,
+      "duration_s": 42,
+      "created_at": "2026-12-20T08:55:45.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "IA"
+      ]
+    },
+    {
+      "id": "2134041235522216234",
+      "url": "https://x.com/KediVeKokteyl/status/2134041235522216234",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Chats, lapins et chiens se retrouvent dans le parc.",
+      "category": "animaux",
+      "likes": 730,
+      "views": 45628,
+      "duration_s": 211,
+      "created_at": "2026-12-18T21:40:53.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2134909581461479596",
+      "url": "https://x.com/KediVeKokteyl/status/2134909581461479596",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Des chats préparent un repas au barbecue en forêt.",
+      "category": "chats",
+      "likes": 777,
+      "views": 42789,
+      "duration_s": 82,
+      "created_at": "2026-12-21T07:11:23.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2136482865525473300",
+      "url": "https://x.com/KediVeKokteyl/status/2136482865525473300",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Les chats et les oies se mettent aux fourneaux.",
+      "category": "chats",
+      "likes": 19,
+      "views": 48448,
+      "duration_s": 120,
+      "created_at": "2026-12-25T15:23:03.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2137918075618111821",
+      "url": "https://x.com/KediVeKokteyl/status/2137918075618111821",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Les chats dévorent le repas qu’ils viennent de préparer.",
+      "category": "chats",
+      "likes": 889,
+      "views": 36188,
+      "duration_s": 86,
+      "created_at": "2026-12-29T14:26:04.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2137580517331697947",
+      "url": "https://x.com/KediVeKokteyl/status/2137580517331697947",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Deux chats font un câlin et se toilettent sur le lit.",
+      "category": "chats",
+      "likes": 9,
+      "views": 36384,
+      "duration_s": 8,
+      "created_at": "2026-12-28T16:04:44.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2137416888573481312",
+      "url": "https://x.com/KediVeKokteyl/status/2137416888573481312",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Une journée bien remplie pour les chats de la ferme.",
+      "category": "chats",
+      "likes": 217,
+      "views": 30748,
+      "duration_s": 50,
+      "created_at": "2026-12-28T05:14:32.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2133823784071184551",
+      "url": "https://x.com/KediVeKokteyl/status/2133823784071184551",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chat croit que sa petite maison le cache très bien.",
+      "category": "chats",
+      "likes": 477,
+      "views": 22219,
+      "duration_s": 84,
+      "created_at": "2026-12-18T07:16:49.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2136349890313666694",
+      "url": "https://x.com/KediVeKokteyl/status/2136349890313666694",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Trois chats se servent de grands bols de nouilles.",
+      "category": "chats",
+      "likes": 184,
+      "views": 17873,
+      "duration_s": 53,
+      "created_at": "2026-12-25T06:34:39.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "IA"
+      ]
+    },
+    {
+      "id": "2133981576338059675",
+      "url": "https://x.com/KediVeKokteyl/status/2133981576338059675",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chat danse avec un chapeau enfoncé sur la tête.",
+      "category": "chats",
+      "likes": 28,
+      "views": 16869,
+      "duration_s": 20,
+      "created_at": "2026-12-18T17:43:49.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.8,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6,
+      "styleFields": [
+        "IA"
+      ]
+    },
+    {
+      "id": "2139012480974385634",
+      "url": "https://x.com/KediVeKokteyl/status/2139012480974385634",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Deux chats se dressent sur leurs pattes arrière pour danser.",
+      "category": "chats",
+      "likes": 21,
+      "views": 8180,
+      "duration_s": 17,
+      "created_at": "2027-01-01T14:54:51.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5624,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2137655050855940239",
+      "url": "https://x.com/KediVeKokteyl/status/2137655050855940239",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Le chat policier d’Amsterdam surveille son quartier.",
+      "category": "chats",
+      "likes": 24,
+      "views": 7990,
+      "duration_s": 57,
+      "created_at": "2026-12-28T21:00:54.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2135808434586976502",
+      "url": "https://x.com/KediVeKokteyl/status/2135808434586976502",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Deux chats se prennent en photo au coucher du soleil.",
+      "category": "chats",
+      "likes": 35,
+      "views": 7232,
+      "duration_s": 25,
+      "created_at": "2026-12-23T18:43:06.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.7778,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2135439087335264295",
+      "url": "https://x.com/KediVeKokteyl/status/2135439087335264295",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Des chats s’amusent avec des jouets dans le jardin.",
+      "category": "chats",
+      "likes": 61,
+      "views": 2414,
+      "duration_s": 26,
+      "created_at": "2026-12-22T18:15:27.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.7806,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6,
+      "styleFields": [
+        "IA"
+      ]
+    },
+    {
+      "id": "1812866099488154058",
+      "url": "https://x.com/KediVeKokteyl/status/1812866099488154058",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Ce chaton ne veut plus quitter les bras de son humain.",
+      "category": "bebes",
+      "likes": 2,
+      "views": 131,
+      "duration_s": 7,
+      "created_at": "2024-07-15T15:05:34.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "1914714471286661441",
+      "url": "https://x.com/KediVeKokteyl/status/1914714471286661441",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un homme très heureux serre un chaton dans ses bras.",
+      "category": "bebes",
+      "likes": 6,
+      "views": 61,
+      "duration_s": 7,
+      "created_at": "2025-04-22T16:14:38.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "1746317762920681583",
+      "url": "https://x.com/KediVeKokteyl/status/1746317762920681583",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chat tout blanc et roux se promène sur les pavés.",
+      "category": "chats",
+      "likes": 1,
+      "views": 101,
+      "duration_s": 11,
+      "created_at": "2024-01-13T23:46:14.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.566,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "1988346183719481401",
+      "url": "https://x.com/KediVeKokteyl/status/1988346183719481401",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Ce chat aime tellement les caresses qu’il s’accroche à la main.",
+      "category": "chats",
+      "likes": 2,
+      "views": 89,
+      "duration_s": 7,
+      "created_at": "2025-11-11T20:40:46.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "1982350392546471996",
+      "url": "https://x.com/KediVeKokteyl/status/1982350392546471996",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Un chat arrive par le chemin et s’approche tout près.",
+      "category": "chats",
+      "likes": 3,
+      "views": 58,
+      "duration_s": 24,
+      "created_at": "2025-10-26T07:35:38.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "1901354746922881060",
+      "url": "https://x.com/KediVeKokteyl/status/1901354746922881060",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Des chatons attendent près de leur bol.",
+      "category": "bebes",
+      "likes": 1,
+      "views": 33,
+      "duration_s": 10,
+      "created_at": "2025-03-16T19:27:51.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.7882,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2004978084878201156",
+      "url": "https://x.com/KediVeKokteyl/status/2004978084878201156",
+      "author_handle": "KediVeKokteyl",
+      "author_name": "Creme Puff.",
+      "text": "Ce chat profite à fond de ses caresses sur le banc.",
+      "category": "chats",
+      "likes": 0,
+      "views": 40,
+      "duration_s": 20,
+      "created_at": "2025-12-27T18:10:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.75,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2137381551977750910",
+      "url": "https://x.com/u_kiyonma/status/2137381551977750910",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats cueillent des tomates et préparent des œufs.",
+      "category": "chats",
+      "likes": 200,
+      "views": 4776,
+      "duration_s": 42,
+      "created_at": "2026-12-28T02:54:07.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2137676265104757045",
+      "url": "https://x.com/u_kiyonma/status/2137676265104757045",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats travaillent au potager et apportent des fruits du jardin.",
+      "category": "chats",
+      "likes": 111,
+      "views": 5349,
+      "duration_s": 54,
+      "created_at": "2026-12-28T22:25:12.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2137985373733367967",
+      "url": "https://x.com/u_kiyonma/status/2137985373733367967",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats font des crêpes devant leur cuisine.",
+      "category": "chats",
+      "likes": 156,
+      "views": 4487,
+      "duration_s": 70,
+      "created_at": "2026-12-29T18:53:29.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138775008134730087",
+      "url": "https://x.com/u_kiyonma/status/2138775008134730087",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un coq et un chat cuisinent une omelette dehors.",
+      "category": "chats",
+      "likes": 150,
+      "views": 2999,
+      "duration_s": 173,
+      "created_at": "2026-12-31T23:11:13.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138484332016873479",
+      "url": "https://x.com/u_kiyonma/status/2138484332016873479",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats essaient de pêcher côte à côte.",
+      "category": "chats",
+      "likes": 128,
+      "views": 2710,
+      "duration_s": 13,
+      "created_at": "2026-12-31T03:56:10.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136328673095725430",
+      "url": "https://x.com/u_kiyonma/status/2136328673095725430",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat tire un traîneau dans la neige.",
+      "category": "chats",
+      "likes": 109,
+      "views": 2046,
+      "duration_s": 129,
+      "created_at": "2026-12-25T05:10:21.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136512983417405729",
+      "url": "https://x.com/u_kiyonma/status/2136512983417405729",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats se partagent une assiette dans la cuisine.",
+      "category": "chats",
+      "likes": 57,
+      "views": 1571,
+      "duration_s": 23,
+      "created_at": "2026-12-25T17:22:44.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.8,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2137848197691179378",
+      "url": "https://x.com/u_kiyonma/status/2137848197691179378",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat saute au-dessus d’une casserole pendant qu’un autre cuisine.",
+      "category": "chats",
+      "likes": 61,
+      "views": 856,
+      "duration_s": 18,
+      "created_at": "2026-12-29T09:48:24.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136823113186775256",
+      "url": "https://x.com/u_kiyonma/status/2136823113186775256",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats partagent une sortie, même sous la neige.",
+      "category": "chats",
+      "likes": 43,
+      "views": 858,
+      "duration_s": 79,
+      "created_at": "2026-12-26T13:55:05.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138834880780013595",
+      "url": "https://x.com/u_kiyonma/status/2138834880780013595",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats font du shopping entre amis.",
+      "category": "chats",
+      "likes": 52,
+      "views": 581,
+      "duration_s": 13,
+      "created_at": "2027-01-01T03:09:07.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2137743384827895894",
+      "url": "https://x.com/u_kiyonma/status/2137743384827895894",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat aide à préparer une grande soupe sur le feu.",
+      "category": "chats",
+      "likes": 42,
+      "views": 663,
+      "duration_s": 66,
+      "created_at": "2026-12-29T02:51:54.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2137481703115587954",
+      "url": "https://x.com/u_kiyonma/status/2137481703115587954",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat transporte une grande feuille de papier, puis se cache dans le noir.",
+      "category": "chats",
+      "likes": 33,
+      "views": 665,
+      "duration_s": 23,
+      "created_at": "2026-12-28T09:32:05.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138201258129563691",
+      "url": "https://x.com/u_kiyonma/status/2138201258129563691",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats cuisiniers préparent des sushis et des légumes.",
+      "category": "chats",
+      "likes": 48,
+      "views": 472,
+      "duration_s": 14,
+      "created_at": "2026-12-30T09:11:20.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.598,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136640924696674810",
+      "url": "https://x.com/u_kiyonma/status/2136640924696674810",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat à lunettes attend tranquillement son bol de soupe.",
+      "category": "chats",
+      "likes": 31,
+      "views": 505,
+      "duration_s": 93,
+      "created_at": "2026-12-26T01:51:07.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136699412026110331",
+      "url": "https://x.com/u_kiyonma/status/2136699412026110331",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats sont bien installés pour savourer leur repas.",
+      "category": "chats",
+      "likes": 30,
+      "views": 500,
+      "duration_s": 91,
+      "created_at": "2026-12-26T05:43:32.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136889836477014171",
+      "url": "https://x.com/u_kiyonma/status/2136889836477014171",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat en tablier sort une plaque de biscuits du four.",
+      "category": "chats",
+      "likes": 41,
+      "views": 372,
+      "duration_s": 53,
+      "created_at": "2026-12-26T18:20:13.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138120180765241719",
+      "url": "https://x.com/u_kiyonma/status/2138120180765241719",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats récoltent des fruits et admirent le coucher du soleil.",
+      "category": "chats",
+      "likes": 41,
+      "views": 351,
+      "duration_s": 65,
+      "created_at": "2026-12-30T03:49:10.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138562000804278533",
+      "url": "https://x.com/u_kiyonma/status/2138562000804278533",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats préparent un repas avec une poule, et ça finit en fumée.",
+      "category": "chats",
+      "likes": 35,
+      "views": 393,
+      "duration_s": 128,
+      "created_at": "2026-12-31T09:04:48.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136390191829155914",
+      "url": "https://x.com/u_kiyonma/status/2136390191829155914",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats occupés à ranger le désordre dans la cuisine.",
+      "category": "chats",
+      "likes": 29,
+      "views": 272,
+      "duration_s": 17,
+      "created_at": "2026-12-25T09:14:48.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138398559934509430",
+      "url": "https://x.com/u_kiyonma/status/2138398559934509430",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat fait cuire son repas sur un barbecue dans le jardin.",
+      "category": "chats",
+      "likes": 29,
+      "views": 261,
+      "duration_s": 143,
+      "created_at": "2026-12-30T22:15:20.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2138913936674271583",
+      "url": "https://x.com/u_kiyonma/status/2138913936674271583",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats dansent ensemble dans le salon.",
+      "category": "chats",
+      "likes": 32,
+      "views": 216,
+      "duration_s": 14,
+      "created_at": "2027-01-01T08:23:16.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2137007877542007282",
+      "url": "https://x.com/u_kiyonma/status/2137007877542007282",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats préparent le déjeuner dans la cuisine.",
+      "category": "chats",
+      "likes": 23,
+      "views": 167,
+      "duration_s": 17,
+      "created_at": "2026-12-27T02:09:16.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5913,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2098623635971805542",
+      "url": "https://x.com/u_kiyonma/status/2098623635971805542",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Une petite souris et un grand rouleau de foin.",
+      "category": "animaux",
+      "likes": 40,
+      "views": 125752,
+      "duration_s": 123,
+      "created_at": "2026-09-12T04:04:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 8,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 0,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2135563838598893605",
+      "url": "https://x.com/u_kiyonma/status/2135563838598893605",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats préparent des raviolis vapeur dehors.",
+      "category": "chats",
+      "likes": 121,
+      "views": 2668,
+      "duration_s": 75,
+      "created_at": "2026-12-23T02:31:10.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2135221546168062424",
+      "url": "https://x.com/u_kiyonma/status/2135221546168062424",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des raviolis dorés pour le déjeuner des chats.",
+      "category": "chats",
+      "likes": 54,
+      "views": 485,
+      "duration_s": 89,
+      "created_at": "2026-12-22T03:51:01.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136267467383332981",
+      "url": "https://x.com/u_kiyonma/status/2136267467383332981",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat blanc hésite devant une assiette de pâtisseries au chocolat.",
+      "category": "chats",
+      "likes": 40,
+      "views": 594,
+      "duration_s": 29,
+      "created_at": "2026-12-25T01:07:08.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2134855813634326762",
+      "url": "https://x.com/u_kiyonma/status/2134855813634326762",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats mangent des pommes de terre cuites en plein air.",
+      "category": "chats",
+      "likes": 41,
+      "views": 323,
+      "duration_s": 82,
+      "created_at": "2026-12-21T03:37:44.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2135821097912369226",
+      "url": "https://x.com/u_kiyonma/status/2135821097912369226",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats jouent avec une montagne de petites balles roses.",
+      "category": "chats",
+      "likes": 45,
+      "views": 236,
+      "duration_s": 39,
+      "created_at": "2026-12-23T19:33:26.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2136171887717982239",
+      "url": "https://x.com/u_kiyonma/status/2136171887717982239",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chatons se réveillent pour célébrer Noël dans leur petit lit.",
+      "category": "bebes",
+      "likes": 31,
+      "views": 298,
+      "duration_s": 138,
+      "created_at": "2026-12-24T18:47:20.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2135939979331125692",
+      "url": "https://x.com/u_kiyonma/status/2135939979331125692",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats bien emmitouflés parcourent le marché de Noël.",
+      "category": "chats",
+      "likes": 29,
+      "views": 189,
+      "duration_s": 16,
+      "created_at": "2026-12-24T03:25:49.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2134166261051625601",
+      "url": "https://x.com/u_kiyonma/status/2134166261051625601",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats partent en route et s’arrêtent pour un grand repas.",
+      "category": "chats",
+      "likes": 24,
+      "views": 231,
+      "duration_s": 88,
+      "created_at": "2026-12-19T05:57:42.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 7,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5614,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2096132906552885463",
+      "url": "https://x.com/u_kiyonma/status/2096132906552885463",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chiens jouent ensemble et un petit chat s’amuse avec eux.",
+      "category": "animaux",
+      "likes": 38,
+      "views": 92676,
+      "duration_s": 60,
+      "created_at": "2026-09-05T07:06:43.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 6,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2114298893030801825",
+      "url": "https://x.com/u_kiyonma/status/2114298893030801825",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat se faufile par une ouverture, et un singe joue près de sa cage.",
+      "category": "chats",
+      "likes": 34,
+      "views": 18876,
+      "duration_s": 61,
+      "created_at": "2026-10-25T10:11:52.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 6,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 7,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2128419967465075185",
+      "url": "https://x.com/u_kiyonma/status/2128419967465075185",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat policier est au volant de sa voiture.",
+      "category": "chats",
+      "likes": 26,
+      "views": 516,
+      "duration_s": 10,
+      "created_at": "2026-12-03T09:23:59.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 6,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.6923,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9,
+      "styleFields": [
+        "drôle"
+      ]
+    },
+    {
+      "id": "2130784604709945452",
+      "url": "https://x.com/u_kiyonma/status/2130784604709945452",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat policier fait sa patrouille à moto le long de la mer.",
+      "category": "chats",
+      "likes": 58,
+      "views": 185,
+      "duration_s": 10,
+      "created_at": "2026-12-09T22:00:12.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 6,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2130974191990317442",
+      "url": "https://x.com/u_kiyonma/status/2130974191990317442",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat est tout content devant sa petite tomate.",
+      "category": "chats",
+      "likes": 37,
+      "views": 120,
+      "duration_s": 64,
+      "created_at": "2026-12-10T10:33:33.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 6,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 10,
+      "styleFields": [
+        "repas",
+        "drôle"
+      ]
+    },
+    {
+      "id": "2087938903198351700",
+      "url": "https://x.com/u_kiyonma/status/2087938903198351700",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Hello Kitty et un joueur de baseball ouvrent des paquets de cartes.",
+      "category": "chats",
+      "likes": 18,
+      "views": 308946,
+      "duration_s": 49,
+      "created_at": "2026-08-13T16:26:41.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2134110679951167770",
+      "url": "https://x.com/u_kiyonma/status/2134110679951167770",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats préparent une grillade et des nouilles sautées.",
+      "category": "chats",
+      "likes": 21,
+      "views": 177398,
+      "duration_s": 71,
+      "created_at": "2026-12-19T02:16:50.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.7778,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8
+    },
+    {
+      "id": "2127523492992307440",
+      "url": "https://x.com/u_kiyonma/status/2127523492992307440",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Toute la bande de chats présente son calendrier de décembre.",
+      "category": "chats",
+      "likes": 85,
+      "views": 541,
+      "duration_s": 8,
+      "created_at": "2026-11-30T22:01:42.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.6667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2126443007394419105",
+      "url": "https://x.com/u_kiyonma/status/2126443007394419105",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats lavent les voitures avec beaucoup de mousse.",
+      "category": "chats",
+      "likes": 70,
+      "views": 559,
+      "duration_s": 8,
+      "created_at": "2026-11-27T22:28:15.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.4286,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2128243874602893332",
+      "url": "https://x.com/u_kiyonma/status/2128243874602893332",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Les chats policiers partent en patrouille dans leurs petites voitures.",
+      "category": "chats",
+      "likes": 66,
+      "views": 516,
+      "duration_s": 10,
+      "created_at": "2026-12-02T21:44:15.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.6923,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2132935969578029239",
+      "url": "https://x.com/u_kiyonma/status/2132935969578029239",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat participe à une loterie devant un joli kiosque.",
+      "category": "chats",
+      "likes": 68,
+      "views": 445,
+      "duration_s": 9,
+      "created_at": "2026-12-15T20:28:57.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2124608611255189585",
+      "url": "https://x.com/u_kiyonma/status/2124608611255189585",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats en kimono rouge visitent un palais.",
+      "category": "chats",
+      "likes": 75,
+      "views": 375,
+      "duration_s": 8,
+      "created_at": "2026-11-22T20:59:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.8889,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2127875708865372666",
+      "url": "https://x.com/u_kiyonma/status/2127875708865372666",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat policier surveille la place devant un ancien temple.",
+      "category": "chats",
+      "likes": 72,
+      "views": 313,
+      "duration_s": 10,
+      "created_at": "2026-12-01T21:21:17.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.5,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2132222979522318808",
+      "url": "https://x.com/u_kiyonma/status/2132222979522318808",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats dessinent de grands caractères de calligraphie.",
+      "category": "chats",
+      "likes": 66,
+      "views": 366,
+      "duration_s": 10,
+      "created_at": "2026-12-13T21:15:47.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2133328780764819848",
+      "url": "https://x.com/u_kiyonma/status/2133328780764819848",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats prennent les commandes de deux avions jaunes.",
+      "category": "chats",
+      "likes": 61,
+      "views": 399,
+      "duration_s": 10,
+      "created_at": "2026-12-16T22:29:51.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.5,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2124253882817900699",
+      "url": "https://x.com/u_kiyonma/status/2124253882817900699",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat contemple le coucher du soleil au bord de la mer.",
+      "category": "chats",
+      "likes": 67,
+      "views": 325,
+      "duration_s": 8,
+      "created_at": "2026-11-21T21:29:27.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.8333,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2138387128296083716",
+      "url": "https://x.com/u_kiyonma/status/2138387128296083716",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats dégustent avec plaisir leurs bols de nouilles.",
+      "category": "chats",
+      "likes": 70,
+      "views": 263,
+      "duration_s": 10,
+      "created_at": "2026-12-30T21:29:55.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.7895,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2129687328843329911",
+      "url": "https://x.com/u_kiyonma/status/2129687328843329911",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat joueur de baseball attend son ami sur le banc.",
+      "category": "chats",
+      "likes": 68,
+      "views": 277,
+      "duration_s": 10,
+      "created_at": "2026-12-06T21:20:01.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2127150690619592745",
+      "url": "https://x.com/u_kiyonma/status/2127150690619592745",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat élégant s’admire dans le miroir.",
+      "category": "chats",
+      "likes": 67,
+      "views": 285,
+      "duration_s": 8,
+      "created_at": "2026-11-29T21:20:19.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.8889,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2138726699428941828",
+      "url": "https://x.com/u_kiyonma/status/2138726699428941828",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Toute une troupe de chats pose pour le calendrier de janvier.",
+      "category": "chats",
+      "likes": 74,
+      "views": 206,
+      "duration_s": 8,
+      "created_at": "2026-12-31T19:59:15.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.9447,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2119165301275435345",
+      "url": "https://x.com/u_kiyonma/status/2119165301275435345",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat promeneur est étonné de voir une fleur sur le sentier.",
+      "category": "chats",
+      "likes": 67,
+      "views": 276,
+      "duration_s": 7,
+      "created_at": "2026-11-07T20:29:14.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.75,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2119546374991868083",
+      "url": "https://x.com/u_kiyonma/status/2119546374991868083",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chef chat goûte la soupe qu’il prépare dans une grande marmite.",
+      "category": "chats",
+      "likes": 66,
+      "views": 267,
+      "duration_s": 7,
+      "created_at": "2026-11-08T21:43:29.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.3793,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2124989886512185823",
+      "url": "https://x.com/u_kiyonma/status/2124989886512185823",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat découvre un immense festin japonais sur la table.",
+      "category": "chats",
+      "likes": 70,
+      "views": 220,
+      "duration_s": 8,
+      "created_at": "2026-11-23T22:14:04.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2135845854884024497",
+      "url": "https://x.com/u_kiyonma/status/2135845854884024497",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat déguisé en père Noël s’envole dans son traîneau.",
+      "category": "chats",
+      "likes": 68,
+      "views": 228,
+      "duration_s": 10,
+      "created_at": "2026-12-23T21:11:48.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.4286,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8
+    },
+    {
+      "id": "2118094032668860564",
+      "url": "https://x.com/u_kiyonma/status/2118094032668860564",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chien conduit une voiture décapotable au bord de la mer.",
+      "category": "animaux",
+      "likes": 62,
+      "views": 288,
+      "duration_s": 6,
+      "created_at": "2026-11-04T21:32:24.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.7692,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 0
+    },
+    {
+      "id": "2117723778277089705",
+      "url": "https://x.com/u_kiyonma/status/2117723778277089705",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat verse une bonne portion de garniture sur son riz.",
+      "category": "chats",
+      "likes": 62,
+      "views": 268,
+      "duration_s": 6,
+      "created_at": "2026-11-03T21:01:08.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2258,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2136212839807525332",
+      "url": "https://x.com/u_kiyonma/status/2136212839807525332",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat en pyjama de Noël dort à poings fermés.",
+      "category": "chats",
+      "likes": 66,
+      "views": 208,
+      "duration_s": 10,
+      "created_at": "2026-12-24T21:30:04.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.7012,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2136569653787054389",
+      "url": "https://x.com/u_kiyonma/status/2136569653787054389",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat policier fait une pause à moto devant la plage.",
+      "category": "chats",
+      "likes": 56,
+      "views": 301,
+      "duration_s": 10,
+      "created_at": "2026-12-25T21:07:55.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2135489158433198424",
+      "url": "https://x.com/u_kiyonma/status/2135489158433198424",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat conducteur de train prend un appel important.",
+      "category": "chats",
+      "likes": 58,
+      "views": 276,
+      "duration_s": 10,
+      "created_at": "2026-12-22T21:34:25.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.6923,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2125342519022293078",
+      "url": "https://x.com/u_kiyonma/status/2125342519022293078",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Trois chats heureux se partagent un plateau de takoyaki.",
+      "category": "chats",
+      "likes": 59,
+      "views": 259,
+      "duration_s": 8,
+      "created_at": "2026-11-24T21:35:18.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2132586989497250054",
+      "url": "https://x.com/u_kiyonma/status/2132586989497250054",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats cuisinent ensemble dans une grande poêle.",
+      "category": "chats",
+      "likes": 59,
+      "views": 251,
+      "duration_s": 10,
+      "created_at": "2026-12-14T21:22:14.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.4286,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8
+    },
+    {
+      "id": "2131863015083614667",
+      "url": "https://x.com/u_kiyonma/status/2131863015083614667",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un orchestre de chats et d’autres animaux joue de la musique.",
+      "category": "musique",
+      "likes": 58,
+      "views": 258,
+      "duration_s": 10,
+      "created_at": "2026-12-12T21:25:25.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 3
+    },
+    {
+      "id": "2128605597193129993",
+      "url": "https://x.com/u_kiyonma/status/2128605597193129993",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat rouge et le cochon font une drôle de course de tricycles.",
+      "category": "chats",
+      "likes": 61,
+      "views": 228,
+      "duration_s": 10,
+      "created_at": "2026-12-03T21:41:36.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2126801857624629706",
+      "url": "https://x.com/u_kiyonma/status/2126801857624629706",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat en complet se promène avec assurance dans le parc.",
+      "category": "chats",
+      "likes": 61,
+      "views": 225,
+      "duration_s": 8,
+      "created_at": "2026-11-28T22:14:11.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.6667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2131502721194971458",
+      "url": "https://x.com/u_kiyonma/status/2131502721194971458",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats joggent joyeusement au bord de la mer.",
+      "category": "chats",
+      "likes": 61,
+      "views": 209,
+      "duration_s": 10,
+      "created_at": "2026-12-11T21:33:44.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.7895,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2117372816635154806",
+      "url": "https://x.com/u_kiyonma/status/2117372816635154806",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat savoure son sandwich avec de grands yeux.",
+      "category": "chats",
+      "likes": 58,
+      "views": 238,
+      "duration_s": 5,
+      "created_at": "2026-11-02T21:46:33.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.7778,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2126077183622070723",
+      "url": "https://x.com/u_kiyonma/status/2126077183622070723",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats déjeunent au bord de la rivière avec leurs chapeaux de paille.",
+      "category": "chats",
+      "likes": 57,
+      "views": 239,
+      "duration_s": 8,
+      "created_at": "2026-11-26T22:14:35.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2134775561402957856",
+      "url": "https://x.com/u_kiyonma/status/2134775561402957856",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat de basketball fait un magnifique lancer.",
+      "category": "chats",
+      "likes": 60,
+      "views": 205,
+      "duration_s": 10,
+      "created_at": "2026-12-20T22:18:50.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.8333,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2134039495079293108",
+      "url": "https://x.com/u_kiyonma/status/2134039495079293108",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Des chats en uniforme se tiennent à côté de gros camions.",
+      "category": "chats",
+      "likes": 56,
+      "views": 240,
+      "duration_s": 10,
+      "created_at": "2026-12-18T21:33:58.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2138027347265896598",
+      "url": "https://x.com/u_kiyonma/status/2138027347265896598",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat fait le ménage de sa cuisine avec une serpillière.",
+      "category": "chats",
+      "likes": 58,
+      "views": 205,
+      "duration_s": 10,
+      "created_at": "2026-12-29T21:40:16.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.7068,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 9
+    },
+    {
+      "id": "2136943164921688518",
+      "url": "https://x.com/u_kiyonma/status/2136943164921688518",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat jockey participe à une course de chevaux.",
+      "category": "chats",
+      "likes": 51,
+      "views": 248,
+      "duration_s": 10,
+      "created_at": "2026-12-26T21:52:07.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.7895,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2120357258265801178",
+      "url": "https://x.com/u_kiyonma/status/2120357258265801178",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat profite de son souper avec une petite boisson.",
+      "category": "chats",
+      "likes": 51,
+      "views": 195,
+      "duration_s": 8,
+      "created_at": "2026-11-11T03:25:39.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.0909,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2137669991898198496",
+      "url": "https://x.com/u_kiyonma/status/2137669991898198496",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat chef prépare des œufs au plat sur la cuisinière.",
+      "category": "chats",
+      "likes": 52,
+      "views": 179,
+      "duration_s": 10,
+      "created_at": "2026-12-28T22:00:16.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.4286,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8
+    },
+    {
+      "id": "2137308797832143314",
+      "url": "https://x.com/u_kiyonma/status/2137308797832143314",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat policier d’époque se promène dans une rue calme.",
+      "category": "chats",
+      "likes": 50,
+      "views": 193,
+      "duration_s": 10,
+      "created_at": "2026-12-27T22:05:01.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.7895,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2133034852912120117",
+      "url": "https://x.com/u_kiyonma/status/2133034852912120117",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Deux chats profitent d’une sieste avec leur humain.",
+      "category": "chats",
+      "likes": 43,
+      "views": 244,
+      "duration_s": 123,
+      "created_at": "2026-12-16T03:01:53.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 5
+    },
+    {
+      "id": "2127243474496049227",
+      "url": "https://x.com/u_kiyonma/status/2127243474496049227",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat triste découvre que son repas est terminé.",
+      "category": "chats",
+      "likes": 48,
+      "views": 178,
+      "duration_s": 8,
+      "created_at": "2026-11-30T03:29:01.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2119632102119612896",
+      "url": "https://x.com/u_kiyonma/status/2119632102119612896",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat mange son lunch avec des baguettes.",
+      "category": "chats",
+      "likes": 47,
+      "views": 181,
+      "duration_s": 6,
+      "created_at": "2026-11-09T03:24:08.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.0909,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2134452749047841087",
+      "url": "https://x.com/u_kiyonma/status/2134452749047841087",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat est complètement absorbé par ce qu’il voit.",
+      "category": "chats",
+      "likes": 36,
+      "views": 279,
+      "duration_s": 79,
+      "created_at": "2026-12-20T00:56:06.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2128099960017326259",
+      "url": "https://x.com/u_kiyonma/status/2128099960017326259",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat est ravi de découvrir son assiette de légumes sautés.",
+      "category": "chats",
+      "likes": 45,
+      "views": 174,
+      "duration_s": 10,
+      "created_at": "2026-12-02T12:12:23.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2118667798788628663",
+      "url": "https://x.com/u_kiyonma/status/2118667798788628663",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat déguste sa soupe miso avant le souper.",
+      "category": "chats",
+      "likes": 39,
+      "views": 202,
+      "duration_s": 7,
+      "created_at": "2026-11-06T11:32:20.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.125,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2129783206392332432",
+      "url": "https://x.com/u_kiyonma/status/2129783206392332432",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat tout sourire déguste son lunch devant la télévision.",
+      "category": "chats",
+      "likes": 38,
+      "views": 211,
+      "duration_s": 10,
+      "created_at": "2026-12-07T03:41:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.2667,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2138440862300504200",
+      "url": "https://x.com/u_kiyonma/status/2138440862300504200",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chef chat prépare des nouilles et les goûte aussitôt.",
+      "category": "chats",
+      "likes": 41,
+      "views": 176,
+      "duration_s": 10,
+      "created_at": "2026-12-31T01:03:26.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.4286,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8
+    },
+    {
+      "id": "2131942986795958596",
+      "url": "https://x.com/u_kiyonma/status/2131942986795958596",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un singe et son ami chat regardent passer le train.",
+      "category": "animaux",
+      "likes": 37,
+      "views": 195,
+      "duration_s": 74,
+      "created_at": "2026-12-13T02:43:12.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2133405059878674439",
+      "url": "https://x.com/u_kiyonma/status/2133405059878674439",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat tient fièrement sa boîte à lunch.",
+      "category": "chats",
+      "likes": 39,
+      "views": 130,
+      "duration_s": 10,
+      "created_at": "2026-12-17T03:32:57.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.125,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2136759943827272142",
+      "url": "https://x.com/u_kiyonma/status/2136759943827272142",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat regarde des poissons nager dans un grand aquarium.",
+      "category": "chats",
+      "likes": 26,
+      "views": 247,
+      "duration_s": 102,
+      "created_at": "2026-12-26T09:44:04.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2136170444248220021",
+      "url": "https://x.com/u_kiyonma/status/2136170444248220021",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un immense sapin de Noël fait son entrée.",
+      "category": "chats",
+      "likes": 36,
+      "views": 143,
+      "duration_s": 28,
+      "created_at": "2026-12-24T18:41:36.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2124454883483144236",
+      "url": "https://x.com/u_kiyonma/status/2124454883483144236",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat ne résiste pas à une bouchée de nouilles sautées.",
+      "category": "chats",
+      "likes": 32,
+      "views": 166,
+      "duration_s": 8,
+      "created_at": "2026-11-22T10:48:09.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.6154,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2124704011089793048",
+      "url": "https://x.com/u_kiyonma/status/2124704011089793048",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat mange ses légumes avec beaucoup d’appétit.",
+      "category": "chats",
+      "likes": 32,
+      "views": 161,
+      "duration_s": 8,
+      "created_at": "2026-11-23T03:18:05.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.5,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2126155293541429604",
+      "url": "https://x.com/u_kiyonma/status/2126155293541429604",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat profite de son lunch au milieu de la foule.",
+      "category": "chats",
+      "likes": 34,
+      "views": 126,
+      "duration_s": 8,
+      "created_at": "2026-11-27T03:24:58.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2121443208643407951",
+      "url": "https://x.com/u_kiyonma/status/2121443208643407951",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Le chat mélange son repas de viande et de légumes.",
+      "category": "chats",
+      "likes": 28,
+      "views": 172,
+      "duration_s": 8,
+      "created_at": "2026-11-14T03:20:50.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.3,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2128540195943592231",
+      "url": "https://x.com/u_kiyonma/status/2128540195943592231",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat avance lentement et discrètement dans le couloir.",
+      "category": "chats",
+      "likes": 29,
+      "views": 160,
+      "duration_s": 84,
+      "created_at": "2026-12-03T17:21:43.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 6
+    },
+    {
+      "id": "2122168822341960021",
+      "url": "https://x.com/u_kiyonma/status/2122168822341960021",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Un chat mange son lunch avec une grande bouteille d’eau.",
+      "category": "chats",
+      "likes": 31,
+      "views": 140,
+      "duration_s": 8,
+      "created_at": "2026-11-16T03:24:09.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.125,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2131233049912512687",
+      "url": "https://x.com/u_kiyonma/status/2131233049912512687",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Ce chat se délecte de son repas avec des baguettes.",
+      "category": "chats",
+      "likes": 35,
+      "views": 95,
+      "duration_s": 10,
+      "created_at": "2026-12-11T03:42:10.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2121081818099470488",
+      "url": "https://x.com/u_kiyonma/status/2121081818099470488",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Aujourd’hui, le chat mange des raviolis et du riz.",
+      "category": "chats",
+      "likes": 32,
+      "views": 114,
+      "duration_s": 8,
+      "created_at": "2026-11-13T03:24:47.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
+    },
+    {
+      "id": "2123620191359926553",
+      "url": "https://x.com/u_kiyonma/status/2123620191359926553",
+      "author_handle": "u_kiyonma",
+      "author_name": "ひじかた いたそう ➰➰➰🤪",
+      "text": "Pause déjeuner : le chat ouvre sa boîte à lunch.",
+      "category": "chats",
+      "likes": 28,
+      "views": 112,
+      "duration_s": 8,
+      "created_at": "2026-11-20T03:31:23.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T18:27:47.276Z",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.125,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "similarity": 8,
+      "styleFields": [
+        "repas"
+      ]
     },
     {
       "id": "2138642327979593799",
@@ -3831,7 +7746,7 @@
       "2139023003593949620",
       "2139016382528598320",
       "2139015367645339720",
-      "2139021333300130154"
+      "2139012480974385634"
     ]
   },
   "authorSync": {
@@ -4207,6 +8122,290 @@
         {
           "id": "1745879105554321503",
           "reason": "suggestive-text"
+        },
+        {
+          "id": "2138905218301518142",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135765250448478575",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2018244391396086092",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2138245397344559160",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2138134822875013157",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2137623739286098082",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2136446322819453198",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2136212951187304579",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135242460100255831",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135110293869224277",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135100633728352521",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2129833510923800888",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2129532289696887254",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2045956819839795662",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2031081831446069527",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2029277440917328017",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2025625362529456335",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2019352912695292393",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1997249305175085536",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1985267744258900034",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1981398677202903423",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1978894750934602113",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1947249937256767897",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1944462033748971813",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1934192774200316207",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1932460864784810057",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1910771880140874221",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1905159826616795335",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1901715508786835502",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1899506302616773118",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1899199370035376199",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1897181069671383289",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1897011362511118780",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1892157474964176995",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1879561951703155174",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1872532090073534715",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1860413230272618967",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1821883043528757520",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1789734805195673621",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1787540164316745764",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1775428009308151826",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1774801978461159895",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1774507425787150483",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1769986190260805791",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1744831831185203574",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1742304561207845136",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1739335938449211426",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1738132541394063848",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1724460216501014834",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1705530375726903360",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1704969780526973108",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1701641227043586104",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1700040354324529306",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1697129234618105876",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1696849280319840624",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1684209258886299651",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1680842000118022144",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1654603484585402368",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1642612667750707202",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1639550708407050241",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1636080843985698818",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1632846439603662849",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1631687549239410689",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1631353731521339392",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1629879629308674052",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1623572875398590464",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1524277649157337088",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1516157264922648585",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1515809175489634305",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1497468493138173956",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "1487015534776442880",
+          "reason": "visual-qa-rejected"
         }
       ]
     },
@@ -4234,12 +8433,888 @@
         {
           "id": "2119910710113378348",
           "reason": "alcohol-text"
+        },
+        {
+          "id": "2130065328453669007",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2128554533207126305",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2127522619767603618",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2123896141637157334",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2122447192036462593",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135910377020072412",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135896072430256529",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135891100397400096",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135580588828742008",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2135578112268415339",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2134909583537926288",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2134505970906849554",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2134395836763345200",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2133686349689655785",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2132343572578148536",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2131609246173434339",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2131578563120026087",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2130848985955106913",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2129409556086497294",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2129379186284613694",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2129375748381450662",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2129374529734750330",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2126696878175875481",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2126278322154086452",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2125707441317031987",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2125457213259207150",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2125348495871844659",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2125207167406063957",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2124564390162878531",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2124413204583571560",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2124055233877999677",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2123702117563269424",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2123694268233421035",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2123332151169163649",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2123021307071856747",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2122970633445491135",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2122608083516162244",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2122244404757037088",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2121880410275922069",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2121527027870122271",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2121163109708738869",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2120793243940188624",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2120438608834502801",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2120071639962710104",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2119711845082857855",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2119351162780750051",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2118810737426722817",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2112805362936267077",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2110897803375550483",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2109194392900878757",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2109111391584145908",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2109055429921865728",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2108006717628002403",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2108006374412353545",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2108004117499253120",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2107641661182648748",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2106952402192527507",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2106952146654732651",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2106546690606182647",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2106523379528618044",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2104919132638466466",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2104332590513885195",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2103984722946965827",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2103702356831715481",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2101840181829755367",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2101539611516498417",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2101527161614319876",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2100694395783880818",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2100042653878624493",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2099667721831223499",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2098597516199739405",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2097548663534825664",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2096835884704567651",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2096472942234554668",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2096101026084622507",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2095749669414707231",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2094702478923301136",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2093560356463620571",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2092806449395372294",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2092767240974479575",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2092447707109724651",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2091036952372101515",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2091020253182542198",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2089887673062474022",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2089541188705800587",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2089535480757203378",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2089185151276175576",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2088784253794586832",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2087740941037883638",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2087409347949387920",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2086310692047802392",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2085938935876972789",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2085129458021965955",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2083399903917863315",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2082688078381031525",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2082308087323783465",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2082291715285926284",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2081208614912729530",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2080826037617971684",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2078951618683478210",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2076444763658846683",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2076406453842395535",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2075811710808785287",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2075783724025954435",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2075769344190189641",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2075348692878676061",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2075020100885999650",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2074963595180548365",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2074718125007003847",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2074681216863998120",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2074368718315114580",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2074332535115633120",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2074329025288589389",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2073628573429301440",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2073258807875211508",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2072731862653641157",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2072444619569365125",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2071820071773892623",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2071800462941233351",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2071370459837563296",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2071033772552945848",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2070978662451806625",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2070752984288616660",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2070751325487616267",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2070323537349579159",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2070068284066824268",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2069972734503969196",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2069211890790826166",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2069205938851188942",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2068554512126890372",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2068444318457827824",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2067096855142699401",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2067089327809864127",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2065934729975939339",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2065933826862481916",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2065897138815631587",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2065894291017519204",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2065595262849126451",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2065213696608244120",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2065170946508652755",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2064889340388573509",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2063481575124472133",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2063453989577032118",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2063120472456446193",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2063115214200135724",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2062397726831345821",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2062335019008577787",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2062036275138543661",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2061962856002879829",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2060578539402088557",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2060557099457999235",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2060525804044640426",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2059859846745452851",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2059823276877332652",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2059813372338839620",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2059728081691242520",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2059520030052958504",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2059453727824847289",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2059122574941192626",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2058984848291979519",
+          "reason": "visual-qa-rejected"
+        },
+        {
+          "id": "2058621344154329144",
+          "reason": "visual-qa-rejected"
         }
       ]
     }
   },
   "blockedIds": [
     "2138952596509360488",
-    "2138950556911542362"
+    "2138950556911542362",
+    "2138905218301518142",
+    "2135765250448478575",
+    "2018244391396086092",
+    "2138245397344559160",
+    "2138134822875013157",
+    "2137623739286098082",
+    "2136446322819453198",
+    "2136212951187304579",
+    "2135242460100255831",
+    "2135110293869224277",
+    "2135100633728352521",
+    "2129833510923800888",
+    "2129532289696887254",
+    "2045956819839795662",
+    "2031081831446069527",
+    "2029277440917328017",
+    "2025625362529456335",
+    "2019352912695292393",
+    "1997249305175085536",
+    "1985267744258900034",
+    "1981398677202903423",
+    "1978894750934602113",
+    "1947249937256767897",
+    "1944462033748971813",
+    "1934192774200316207",
+    "1932460864784810057",
+    "1910771880140874221",
+    "1905159826616795335",
+    "1901715508786835502",
+    "1899506302616773118",
+    "1899199370035376199",
+    "1897181069671383289",
+    "1897011362511118780",
+    "1892157474964176995",
+    "1879561951703155174",
+    "1872532090073534715",
+    "1860413230272618967",
+    "1821883043528757520",
+    "1789734805195673621",
+    "1787540164316745764",
+    "1775428009308151826",
+    "1774801978461159895",
+    "1774507425787150483",
+    "1769986190260805791",
+    "1744831831185203574",
+    "1742304561207845136",
+    "1739335938449211426",
+    "1738132541394063848",
+    "1724460216501014834",
+    "1705530375726903360",
+    "1704969780526973108",
+    "1701641227043586104",
+    "1700040354324529306",
+    "1697129234618105876",
+    "1696849280319840624",
+    "1684209258886299651",
+    "1680842000118022144",
+    "1654603484585402368",
+    "1642612667750707202",
+    "1639550708407050241",
+    "1636080843985698818",
+    "1632846439603662849",
+    "1631687549239410689",
+    "1631353731521339392",
+    "1629879629308674052",
+    "1623572875398590464",
+    "1524277649157337088",
+    "1516157264922648585",
+    "1515809175489634305",
+    "1497468493138173956",
+    "1487015534776442880",
+    "2130065328453669007",
+    "2128554533207126305",
+    "2127522619767603618",
+    "2123896141637157334",
+    "2122447192036462593",
+    "2135910377020072412",
+    "2135896072430256529",
+    "2135891100397400096",
+    "2135580588828742008",
+    "2135578112268415339",
+    "2134909583537926288",
+    "2134505970906849554",
+    "2134395836763345200",
+    "2133686349689655785",
+    "2132343572578148536",
+    "2131609246173434339",
+    "2131578563120026087",
+    "2130848985955106913",
+    "2129409556086497294",
+    "2129379186284613694",
+    "2129375748381450662",
+    "2129374529734750330",
+    "2126696878175875481",
+    "2126278322154086452",
+    "2125707441317031987",
+    "2125457213259207150",
+    "2125348495871844659",
+    "2125207167406063957",
+    "2124564390162878531",
+    "2124413204583571560",
+    "2124055233877999677",
+    "2123702117563269424",
+    "2123694268233421035",
+    "2123332151169163649",
+    "2123021307071856747",
+    "2122970633445491135",
+    "2122608083516162244",
+    "2122244404757037088",
+    "2121880410275922069",
+    "2121527027870122271",
+    "2121163109708738869",
+    "2120793243940188624",
+    "2120438608834502801",
+    "2120071639962710104",
+    "2119711845082857855",
+    "2119351162780750051",
+    "2118810737426722817",
+    "2112805362936267077",
+    "2110897803375550483",
+    "2109194392900878757",
+    "2109111391584145908",
+    "2109055429921865728",
+    "2108006717628002403",
+    "2108006374412353545",
+    "2108004117499253120",
+    "2107641661182648748",
+    "2106952402192527507",
+    "2106952146654732651",
+    "2106546690606182647",
+    "2106523379528618044",
+    "2104919132638466466",
+    "2104332590513885195",
+    "2103984722946965827",
+    "2103702356831715481",
+    "2101840181829755367",
+    "2101539611516498417",
+    "2101527161614319876",
+    "2100694395783880818",
+    "2100042653878624493",
+    "2099667721831223499",
+    "2098597516199739405",
+    "2097548663534825664",
+    "2096835884704567651",
+    "2096472942234554668",
+    "2096101026084622507",
+    "2095749669414707231",
+    "2094702478923301136",
+    "2093560356463620571",
+    "2092806449395372294",
+    "2092767240974479575",
+    "2092447707109724651",
+    "2091036952372101515",
+    "2091020253182542198",
+    "2089887673062474022",
+    "2089541188705800587",
+    "2089535480757203378",
+    "2089185151276175576",
+    "2088784253794586832",
+    "2087740941037883638",
+    "2087409347949387920",
+    "2086310692047802392",
+    "2085938935876972789",
+    "2085129458021965955",
+    "2083399903917863315",
+    "2082688078381031525",
+    "2082308087323783465",
+    "2082291715285926284",
+    "2081208614912729530",
+    "2080826037617971684",
+    "2078951618683478210",
+    "2076444763658846683",
+    "2076406453842395535",
+    "2075811710808785287",
+    "2075783724025954435",
+    "2075769344190189641",
+    "2075348692878676061",
+    "2075020100885999650",
+    "2074963595180548365",
+    "2074718125007003847",
+    "2074681216863998120",
+    "2074368718315114580",
+    "2074332535115633120",
+    "2074329025288589389",
+    "2073628573429301440",
+    "2073258807875211508",
+    "2072731862653641157",
+    "2072444619569365125",
+    "2071820071773892623",
+    "2071800462941233351",
+    "2071370459837563296",
+    "2071033772552945848",
+    "2070978662451806625",
+    "2070752984288616660",
+    "2070751325487616267",
+    "2070323537349579159",
+    "2070068284066824268",
+    "2069972734503969196",
+    "2069211890790826166",
+    "2069205938851188942",
+    "2068554512126890372",
+    "2068444318457827824",
+    "2067096855142699401",
+    "2067089327809864127",
+    "2065934729975939339",
+    "2065933826862481916",
+    "2065897138815631587",
+    "2065894291017519204",
+    "2065595262849126451",
+    "2065213696608244120",
+    "2065170946508652755",
+    "2064889340388573509",
+    "2063481575124472133",
+    "2063453989577032118",
+    "2063120472456446193",
+    "2063115214200135724",
+    "2062397726831345821",
+    "2062335019008577787",
+    "2062036275138543661",
+    "2061962856002879829",
+    "2060578539402088557",
+    "2060557099457999235",
+    "2060525804044640426",
+    "2059859846745452851",
+    "2059823276877332652",
+    "2059813372338839620",
+    "2059728081691242520",
+    "2059520030052958504",
+    "2059453727824847289",
+    "2059122574941192626",
+    "2058984848291979519",
+    "2058621344154329144"
   ]
 }

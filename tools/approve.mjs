@@ -139,6 +139,8 @@ try {
       data.rejectedPicks ||= [];
       if (!data.rejectedPicks.includes(d.id)) data.rejectedPicks.push(d.id);
     }
+    data.blockedIds ||= [];
+    if (!data.blockedIds.map(String).includes(d.id)) data.blockedIds.push(d.id);
     data.videos = data.videos.filter((v) => String(v.id) !== d.id);
     if (data.recent?.ids) data.recent.ids = data.recent.ids.filter((id) => String(id) !== d.id);
     for (const c of data.channels || []) {

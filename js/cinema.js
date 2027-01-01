@@ -363,23 +363,11 @@ export function createCinema(api) {
     $("cinemaBtn").disabled = disabled;
     if (active) layout();
 
-    // Place the entry button over the lower footer of the post,
-    // away from X's central Play button and its fullscreen icon.
+    // Keep the cinema button in its own row below the complete X card,
+    // so the conversation and copy-link controls remain accessible.
+    big.style.top = "";
+    big.style.left = "";
     const iframe = box.querySelector("iframe");
-    if (!active && iframe && api.current()) {
-      const m = mediaBox(iframe.offsetWidth, iframe.offsetHeight, api.current());
-      if (m) {
-        const r = iframe.getBoundingClientRect();
-        const s = stage.getBoundingClientRect();
-        const scale = r.width / iframe.offsetWidth;
-        const below = r.top - s.top - stage.clientTop + (m.y + m.h) * scale;
-        const bh = big.offsetHeight;
-        const top = Math.max(8, Math.min(stage.clientHeight - bh - 8, below + 10));
-        big.style.top = top + "px";
-        const left = r.left - s.left - stage.clientLeft + 12;
-        big.style.left = Math.max(8, Math.min(stage.clientWidth - big.offsetWidth - 8, left)) + "px";
-      }
-    }
 
     if (!hintSeen && iframe && api.current() && !api.locked() && $("stageMsg").hidden && iframe.offsetHeight > 100) {
       hintSeen = true;

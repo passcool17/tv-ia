@@ -36,8 +36,8 @@ cases.push(
  {label:'hashtag composé',text:'Made with AI. Funny animals #FunnyDinosaur',reject:true},
  {label:'texte original',text:'Made with AI. Short caption',original:'A triceratops walks',note:'Made with AI. Short caption',reject:true},
  {label:'chat normal',text:'Made with AI. Funny cat',reject:false},
- {label:'limite des mots',text:'Made with AI. Giuseppe Sardino, dinosaurless, raptorlike',reject:false},
- {label:'dragon non listé',text:'Made with AI. A little cartoon dragon',reject:false}
+ {label:'limite des mots',text:'Made with AI. Funny cat. Giuseppe Sardino, dinosaurless, raptorlike',reject:false},
+ {label:'dragon non listé',text:'Made with AI. A little cartoon dragon with a cat',reject:false}
 );
 
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'tv-ia-dino-'));

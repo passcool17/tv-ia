@@ -921,7 +921,11 @@ function fitNormalEmbed() {
     const auto = $("autonext");
     if (!auto.hidden) reserved += auto.offsetHeight + (parseFloat(getComputedStyle(auto).marginTop) || 0);
   }
-  const availableH = window.innerHeight - stageTop - reserved - 10 - padTop - padBottom - 2;
+  const big = $("cinemaBigBtn");
+  const bigStyle = getComputedStyle(big);
+  const cinemaRow = bigStyle.display === "none" ? 0
+    : big.offsetHeight + (parseFloat(bigStyle.marginTop) || 0) + (parseFloat(bigStyle.marginBottom) || 0) + 2;
+  const availableH = window.innerHeight - stageTop - reserved - cinemaRow - 10 - padTop - padBottom - 2;
   const availableW = box.clientWidth - padX;
   const h = iframe.offsetHeight;
   const w = iframe.offsetWidth;
