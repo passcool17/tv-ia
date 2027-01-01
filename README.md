@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.3.2, prototype publié. 290 vidéos IA, dont 14 « Choix de Pascal » approuvés visuellement par le Testeur QA.
+État : version 1.3.3, prototype publié. 290 vidéos IA, dont 14 « Choix de Pascal » approuvés visuellement par le Testeur QA.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -127,6 +127,12 @@ node tests/tv-remote.mjs http://127.0.0.1:8901/
 node tests/tv-remote.mjs http://127.0.0.1:8901/ --prove-fail
 ```
 
+
+## Version 1.3.3 — 1er janvier 2027
+- Ordre par défaut corrigé dans le fil vertical et dans toutes les chaînes : vidéo épinglée, puis les 14 choix de Pascal présents dans la chaîne, puis l’ordre aléatoire pondéré sans répétition.
+- Test par vue : node tests/order133.mjs [URL].
+- Légende corrigée : le chaton dans la neige mange seul. Les tests utilisent des identifiants fictifs pour vérifier le blocage.
+- Cache hors ligne : tv-ia-1.3.3.
 
 ## Version 1.3.2 — 1er janvier 2027
 - 290 vidéos : ajout de 19 vidéos IA approuvées par le Testeur QA, avec corrections de titres et d’une légende.

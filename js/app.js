@@ -108,8 +108,22 @@ function channelVideos(channel = state.channel) {
     }
     return compareApp(a, b);
   });
-  if (orderMode() !== "random" || channel === "favoris") return ranked;
+  if (orderMode() !== "random" || channel === "favoris") {
+    const leaders = priorityLeaders(ranked);
+    return [...leaders, ...ranked.filter((v) => !isPriorityVideo(v))];
+  }
   return randomOrder(ranked, channel);
+}
+
+// 1.3.3: pinned video first, then every pick of Pascal, before any other video.
+function isPriorityVideo(v) {
+  return !!v && (v.pinned === true || Number.isInteger(v.leadPick) || isTopPick(v));
+}
+function priorityLeaders(list) {
+  const pinned = list.filter((v) => v.pinned === true);
+  const picks = list.filter((v) => v.pinned !== true && isPriorityVideo(v))
+    .sort((a, b) => (a.leadPick ?? 999) - (b.leadPick ?? 999));
+  return [...pinned, ...picks];
 }
 
 // 1.3.0: default order is a weighted shuffle, new for each session.
@@ -155,9 +169,8 @@ function shuffleWeight(v) {
 }
 const shuffleCache = new Map();
 function randomOrder(ranked, channel) {
-  const isLead = (v) => v.pinned === true || Number.isInteger(v.leadPick);
-  const pinned = ranked.filter(isLead);
-  const rest = ranked.filter((v) => !isLead(v));
+  const pinned = priorityLeaders(ranked);
+  const rest = ranked.filter((v) => !isPriorityVideo(v));
   const key = channel + "|" + rest.map((v) => v.id).join(",");
   if (shuffleCache.has(key)) return [...pinned, ...shuffleCache.get(key)];
   const rand = mulberry32(sessionSeed() ^ hashText(channel));
@@ -180,8 +193,31 @@ function seenMap() {
   const m = readStore(SEEN_KEY, {});
   return m && typeof m === "object" && !Array.isArray(m) ? m : {};
 }
+// Priority videos are served once per session, even if an earlier session showed them.
+const PRIORITY_SEEN_KEY = "tv-ia-session-priority";
+let priorityMemory = {};
+function prioritySeen() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(PRIORITY_SEEN_KEY) || "null");
+    if (saved && typeof saved === "object") return saved;
+    return priorityMemory;
+  } catch { return priorityMemory; }
+}
+function pendingPriority(list) {
+  const seen = prioritySeen()[state.channel] || [];
+  const cur = list[state.index];
+  return list.findIndex((v) => isPriorityVideo(v) && !seen.includes(String(v.id)) && String(v.id) !== String(cur?.id));
+}
 function markSeen(channel, id) {
   if (!id || orderMode() !== "random") return;
+  if (isPriorityVideo(byId(id))) {
+    const p = prioritySeen();
+    const ids = Array.isArray(p[channel]) ? p[channel] : [];
+    if (!ids.includes(String(id))) ids.push(String(id));
+    p[channel] = ids;
+    priorityMemory = p;
+    try { sessionStorage.setItem(PRIORITY_SEEN_KEY, JSON.stringify(p)); } catch {}
+  }
   const m = seenMap();
   const list = Array.isArray(m[channel]) ? m[channel].map(String) : [];
   if (!list.includes(String(id))) list.push(String(id));
@@ -194,6 +230,10 @@ function nextRandomIndex(list, dir) {
   const cur = list[state.index];
   if (cur) seen.add(String(cur.id));
   const n = list.length;
+  if (dir > 0) {
+    const priority = pendingPriority(list);
+    if (priority >= 0) return priority;
+  }
   const unseen = [];
   for (let k = 1; k <= n; k++) {
     const i = (state.index + dir * k + n * 2) % n;
@@ -313,8 +353,7 @@ function buildFeed(startId) {
   feed.known = new Set(pool.map((v) => String(v.id)));
   if (!pool.length) { feed.history = []; feed.pos = -1; feed.upcoming = []; feed.built = true; return; }
   feed.nouveau = newVideoIds(pool);
-  const leaders = pool.filter((v) => v.pinned === true || Number.isInteger(v.leadPick))
-    .sort((a, b) => Number(b.pinned === true) - Number(a.pinned === true) || (a.leadPick ?? 0) - (b.leadPick ?? 0));
+  const leaders = priorityLeaders(pool);
   const leaderIds = new Set(leaders.map((v) => String(v.id)));
   const newest = pool.filter((v) => !leaderIds.has(String(v.id)) && feed.nouveau.has(String(v.id)));
   const rest = pool.filter((v) => !leaderIds.has(String(v.id)) && !feed.nouveau.has(String(v.id)));
@@ -324,6 +363,7 @@ function buildFeed(startId) {
     order.splice(i, 1);
     order.unshift(String(startId));
   }
+  feed.refilled = false;
   feed.history = [order[0]];
   feed.pos = 0;
   feed.upcoming = order.slice(1);
@@ -331,6 +371,7 @@ function buildFeed(startId) {
   feed.built = true;
 }
 function refillFeed() {
+  feed.refilled = true;
   const cur = feed.history[feed.pos];
   const pool = feedPool().filter((v) => String(v.id) !== String(cur));
   feed.upcoming = weightedShuffle(pool).map((v) => String(v.id));
@@ -431,13 +472,20 @@ function injectNewVideos(list) {
   const queued = new Set([...feed.history.map(String), ...feed.upcoming.map(String)]);
   const add = fresh.filter((id) => id !== String(cur) && !queued.has(id));
   // Put brand-new approved videos immediately after the current one, ahead of the rest.
+  let next;
   if (feed.pos < feed.history.length - 1) {
     const forward = feed.history.slice(feed.pos + 1);
     feed.history = feed.history.slice(0, feed.pos + 1);
-    feed.upcoming = [...add, ...forward, ...feed.upcoming];
+    next = [...forward, ...feed.upcoming];
   } else {
-    feed.upcoming = [...add, ...feed.upcoming];
+    next = feed.upcoming;
   }
+  // New videos wait until the remaining priority videos have been served.
+  let prefix = 0;
+  if (!feed.refilled) {
+    while (prefix < next.length && isPriorityVideo(byId(next[prefix])) && !feed.seen.has(String(next[prefix]))) prefix++;
+  }
+  feed.upcoming = [...next.slice(0, prefix), ...add, ...next.slice(prefix)];
   return add.length;
 }
 async function checkFeedUpdates() {
@@ -566,6 +614,8 @@ function peekNextVideo() {
   const list = channelVideos();
   if (list.length < 2) return null;
   if (orderMode() === "random" && state.channel !== "favoris") {
+    const priority = pendingPriority(list);
+    if (priority >= 0) return list[priority];
     const m = seenMap();
     const seen = new Set(Array.isArray(m[state.channel]) ? m[state.channel].map(String) : []);
     const cur = list[state.index];

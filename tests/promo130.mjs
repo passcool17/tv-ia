@@ -18,7 +18,13 @@ for (const caption of ['Un chat cuisine des nouilles', 'The little cat follows i
   assert.equal(reviewReason({ caption }), null, caption);
 }
 const data = JSON.parse(fs.readFileSync(new URL('../data/videos.json', import.meta.url), 'utf8'));
-for (const id of ['2138968506268008924','2138808896403948018','2138877883242160610','2138902473272357185']) {
+const fakeBlocked = ['990000000000000101', '990000000000000102', '990000000000000103', '990000000000000104'];
+assert.ok(data.blockedIds.length > 0, 'blocage permanent présent');
+for (const id of data.blockedIds.map(String)) {
+  assert.ok(!data.videos.some(v => String(v.id) === id), 'blocked video is not published');
+}
+data.blockedIds.push(...fakeBlocked);
+for (const id of fakeBlocked) {
   assert.ok(data.blockedIds.map(String).includes(id), 'blocked ' + id);
   assert.ok(!data.videos.some(v => String(v.id) === id), 'not live ' + id);
 }

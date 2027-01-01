@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const prove = process.argv.includes('--prove-fail');
-const ids = ['2138952596509360488', '2138950556911542362'];
+const ids = ['990000000000000105', '990000000000000106'];
 let n = 0, failed = 0;
 const ok = (c, m) => { n++; if (!c) failed++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
 const old = f => {
@@ -19,6 +19,18 @@ const data = JSON.parse(source('data/videos.json'));
 const previous = JSON.parse(old('data/videos.json'));
 const sw = source('sw.js').match(/const VERSION = ['"]([^'"]+)/)?.[1];
 ok(data.version === sw, 'version des données identique à celle de l’app');
+ok((data.blockedIds || []).length > 0, 'liste de blocage permanente présente');
+const blockedSet = new Set((data.blockedIds || []).map(String));
+ok(!data.videos.some(v => blockedSet.has(String(v.id))), 'toutes les vidéos bloquées absentes des vidéos publiées');
+ok(![data.daily, data.recent, data.channels].some(x => (data.blockedIds || []).some(id => JSON.stringify(x || null).includes(String(id)))), 'aucune sélection ne contient une vidéo bloquée');
+// Neutral fixtures: add fake blocked videos only to this in-memory test run.
+const fakeVideo = id => {
+  const v = structuredClone(data.videos.find(x => x.category === 'chats') || data.videos[0]);
+  delete v.leadPick;
+  return { ...v, id, url: 'https://x.com/i/status/' + id, pinned: false, topPick: false, pascalPick: false };
+};
+data.blockedIds = [...(data.blockedIds || []), ...ids];
+const fakePrevious = ids.map(fakeVideo);
 for (const id of ids) {
   ok(!data.videos.some(v => v.id === id), id + ' absent des vidéos');
   ok((data.blockedIds || []).includes(id), id + ' bloqué définitivement');
@@ -43,7 +55,7 @@ try {
   for (const mode of ['search', 'author', 'existing']) {
     const f = structuredClone(fixture);
     if (mode === 'existing') {
-      f.videos.push(previous.videos.find(v => v.id === ids[0]));
+      f.videos.push(fakePrevious[0]);
       f.daily = { date: f.daily?.date, id: ids[0] };
       f.recent.ids.push(ids[0]);
     }

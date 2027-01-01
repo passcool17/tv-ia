@@ -1,5 +1,5 @@
 {
-  "version": "1.3.2",
+  "version": "1.3.3",
   "updated": "2027-01-01",
   "channels": [
     {
@@ -5925,7 +5925,7 @@
       "url": "https://x.com/milkandnori/status/2138739239605137607",
       "author_handle": "milkandnori",
       "author_name": "Milk&Nori",
-      "text": "Un chaton emmitouflé partage une collation dans la neige.",
+      "text": "Un chaton emmitouflé mange seul une collation dans la neige.",
       "category": "chats",
       "likes": 0,
       "views": 1,
@@ -5945,7 +5945,7 @@
       "title_fr": "Les vœux d'un chaton dans la neige",
       "pinned": false,
       "styleFields": [
-        "AI chat funny : Un chaton emmitouflé partage une collation dans la neige."
+        "AI chat funny : Un chaton emmitouflé mange seul une collation dans la neige."
       ],
       "original_text": "New Year's greetings from Milk 🐾✨ Send this to someone you want next to you in 2027 🫶 #HappyNewYear #CatsOfTwitter",
       "logged_out_play": {
