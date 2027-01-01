@@ -1,4 +1,4 @@
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const CACHE = 'tv-ia-' + VERSION;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js',
@@ -10,9 +10,50 @@ const SHELL = [
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
+
+function supportsAutoReload(client) {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(false), 700);
+    channel.port1.onmessage = () => { clearTimeout(timer); resolve(true); };
+    try { client.postMessage({ type: 'tv-ia-sw-ping' }, [channel.port2]); }
+    catch { clearTimeout(timer); resolve(false); }
+  });
+}
+
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('tv-ia-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const old = (await caches.keys()).filter((k) => k.startsWith('tv-ia-') && k !== CACHE);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    if (!old.length) return;
+    // Pages still running an older app.js (1.1.1 or earlier) cannot reload themselves.
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: false });
+    await Promise.all(clients.map(async (client) => {
+      if (await supportsAutoReload(client)) return;
+      // Do not await navigation here: it must not block activation of this worker.
+      setTimeout(() => { client.navigate(client.url).catch(() => {}); }, 0);
+    }));
+  })());
 });
+
+async function networkFirst(req) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+    if (response.ok) {
+      const key = new URL(req.url);
+      key.search = '';
+      await cache.put(key.href, response.clone());
+      return response;
+    }
+    return (await cache.match(req, { ignoreSearch: true })) || response;
+  } catch {
+    const hit = await cache.match(req, { ignoreSearch: true });
+    return hit || Response.error();
+  }
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -20,6 +61,11 @@ self.addEventListener('fetch', (e) => {
   if (u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((r) => (r.ok ? r : caches.open(CACHE).then((c) => c.match('index.html')))).catch(() => caches.open(CACHE).then((c) => c.match('index.html'))));
+    return;
+  }
+  const dataPath = new URL('data/', self.registration.scope).pathname;
+  if (u.pathname.startsWith(dataPath) && u.pathname.endsWith('.json')) {
+    e.respondWith(networkFirst(req));
     return;
   }
   e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((hit) => hit || fetch(req)));

@@ -12,7 +12,7 @@
   "prev": "Vidéo précédente",
   "next": "Vidéo suivante",
   "fullscreen": "Plein écran",
-  "exitFullscreen": "Quitter le plein écran",
+  "exitFullscreenShort": "Quitter", "exitFullscreen": "Quitter le plein écran",
   "favorite": "J’adore",
   "favorited": "Adoré",
   "autoNext": "Auto-suivant",

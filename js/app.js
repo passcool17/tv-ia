@@ -434,7 +434,8 @@ function moveFocus(dir) {
 function goBack() {
   const dlg = $("aboutDlg");
   if (dlg.open) { dlg.close(); $("aboutBtn").focus({ preventScroll: true }); return; }
-  if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+  if (fsElement()) { exitFs(); return; }
+  if (Date.now() - fsExitedAt < 500) return;
   const prev = viewHistory.pop();
   if (!prev) return;
   state.channel = prev.channel;
@@ -475,13 +476,88 @@ function toggleAuto() {
   startAuto(current());
 }
 
-async function toggleFs() {
-  const el = $("stage");
+function fsElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+let fsTimer = 0;
+let fsExitedAt = 0;
+let fsSavedScroll = 0;
+
+function isAppFullscreen() {
+  return document.body.classList.contains("app-fullscreen");
+}
+
+async function exitFs() {
   try {
-    if (!document.fullscreenElement) await el.requestFullscreen();
-    else await document.exitFullscreen();
+    if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+  } catch { /* already exited */ }
+}
+
+function showFsControls() {
+  if (!isAppFullscreen()) return;
+  document.body.classList.remove("fs-idle");
+  clearTimeout(fsTimer);
+  fsTimer = setTimeout(() => {
+    if (!isAppFullscreen()) return;
+    if ($("aboutDlg").open) { showFsControls(); return; }
+    document.body.classList.add("fs-idle");
+  }, 3000);
+}
+
+function syncFullscreen() {
+  const el = fsElement();
+  // X's own player can enter fullscreen from inside our fullscreen app.
+  const nested = isAppFullscreen() && el && el !== document.documentElement && $("app").contains(el);
+  if (nested) return;
+  const active = el === document.documentElement;
+  if (active) {
+    if (!isAppFullscreen()) {
+      fsSavedScroll = window.scrollY;
+      document.body.classList.add("app-fullscreen");
+      window.scrollTo(0, 0);
+    }
+    showFsControls();
+  } else if (isAppFullscreen()) {
+    document.body.classList.remove("app-fullscreen", "fs-idle");
+    clearTimeout(fsTimer);
+    fsExitedAt = Date.now();
+    window.scrollTo(0, fsSavedScroll);
+  }
+  const label = active ? t("exitFullscreen") : t("fullscreen");
+  $("fsBtn").setAttribute("aria-label", label);
+  $("fsBtn").setAttribute("aria-pressed", active ? "true" : "false");
+  const span = $("fsBtn").querySelector(".ctrl-label");
+  if (span) span.textContent = active ? t("exitFullscreenShort") : label;
+  scheduleFit();
+}
+
+async function toggleFs() {
+  try {
+    if (fsElement()) { await exitFs(); return; }
+    const root = document.documentElement;
+    if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: "hide" });
+    else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+    else if (root.webkitRequestFullScreen) root.webkitRequestFullScreen();
   } catch { /* fullscreen may be blocked */ }
 }
+
+function bindFullscreen() {
+  document.addEventListener("fullscreenchange", syncFullscreen);
+  document.addEventListener("webkitfullscreenchange", syncFullscreen);
+  for (const type of ["pointerdown", "pointermove", "touchstart", "keydown", "wheel", "focusin"]) {
+    document.addEventListener(type, () => showFsControls(), { capture: true, passive: true });
+  }
+  // Interacting with the cross-origin X embed moves focus into the iframe.
+  window.addEventListener("blur", () => {
+    setTimeout(() => {
+      if (document.activeElement?.tagName === "IFRAME") showFsControls();
+    }, 0);
+  });
+}
+
+
 
 function applyStatic() {
   document.title = t("appName") + " · " + t("tagline");
@@ -514,6 +590,26 @@ function fitEmbed() {
   const iframe = box.querySelector("iframe");
   const wrap = iframe ? iframe.parentElement : null;
   const wide = fitWide.matches;
+  if (isAppFullscreen()) {
+    if (!iframe || !iframe.offsetHeight) {
+      box.style.height = "";
+      return;
+    }
+    const h = iframe.offsetHeight;
+    const w = iframe.offsetWidth;
+    if (!("fsWidth" in wrap.dataset)) wrap.dataset.fsWidth = wrap.style.width;
+    wrap.style.width = w + "px";
+    const side = window.innerWidth <= 520 ? 44 : 48;
+    const scale = Math.max(0.1, Math.min((window.innerHeight - 16) / h, (window.innerWidth - side * 2) / w));
+    box.style.height = "";
+    wrap.style.transformOrigin = "center center";
+    wrap.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+    return;
+  }
+  if (wrap && "fsWidth" in wrap.dataset) {
+    wrap.style.width = wrap.dataset.fsWidth;
+    delete wrap.dataset.fsWidth;
+  }
   const active = (wide || fitShort.matches) && !document.fullscreenElement;
   if (!iframe || !active || !iframe.offsetHeight) {
     box.style.height = "";
@@ -564,7 +660,7 @@ function bindFit() {
 async function main() {
   const [strings, data] = await Promise.all([
     fetch("strings/fr.json").then((r) => r.json()),
-    fetch("data/videos.json").then((r) => r.json()),
+    fetch("data/videos.json", { cache: "no-cache" }).then((r) => r.json()),
   ]);
   state.strings = strings;
   state.data = data;
@@ -584,8 +680,34 @@ async function main() {
   bindSwipe();
   bindKeys();
   bindFit();
+  bindFullscreen();
   renderAll();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
 main();
+
+if ("serviceWorker" in navigator) {
+  const sw = navigator.serviceWorker;
+  let hadController = !!sw.controller;
+  let reloadingForUpdate = false;
+  sw.addEventListener("message", (e) => {
+    if (e.data?.type === "tv-ia-sw-ping") e.ports[0]?.postMessage({ autoReload: true });
+  });
+  sw.addEventListener("controllerchange", () => {
+    if (!hadController) {
+      // First installation on this browser: the current page already has fresh data.
+      hadController = true;
+      return;
+    }
+    if (reloadingForUpdate) return;
+    const now = Date.now();
+    try {
+      const last = Number(sessionStorage.getItem("tv-ia-sw-reload") || 0);
+      if (now - last >= 0 && now - last < 10000) return;
+      sessionStorage.setItem("tv-ia-sw-reload", String(now));
+    } catch { /* storage unavailable: the in-page guard still applies */ }
+    reloadingForUpdate = true;
+    location.reload();
+  });
+}

@@ -719,27 +719,6 @@
       }
     },
     {
-      "id": "2138993778765836418",
-      "url": "https://x.com/funnyfrogstudio/status/2138993778765836418",
-      "author_handle": "funnyfrogstudio",
-      "author_name": "Funny Froggy Studio",
-      "text": "FUNNY FROG T-REX CHASE! Made With @higgsfield #funnyfrog #funnyanimals #animation #cartoon #aianimation",
-      "category": "animaux",
-      "likes": 3,
-      "views": 86,
-      "duration_s": 143,
-      "created_at": "2027-01-01T13:40:32.000Z",
-      "added": "2027-01-01",
-      "lang": null,
-      "kid_safe": true,
-      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
-      "logged_out_play": {
-        "ok": true,
-        "checked": "2027-01-01",
-        "profile": "Chrome neuf, sans connexion X"
-      }
-    },
-    {
       "id": "2137958588861829236",
       "url": "https://x.com/max_dodo_max/status/2137958588861829236",
       "author_handle": "max_dodo_max",
@@ -1084,7 +1063,6 @@
     "ids": [
       "2138788783646777544",
       "2139007962462994561",
-      "2138993778765836418",
       "2138806010798100967"
     ]
   }

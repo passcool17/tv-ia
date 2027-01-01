@@ -12,7 +12,7 @@
   "prev": "Previous video",
   "next": "Next video",
   "fullscreen": "Full screen",
-  "exitFullscreen": "Exit full screen",
+  "exitFullscreenShort": "Exit", "exitFullscreen": "Exit full screen",
   "favorite": "Love it",
   "favorited": "Loved",
   "autoNext": "Auto-next",

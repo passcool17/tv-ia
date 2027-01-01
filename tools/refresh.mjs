@@ -27,6 +27,21 @@ const BAD = /\b(nsfw|porn|sexy|nude|fuck|shit|gore|onlyfans|18\+)\b/i;
 // Suggestive words and song titles in captions; boundaries keep words such as Essex allowed.
 const SUGGESTIVE = /(?<![\p{L}\p{N}])(?:sexy|sexier|sexiest|sex|sexes|sexual|sexualized|sexually|sexe|sexuel(?:le)?s?|nsfw|hot[\s_-]+girls?|twerk(?:s|ing)?|onlyfans|thirst(?:y)?|lingerie|erotic[a]?|érotiques?|striptease|stripper|suggestive|suggestif)(?![\p{L}\p{N}])/iu;
 const isSuggestive = (...values) => values.some((v) => SUGGESTIVE.test(String(v || '').normalize('NFKC')));
+// Permanent rule: no dinosaur content in TV IA.
+const DINOSAUR = /(?<![\p{L}\p{N}])(?:dinosaurs?|dinosaures?|dinos?|t[\s‐‑–—_-]*rex(?:es)?|tyrannosaur(?:e|us|es|uses)?|raptors?|velociraptors?|vélociraptors?|jurassic|jurassiques?|triceratops|tricératops|brachiosaur(?:e|us)?s?|stegosaur(?:e|us)?s?|stégosaures?|pterodactyl(?:e|es|s)?|ptérodactyles?|pteranodons?|ptéranodons?|spinosaur(?:e|us)?s?|diplodocus|allosaur(?:e|us)?s?|ankylosaur(?:e|us)?s?|prehistoric[\s_-]+reptiles?|reptiles?[\s_-]+préhistoriques?)(?![\p{L}\p{N}])/iu;
+
+function isDinosaur(...values) {
+  return values.some((value) => {
+    const text = String(value || '').normalize('NFKC');
+    if (DINOSAUR.test(text)) return true;
+    const split = text
+      .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
+      .replace(/_/g, ' ');
+    return DINOSAUR.test(split);
+  });
+}
+
+
 const AI = /(made with ai|ai[- ]generated|#aivideo|#aianimation|grok imagine|\bsora\b|\bveo\b|kling|hailuo|runway|seedance|higgsfield|latent creations|\bai\b|\bia\b)/i;
 
 function loadDump(file) {
@@ -51,6 +66,17 @@ function loadDump(file) {
         created_at: p.created_at || null,
         lang: p.lang || null,
         sensitive: !!p.possibly_sensitive,
+        dino: isDinosaur(
+          p.text, p.note_tweet?.text, p.alt, p.alt_text,
+          u.name, u.username, u.description,
+          ...(p.attachments?.media_keys || []).flatMap((k) => {
+            const m = media.get ? media.get(k) : media[k];
+            return m ? [m.alt_text, m.alt, m.description] : [];
+          }),
+          ...(p.entities?.hashtags || []).map((h) => h.tag),
+          ...(p.note_tweet?.entities?.hashtags || []).map((h) => h.tag),
+          ...(Array.isArray(p.hashtags) ? p.hashtags : []),
+        ),
       });
     }
   }
@@ -66,24 +92,34 @@ function guessCategory(text) {
 }
 
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-const removedExisting = data.videos.filter((v) => isSuggestive(v.text, v.author_name, v.author_handle)).map((v) => v.id);
-if (removedExisting.length) {
+const incomingPosts = loadDump(dumpPath);
+const incomingDinos = new Set(incomingPosts.filter((p) => p.dino).map((p) => p.id));
+const removedExisting = data.videos.filter((v) =>
+  isSuggestive(v.text, v.author_name, v.author_handle) ||
+  isDinosaur(v.text, v.author_name, v.author_handle, v.alt, v.alt_text, ...(Array.isArray(v.hashtags) ? v.hashtags : [])) ||
+  incomingDinos.has(v.id)
+).map((v) => v.id);
+{
   const gone = new Set(removedExisting);
   data.videos = data.videos.filter((v) => !gone.has(v.id));
-  if (data.recent?.ids) data.recent.ids = data.recent.ids.filter((id) => !gone.has(id));
-  for (const c of data.channels || []) {
-    if (Array.isArray(c.ids)) c.ids = c.ids.filter((id) => !gone.has(id));
-  }
-  if (data.daily && gone.has(data.daily.id)) {
-    const fallback = data.videos.find((v) => v.kid_safe === true);
-    data.daily = fallback ? { date: data.daily.date, id: fallback.id, reason: 'Remplacement après retrait d’une vidéo' } : null;
+  if (gone.size) {
+    if (data.recent?.ids) data.recent.ids = data.recent.ids.filter((id) => !gone.has(id));
+    for (const c of data.channels || []) {
+      if (Array.isArray(c.ids)) c.ids = c.ids.filter((id) => !gone.has(id));
+      if (Array.isArray(c.videos)) c.videos = c.videos.filter((id) => !gone.has(id));
+    }
+    if (data.daily && gone.has(data.daily.id)) {
+      const fallback = data.videos.find((v) => v.kid_safe === true);
+      data.daily = fallback ? { date: data.daily.date, id: fallback.id, reason: 'Remplacement après retrait d’une vidéo' } : null;
+    }
   }
 }
 const known = new Map(data.videos.map((v) => [v.id, v]));
-const incoming = loadDump(dumpPath);
+const incoming = incomingPosts;
 const added = [];
 const skipped = [];
 for (const p of incoming) {
+  if (p.dino) { skipped.push([p.id, 'dinosaur']); continue; }
   if (known.has(p.id)) continue;
   if (isSuggestive(p.text, p.name, p.handle)) { skipped.push([p.id, 'suggestive-text']); continue; }
   if (p.sensitive || BAD.test(p.text) || BAD.test(p.name)) { skipped.push([p.id, 'unsafe-text']); continue; }

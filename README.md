@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.1.1, prototype publié. La 1.1.0 a été testée par le Testeur QA (réussie avec réserves) ; la 1.1.1 attend sa vérification.
+État : version 1.1.2, prototype publié. La 1.1.1 a été testée par le Testeur QA (réussie avec réserves) ; la 1.1.2 attend sa vérification.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 24 h » (ou « Dernières 8 h »), Animaux, Cinéma, Absurde, Favoris.
@@ -23,6 +23,9 @@ Bloc `recent` : `updatedAt`, `windowHours` (8 ou 24), `ids`.
 
 Critères : vidéo native, clairement faite par IA, bon engagement, anglais, français ou sans langue. Exclus : contenu sensible, politique, gore, publicité, deepfake de personnes réelles, langage vulgaire, horreur, mineurs dans un contexte incertain.
 
+## Règles permanentes
+- **Aucun dinosaure, jamais.** Aucune vidéo de dinosaures dans TV IA : ni dans les chaînes, ni dans la vidéo du jour, ni dans les vidéos récentes, ni dans les favoris. Le script de rafraîchissement rejette ces vidéos d’après la légende, l’auteur, le texte alternatif et les mots-dièse, en français et en anglais. La revue manuelle doit aussi écarter une vidéo qui montre un dinosaure sans le mentionner dans son texte.
+
 ## Crédits
 Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. La lecture se fait dans le lecteur de X.
 
@@ -30,6 +33,15 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
+### 1.1.2 — 1er janvier 2027
+- Retrait de la vidéo « FUNNY FROG T-REX CHASE! » et filtre permanent contre les dinosaures. Test : node tests/dinosaurs.mjs.
+- Les données de data/*.json sont chargées depuis le réseau d’abord, avec le cache en secours hors ligne. Une nouvelle liste apparaît dès le premier chargement, même si la version du service worker ne change pas.
+- Quand un nouveau service worker prend le contrôle, la page se recharge une fois, avec protection contre les boucles.
+- L’application installée s’ouvre en plein écran, avec repli standalone. Le bouton « Plein écran » agrandit toute l’application et centre la carte X. L’en-tête et les commandes se masquent après 3 secondes sans action et réapparaissent à la prochaine action.
+- Limite : la page ne peut pas forcer le lecteur propre à X en plein écran ; seul le bouton de X peut le faire. La prise en charge du plein écran par Tizen est inconnue.
+- Cache hors ligne : tv-ia-1.1.2.
+- Tests : node tests/sw-update.mjs [URL] (simulation sur un serveur local à partir des fichiers locaux ou publiés) et node tests/fullscreen.mjs [URL]. Les deux acceptent --prove-fail pour rejouer la 1.1.1.
+
 ### 1.1.1 — 1er janvier 2027
 - Vidéo retirée à la demande de Pascal : sa légende citait une chanson au titre suggestif. Retirée aussi de « Dernières 24 h ». Les favoris enregistrés qui la citent sont ignorés.
 - En paysage, la carte X entière est ajustée à l’écran et placée au-dessus des commandes. Sur téléphone en paysage court, le lecteur est visible dès l’ouverture.

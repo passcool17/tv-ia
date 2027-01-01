@@ -43,3 +43,7 @@ Ne crée aucune routine.
 ## Filtre des légendes suggestives
 
 tools/refresh.mjs rejette les nouveaux posts dont la légende ou l’auteur contient des mots suggestifs, sans tenir compte des majuscules et en respectant les limites des mots. Il retire aussi les vidéos déjà enregistrées qui correspondent à ce filtre, ainsi que leurs références dans daily et recent. Test : node tests/v111.mjs.
+
+## Filtre permanent : aucun dinosaure
+
+Aucun dinosaure, jamais. tools/refresh.mjs rejette les posts qui mentionnent un dinosaure dans la légende, le nom ou le compte de l’auteur, le texte alternatif ou les mots-dièse (anglais et français). Il retire aussi les vidéos déjà enregistrées qui correspondent. Test : node tests/dinosaurs.mjs.
