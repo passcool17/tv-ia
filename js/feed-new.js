@@ -13,8 +13,8 @@ export function newVideoIds(list, now = Date.now()) {
     if (at > now) continue;
     if (now - at > 24 * 3600 * 1000) break;
     // A large import is not a set of individually new videos.
-    // The reviewed 14h selection is an exception: only its newest 12 are marked.
-    const reviewedSelection = batch.every((v) => v.newBatch === "2027-01-01-14h");
+    // The reviewed 14h and 15:25 selections are exceptions: only their newest 12 are marked.
+    const reviewedSelection = ["2027-01-01-14h", "2027-01-01-1525"].some((name) => batch.every((v) => v.newBatch === name));
     if (batch.length > 12 && !reviewedSelection) break;
     batch.sort((a, b) => (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0));
     for (const v of batch) {

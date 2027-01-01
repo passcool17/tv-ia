@@ -24,6 +24,15 @@ assert.deepEqual([...newVideoIds(selected, now)], selected.slice(0, 12).map(v =>
   assert.equal(marked.size, 12);
   assert.ok([...marked].every(id => latest.some(v => String(v.id) === id)));
 }
+{
+  const fs = await import('node:fs');
+  const catalog = JSON.parse(fs.readFileSync(new URL('../data/videos.json', import.meta.url), 'utf8'));
+  const latest = catalog.videos.filter(v => v.newBatch === '2027-01-01-1525');
+  assert.equal(latest.length, 19);
+  const marked = newVideoIds(catalog.videos.filter(v => Date.parse(v.addedAt) <= Date.parse(latest[0].addedAt)), Date.parse(latest[0].addedAt) + 1000);
+  assert.equal(marked.size, 12);
+  assert.ok([...marked].every(id => latest.some(v => String(v.id) === id)));
+}
 console.log('PASS règle du badge Nouveau');
 
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });

@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.3.1, prototype publié. 271 vidéos IA, dont 14 « Choix de Pascal » approuvés visuellement par le Testeur QA.
+État : version 1.3.2, prototype publié. 290 vidéos IA, dont 14 « Choix de Pascal » approuvés visuellement par le Testeur QA.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -32,7 +32,7 @@ Critères : vidéo native, clairement faite par IA, bon engagement, anglais, fra
 Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. La lecture se fait dans le lecteur de X.
 
 ## Mise à jour de la liste
-Voir `tools/README-refresh.md`. Aucune routine n’est créée.
+La liste est rafraîchie seulement à la demande de Pascal. Voir `tools/README-refresh.md`.
 
 ## Changements
 ### 1.2.3 — 1er janvier 2027
@@ -127,6 +127,13 @@ node tests/tv-remote.mjs http://127.0.0.1:8901/
 node tests/tv-remote.mjs http://127.0.0.1:8901/ --prove-fail
 ```
 
+
+## Version 1.3.2 — 1er janvier 2027
+- 290 vidéos : ajout de 19 vidéos IA approuvées par le Testeur QA, avec corrections de titres et d’une légende.
+- Deux vidéos refusées par le Testeur QA sont ajoutées à la liste de blocage et contrôlées par tests/approvals-guard.mjs.
+- Les rafraîchissements se font seulement à la demande de Pascal.
+- Badge « Nouveau » sur les 12 plus récentes des 19 vidéos ajoutées.
+- Cache hors ligne : tv-ia-1.3.2.
 
 ## Version 1.3.1 — 1er janvier 2027
 - Les vidéos refusées par le QA sont exclues des fichiers publics de l’application. Seule la liste `blockedIds` de `data/videos.json` conserve les identifiants bloqués. Le doublon des métadonnées de refus est conservé dans la file privée.

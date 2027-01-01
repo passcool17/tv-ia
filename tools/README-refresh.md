@@ -20,7 +20,7 @@ node tools/refresh.mjs /chemin/dump-recherche.json --since 4h
 
 Les vidéos les plus drôles passent en premier. Si moins de 5 vidéos sûres ont été publiées dans les 4 dernières heures, le script passe aux dernières 24 h et écrit `windowHours: 24` et `fallback: true`. L’appli affiche « Dernières 4 h », ou « Dernières 24 h » en cas de repli. `--since 8h` et `--since 24h` restent acceptés.
 
-La routine de rafraîchissement du Chef de cabinet est prévue toutes les 4 heures, à 2 h, 6 h, 10 h, 14 h, 18 h et 22 h (heure de Toronto). Ce dépôt ne crée aucune routine.
+Le rafraîchissement se fait seulement à la demande de Pascal. La routine automatique est suspendue. Ce dépôt ne crée aucune routine.
 
 ```
 node tools/refresh.mjs /chemin/dump-recherche.json --since 4h --check
@@ -36,7 +36,7 @@ Affiche le résultat sans écrire `data/videos.json`.
 
 ## Comptes prioritaires et révision visuelle privée (1.2.2)
 
-À chaque rafraîchissement de 4 heures, exécuter `node tools/refresh.mjs --print-queries`. `authorPriority` contient une recherche et un curseur distinct pour @viramimoza, @KediVeKokteyl et @u_kiyonma. Récupérer toutes les pages depuis le dernier `since_id`, **sans limite de 4 heures**, en gardant au moins 150 lectures X en réserve.
+À chaque rafraîchissement demandé par Pascal, exécuter `node tools/refresh.mjs --print-queries`. `authorPriority` contient une recherche et un curseur distinct pour @viramimoza, @KediVeKokteyl et @u_kiyonma. Récupérer toutes les pages depuis le dernier `since_id`, **sans limite de 4 heures**, en gardant au moins 150 lectures X en réserve.
 
     node tools/refresh.mjs /chemin/dump-recherche.json --author-dump /chemin/viramimoza.json --author-dump /chemin/kedi.json --author-dump /chemin/kiyonma.json --since 4h --check
 
