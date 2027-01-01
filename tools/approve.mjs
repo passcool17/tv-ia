@@ -78,7 +78,7 @@ try {
     const live = data.videos.find((v) => String(v.id) === d.id);
     const wasRejected = rejected.has(d.id) || skipped.has(d.id);
     if (d.decision === 'reject') {
-      if (p || (live && (authorOf(live.author_handle) || live.pascalPick === true))) toReject.push({ d, p, live });
+      if (p || (live && (authorOf(live.author_handle) || live.topPick === true || live.pascalPick === true))) toReject.push({ d, p, live });
       else if (wasRejected) result.unchanged.push(d.id);
       else throw new Error('Unknown pending video: ' + d.id);
     } else {
@@ -162,7 +162,7 @@ try {
       url: 'https://x.com/' + p.author + '/status/' + d.id,
       author_handle: p.author,
       category: p.pascalPick === true ? (p.suggested_channel || p.video.category || 'chats') : (p.video?.similarToPicks ? p.video.category : 'chats'),
-      ...(p.pascalPick === true ? { pascalPick: true } : {}),
+      ...(p.pascalPick === true ? { topPick: true } : {}),
       added: now.slice(0, 10),
       addedAt: now,
       kid_safe: true,
@@ -171,6 +171,7 @@ try {
       pinned: d.id === PINNED_ID,
       authorPriority: true
     };
+    delete v.pascalPick;
     v.similarity = similarityScore({ ...v, text: p.caption, check_fields: p.check_fields });
     delete v.needs_review;
     if (!data.videos.some((x) => String(x.id) === d.id)) data.videos.push(v);

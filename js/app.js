@@ -1,7 +1,7 @@
 import { createExtras, readStore, writeStore } from "./extras.js";
 import { createCinema } from "./cinema.js";
 import { initParentalStore } from "./parental.js";
-import { compareApp, funnyScore, weightedPick, priorityDiff, isFeaturedAuthor, authorRank, compareRecent } from "./ranking.js";
+import { compareApp, funnyScore, weightedPick, priorityDiff, isFeaturedAuthor, authorRank, compareRecent, isTopPick } from "./ranking.js";
 
 const FAV_KEY = "tv-ia-favorites";
 const AUTO_KEY = "tv-ia-autonext";
@@ -91,7 +91,7 @@ function channelVideos(channel = state.channel) {
     if (channel === "recent") {
       const recentDiff = compareRecent(a, b);
       if (recentDiff) return recentDiff;
-    } else if (channel === "chats" || (!["favoris", "recent"].includes(channel) && (a.pascalPick === true || b.pascalPick === true))) {
+    } else if (channel === "chats" || (!["favoris", "recent"].includes(channel) && (isTopPick(a) || isTopPick(b)))) {
       const featuredDiff = authorRank(a) - authorRank(b);
       if (featuredDiff) return featuredDiff;
     }
@@ -484,7 +484,7 @@ function autoNext() {
   let next = null;
   const hasPinned = list.some((v) => v.pinned === true);
   const inPriority = (v) => state.channel === "chats" ? isFeaturedAuthor(v)
-    : (!["favoris", "recent"].includes(state.channel) && v.pascalPick === true);
+    : (!["favoris", "recent"].includes(state.channel) && isTopPick(v));
   const featuredChannel = list.some(inPriority);
   if (hasPinned || featuredChannel) {
     if (cur) autoSeen.add(cur.id);

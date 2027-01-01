@@ -107,7 +107,7 @@ try{
  save(ap,{'950030':'approve','950031':'approve','950001':'approve','950002':{decision:'reject',reason:'unsafe visual'}});
  save(pb,{results:[{id:'950030',played:true},{id:'950031',played:false,gate:['login']},{id:'950001',played:true}]});
  run('approve.mjs',[ap,'--playback',pb]);
- ok(data().videos.some(v=>v.id==='950030'&&v.pascalPick&&v.category==='chats'),'choix approuvé et lisible ajouté dans la chaîne suggérée');
+ ok(data().videos.some(v=>v.id==='950030'&&v.topPick&&!v.pascalPick&&v.category==='chats'),'choix approuvé et lisible ajouté dans la chaîne suggérée');
  ok(!data().videos.some(v=>v.id==='950031')&&queue().some(p=>p.id==='950031'),'choix illisible sans connexion : reste en attente');
 
  run('refresh.mjs',[f,'--since','4h']);

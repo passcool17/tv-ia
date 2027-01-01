@@ -110,6 +110,7 @@ function withoutPriority(d) {
    v.pinned = false;
    if (['viramimoza', 'kedivekokteyl', 'u_kiyonma'].includes(v.author_handle?.toLowerCase())) v.author_handle = 'test-cat-author';
    delete v.pascalPick;
+   delete v.topPick;
    v.similarToPicks = false;
  }
  return d;

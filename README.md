@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.2.2 locale, non publiée, en attente de la revue visuelle et du Testeur QA. Version en ligne : 1.2.1b (correctif qui retire deux vidéos refusées).
+État : version 1.2.2, prototype publié. Les 12 « Choix de Pascal » ont été approuvés visuellement par le Testeur QA.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -36,6 +36,7 @@ Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
 ### 1.2.2 — 1er janvier 2027
+- Ajout des 12 « Choix de Pascal », juste après la vidéo épinglée, dans Chats drôles. Les autres vidéos restent dans la file privée jusqu’à leur validation visuelle.
 - File privée et dossier visuel pour les nouveaux posts de @viramimoza, @KediVeKokteyl et @u_kiyonma. Ajout à l’application seulement après validation visuelle et vérification de la lecture sans connexion.
 - « Choix de Pascal » : ajout d’un post individuel avec `node tools/pick.mjs <lien X>`. Ces choix suivent la vidéo épinglée et précèdent les comptes prioritaires.
 - Profil de style et recherches multilingues dans `data/reference-picks.json` ; priorité aux vidéos semblables.

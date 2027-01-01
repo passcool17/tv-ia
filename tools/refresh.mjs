@@ -433,8 +433,10 @@ for (const p of incoming) {
 }
 
 for (const v of data.videos) {
+  if (v.pascalPick === true) v.topPick = true;
+  delete v.pascalPick;
   if (reference) {
-    v.similarity = similarityScore(v);
+    v.similarity = similarityScore(v.sourceRatio ? { ...v, mediaRatio: v.sourceRatio } : v);
     v.similarToPicks = v.similarity >= (reference.threshold ?? 7);
   }
   if (isFeaturedAuthor(v)) v.authorPriority = true;

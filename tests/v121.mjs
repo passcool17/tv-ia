@@ -255,12 +255,15 @@ try{
   ok(await current(p)===PINID,'première vidéo à l’ouverture : vidéo épinglée');
   let l=await list(p);
   const by=new Map(data.videos.map(v=>[v.id,v]));
-  const featured=v=>by.get(v)?.author_handle?.toLowerCase()==='viramimoza';
+  const top=v=>v!==PINID&&by.get(v)?.topPick===true;
+  const featured=v=>top(v)||by.get(v)?.author_handle?.toLowerCase()==='viramimoza';
   const count=l.filter(featured).length;
-  ok(l[0]===PINID&&l[1]!==undefined&&l.slice(0,count).every(featured),'Chats drôles : épinglée, puis toutes les vidéos @viramimoza');
+  const topCount=l.filter(top).length;
+  const priorities=list=>list[0]===PINID&&list.slice(1,1+topCount).every(top)&&list.slice(1+topCount,count).every(v=>!top(v)&&featured(v));
+  ok(l[0]===PINID&&l[1]!==undefined&&priorities(l),'Chats drôles : épinglée, puis choix individuels, puis toutes les vidéos @viramimoza');
   await p.locator('#nextBtn').click();
   const cats=data.videos.filter(v=>v.category==='chats');
-  const other=cats.find(v=>v.author_handle.toLowerCase()!=='viramimoza');
+  const other=cats.find(v=>v.author_handle.toLowerCase()!=='viramimoza'&&!v.topPick);
   await p.locator('#playlist button[data-id="'+other.id+'"]').click();
   await p.locator('#likeBtn').click();
   const favorite=data.videos.find(v=>v.category==='animaux');
@@ -268,7 +271,7 @@ try{
   await p.locator('#likeBtn').click();
   await p.locator('.channel[data-channel="chats"]').click();
   l=await list(p);
-  ok(l[0]===PINID&&l.slice(0,count).every(featured),'priorités conservées après des votes J’aime');
+  ok(priorities(l),'priorités conservées après des votes J’aime');
 
   for(const c of ['animaux','bebes','espace','musique']){
    await p.locator('.channel[data-channel="'+c+'"]').click();
@@ -291,7 +294,7 @@ try{
    await p.evaluate(()=>window.runTestAuto?.());
    auto.push(await current(p));
   }
-  ok(auto.length===count-1&&auto.every(featured)&&new Set(auto).size===auto.length,'Auto-suivant lit ensuite toutes les vidéos @viramimoza ('+auto.length+')');
+  ok(auto.length===count-1&&auto.slice(0,topCount).every(top)&&auto.slice(topCount).every(v=>!top(v)&&featured(v))&&new Set(auto).size===auto.length,'Auto-suivant lit ensuite les choix individuels et toutes les vidéos @viramimoza ('+auto.length+')');
   await p.evaluate(()=>window.runTestAuto?.());
   ok(!featured(await current(p)),'Auto-suivant passe ensuite aux autres auteurs');
 

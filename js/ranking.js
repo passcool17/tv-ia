@@ -73,6 +73,10 @@ function getStyle() {
 }
 
 // Similarity is only a ranking signal; all safety filters and visual review still apply.
+export function isTopPick(v) {
+  return v?.topPick === true || v?.pascalPick === true;
+}
+
 export function similarityScore(v) {
   if (!v) return 0;
   const style = getStyle();
@@ -87,7 +91,7 @@ export function similarityScore(v) {
     t.n && (t.latin ? latin.includes(' ' + t.n + ' ') : raw.includes(t.n)));
   const handle = String(v.author_handle || v.author || '').replace(/^@/, '').toLowerCase();
   const knownHandle = style.handles.has(handle);
-  if (!has('cat') && !(v.category === 'chats' && v.kid_safe === true) && v.pascalPick !== true) return 0;
+  if (!has('cat') && !(v.category === 'chats' && v.kid_safe === true) && !isTopPick(v)) return 0;
 
   let score = 4;
   if (has('activity')) score += 3;
@@ -108,8 +112,8 @@ export function isSimilarToPicks(v) {
 }
 
 export function authorRank(v) {
-  // Individual choices by Pascal are the top tier after the pinned video.
-  if (v?.pascalPick === true) return -1;
+  // Individually selected posts are the top tier after the pinned video.
+  if (isTopPick(v)) return -1;
   const h = String(v?.author_handle || '').replace(/^@/, '').toLowerCase();
   const i = PRIORITY_AUTHORS.indexOf(h);
   if (i >= 0) return i;
@@ -134,7 +138,7 @@ export function compareRefresh(a, b) {
 }
 export function compareRecent(a, b) {
   return Number(b.pinned === true) - Number(a.pinned === true)
-    || Number(b.pascalPick === true) - Number(a.pascalPick === true)
+    || Number(isTopPick(b)) - Number(isTopPick(a))
     || Number(isSimilarToPicks(b)) - Number(isSimilarToPicks(a))
     || funnyScore(b) - funnyScore(a)
     || engagement(b) - engagement(a);
