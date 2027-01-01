@@ -1134,6 +1134,17 @@ function goBack() {
 
 function bindKeys() {
   document.addEventListener("keydown", (e) => {
+    const escape = e.key === "Escape" || e.key === "Esc" || e.key === "BrowserBack" || e.keyCode === 10009;
+    if (escape && !locked()) {
+      const sheets = [...document.querySelectorAll("dialog.sheet[open]")];
+      if (sheets.length) {
+        const focused = e.target instanceof Element ? e.target.closest("dialog.sheet[open]") : null;
+        const top = focused || sheets[sheets.length - 1];
+        e.preventDefault();
+        top.close();
+        return;
+      }
+    }
     if (locked() && (e.key === "Escape" || e.key === "BrowserBack" || e.keyCode === 10009)) {
       e.preventDefault();
       return;
@@ -1249,6 +1260,7 @@ function syncFullscreen() {
   $("fsBtn").setAttribute("aria-pressed", active ? "true" : "false");
   const span = $("fsBtn").querySelector(".ctrl-label");
   if (span) span.textContent = active ? t("exitFullscreenShort") : label;
+  syncControlNames();
   scheduleFit();
 }
 
@@ -1277,6 +1289,22 @@ function bindFullscreen() {
 }
 
 
+
+// Accessible names start with the text that is actually visible.
+function syncControlNames() {
+  const fullscreen = $("fsBtn").getAttribute("aria-pressed") === "true";
+  for (const [id, full, short] of [
+    ["prevBtn", t("prev"), t("prevShort")],
+    ["nextBtn", t("next"), t("nextShort")],
+    ["fsBtn", fullscreen ? t("exitFullscreen") : t("fullscreen"), fullscreen ? t("exitFullscreenShort") : t("fullscreen")]
+  ]) {
+    const button = $(id);
+    const phone = button.querySelector(".phone-ctrl-label");
+    const visible = phone && getComputedStyle(phone).display !== "none" ? phone.textContent.trim() : short;
+    const name = !visible || full.toLowerCase().startsWith(visible.toLowerCase()) ? full : visible + " — " + full;
+    button.setAttribute("aria-label", name);
+  }
+}
 
 function applyStatic() {
   document.title = t("appName") + " · " + t("tagline");
@@ -1309,7 +1337,12 @@ function applyStatic() {
     label.textContent = t(key);
     button.classList.add("has-phone-label");
   }
+  syncControlNames();
 }
+
+window.addEventListener("resize", () => {
+  if ($("fsBtn")?.querySelector(".phone-ctrl-label")) syncControlNames();
+});
 
 
 const fitWide = matchMedia("(orientation: landscape) and (min-width: 900px) and (min-height: 501px)");

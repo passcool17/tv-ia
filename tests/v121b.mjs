@@ -54,9 +54,12 @@ try {
       data: all.map(id => ({ id, author_id: 'u', lang: 'en', text: id === control && mode !== 'author' ? 'Made with AI. Funny dog' : 'Made with AI. Funny cat', category: 'chats', created_at: new Date().toISOString(), attachments: { media_keys: ['m' + id] }, public_metrics: { like_count: 99999 } })),
       includes: { users: [{ id: 'u', username: handle, name: handle }], media: all.map(id => ({ media_key: 'm' + id, type: 'video', duration_ms: 10000 })) }
     };
-    const file = path.join(tmp, 'dump.json');
+    // Input dumps are private and must stay outside the published directory.
+    const inputDir = path.join(tmp + '-pending', mode + '-input');
+    fs.mkdirSync(inputDir, { recursive: true });
+    const file = path.join(inputDir, 'dump.json');
     fs.writeFileSync(file, JSON.stringify(mode === 'author' ? { data: [] } : dump));
-    const authorFile = path.join(tmp, 'author.json');
+    const authorFile = path.join(inputDir, 'author.json');
     fs.writeFileSync(authorFile, JSON.stringify(dump));
     const r = spawnSync(process.execPath, [path.join(tmp, 'tools/refresh.mjs'), file, '--since', '8h', ...(mode === 'author' ? ['--author-dump', authorFile] : [])], { encoding: 'utf8', env: { ...process.env, TV_IA_PENDING_DIR: path.join(tmp + '-pending', mode) } });
     ok(r.status === 0, mode + ' : rafraîchissement réussi ' + (r.status ? r.stderr : ''));

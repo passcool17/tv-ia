@@ -5,6 +5,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { authorOf, loadReview, saveReview, lockReview, readJson, writeJson, reviewReason, PINNED_ID, frenchTitle, missingFrenchTitle } from './review.mjs';
+import { loadQARejections, finishQACheck } from './review.mjs';
 import { compareRefresh, compareDaily, funnyScore, compareRecent, setReferenceProfile, similarityScore } from '../js/ranking.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,6 +70,7 @@ try {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
   const result = { approved: [], rejected: [], unchanged: [], blocked: [], dry };
 
+  const qaInitial = loadQARejections(root, decisions);
   const candidates = [];
   const toReject = [];
   // Validate the whole file before changing anything.
@@ -76,7 +78,13 @@ try {
     if (!d.decision) continue;
     const p = pending.get(d.id);
     const live = data.videos.find((v) => String(v.id) === d.id);
-    const wasRejected = rejected.has(d.id) || skipped.has(d.id);
+    const wasRejected = rejected.has(d.id) || skipped.has(d.id) || qaInitial.rejected.has(d.id);
+    if (qaInitial.awaiting.has(d.id)) {
+      // Pascal has not decided: leave the private entry untouched and do not block publicly.
+      if (d.decision === 'approve') result.blocked.push({ id: d.id, reason: 'rejected-awaiting-Pascal' });
+      else result.unchanged.push(d.id);
+      continue;
+    }
     if (d.decision === 'reject') {
       if (p || (live && (authorOf(live.author_handle) || live.topPick === true || live.pascalPick === true))) toReject.push({ d, p, live });
       else if (wasRejected) result.unchanged.push(d.id);
@@ -216,6 +224,7 @@ try {
       saveReview(review, { rejected: false });
     }
   }
+  finishQACheck(root, { dry, extra: decisions });
   console.log(JSON.stringify(result, null, 2));
   if (result.blocked.length && !(dry && !playbackFile && result.blocked.every((b) => b.reason === 'logged-out-playback-not-checked'))) {
     process.exitCode = 1;

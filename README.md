@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.3.0, prototype publié. 271 vidéos IA, dont 14 « Choix de Pascal » approuvés visuellement par le Testeur QA.
+État : version 1.3.1, prototype publié. 271 vidéos IA, dont 14 « Choix de Pascal » approuvés visuellement par le Testeur QA.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -128,6 +128,14 @@ node tests/tv-remote.mjs http://127.0.0.1:8901/ --prove-fail
 ```
 
 
+## Version 1.3.1 — 1er janvier 2027
+- Les vidéos refusées par le QA sont exclues des fichiers publics de l’application. Seule la liste `blockedIds` de `data/videos.json` conserve les identifiants bloqués. Le doublon des métadonnées de refus est conservé dans la file privée.
+- Une vidéo refusée par le QA et en attente de la décision de Pascal reste uniquement dans la liste privée `/workspace/apps/tv-ia-pending/data/rejected-awaiting-Pascal.json`, sans être ajoutée à `blockedIds`.
+- `node tests/approvals-guard.mjs` compare tous les refus de `/workspace/qa/tv-ia/pending/**/approvals.json` aux fichiers publics. `--clean` retire les entrées refusées. Le contrôle est exécuté par `approve`, `pick` et `refresh`.
+- Noms accessibles des boutons alignés sur le texte visible, choix de Devine visibles sur téléphone, fermeture des panneaux par Échap et bouton du chat compact.
+- Cache hors ligne : tv-ia-1.3.1.
+- Tests : `node tests/run-all.mjs [URL]`, `node tests/approvals-guard.mjs`, `node tests/approvals-tools131.mjs`, `node tests/fixes131.mjs [URL]` (axe-core à 384×854 et 412×915).
+
 ## Version 1.3.0 — 1er janvier 2027
 - 271 vidéos. Le rafraîchissement de 14 h ajoute 21 vidéos approuvées; 4 vidéos refusées sont bloquées et un filtre écarte les promotions (abonnements, monétisation, chaînes YouTube). Deux nouveaux choix de Pascal approuvés par le QA, juste après la vidéo épinglée : tanuki_nikomi 2138817494022287848 et Catkingdomyfsr 2139033990090965134 (Chats drôles).
 - Fil vertical sans fin, vue par défaut sur téléphone portrait : glisser vers le haut pour la suivante, vers le bas pour la précédente; molette, flèches et télécommande haut/bas. « Vue classique » garde l’ancienne présentation, qui reste celle par défaut sur tablette, téléviseur et ordinateur.
@@ -142,4 +150,4 @@ node tests/tv-remote.mjs http://127.0.0.1:8901/ --prove-fail
 - Cache hors ligne : tv-ia-1.3.0.
 - Tests : node tests/titles130.mjs, node tests/v130.mjs [URL], node tests/feed130.mjs [URL], node tests/fixes130.mjs [URL], node tests/promo130.mjs.
 
-Prochaines étapes : passer la revue du Testeur QA sur la version 1.3.0 et vérifier le fil sur un vrai téléphone.
+Prochaines étapes : passer la revue du Testeur QA sur la version 1.3.1 et vérifier le fil sur un vrai téléphone.

@@ -332,3 +332,201 @@ export function frenchTitle(text, category = 'chats') {
 export function missingFrenchTitle(v) {
   return !v || typeof v.title_fr !== 'string' || !v.title_fr.trim() || v.title_fr.length > 50;
 }
+
+
+// 1.3.1: QA rejections are private decisions and must not become public content.
+// The only public exception is the existing blocking list data/videos.json -> blockedIds.
+export function awaitingPath(root) {
+  return path.join(reviewDir(root), 'data', 'rejected-awaiting-Pascal.json');
+}
+
+export function loadQARejections(root, extra = []) {
+  const shared = path.dirname(path.resolve(root)) === '/workspace/apps' && /^tv-ia(?:-\d+)?$/.test(path.basename(path.resolve(root)));
+  const dir = process.env.TV_IA_QA_DIR ? path.resolve(process.env.TV_IA_QA_DIR) : '/workspace/qa/tv-ia/pending';
+  const rejected = new Map();
+  const awaiting = new Map();
+  const files = [];
+  const addRaw = (raw, source) => {
+    let entries;
+    if (Array.isArray(raw)) entries = raw.map(x => [x?.id, x]);
+    else if (raw && Array.isArray(raw.decisions)) entries = raw.decisions.map(x => [x?.id, x]);
+    else if (raw && typeof raw === 'object') entries = Object.entries(raw.decisions && typeof raw.decisions === 'object' ? raw.decisions : raw);
+    else throw new Error('Invalid approvals file: ' + source);
+    for (const [id, value] of entries) {
+      const decision = typeof value === 'string' ? value : (value && (value.decision ?? value.status));
+      if (typeof decision === 'string' && ['reject', 'rejected', 'refuse', 'refusé'].includes(decision.trim().toLowerCase()) && id != null) {
+        rejected.set(String(id), source);
+      }
+    }
+  };
+  const walk = current => {
+    for (const e of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (e.name === 'approvals.json') {
+        files.push(full);
+        addRaw(readJson(full), full);
+      }
+    }
+  };
+  if (fs.existsSync(dir)) walk(dir);
+  else if (process.env.TV_IA_QA_DIR || shared) throw new Error('Missing QA directory: ' + dir);
+
+  const held = readJson(awaitingPath(root), { posts: [] });
+  if (!Array.isArray(held.posts)) throw new Error('Invalid private rejected-awaiting-Pascal list');
+  for (const p of held.posts) {
+    awaiting.set(String(p.id), p);
+    rejected.set(String(p.id), awaitingPath(root));
+  }
+  for (const e of extra) {
+    if (e.decision === 'reject') rejected.set(String(e.id), 'approval input');
+  }
+  return { rejected, awaiting, files };
+}
+
+// All files used by the published app. GitHub Pages also serves development tests and tools;
+// those may contain regression fixtures, so the default scan covers the app and every data file.
+export function checkQARejections(root, extra = []) {
+  const qa = loadQARejections(root, extra);
+  const problems = [];
+  const ids = [...qa.rejected.keys()];
+  const numeric = ids.filter(id => /^\d+$/.test(id));
+  const numericSet = new Set(numeric);
+  const other = ids.filter(id => !/^\d+$/.test(id));
+  const find = text => {
+    const found = new Set();
+    for (const m of text.matchAll(/\d+/g)) if (numericSet.has(m[0])) found.add(m[0]);
+    for (const id of other) if (text.includes(id)) found.add(id);
+    return found;
+  };
+  const scanFile = (full, rel) => {
+    let text = fs.readFileSync(full).toString('latin1');
+    // Parse JSON to catch escaped characters and to exclude only the blocking list.
+    if (rel.startsWith('data/') || rel.endsWith('.json') || rel.endsWith('.webmanifest')) {
+      const raw = fs.readFileSync(full, 'utf8');
+      const utf = raw;
+      let parsed;
+      try { parsed = JSON.parse(utf); } catch { parsed = undefined; }
+      if (parsed !== undefined) {
+        if (rel === 'data/videos.json' && parsed && typeof parsed === 'object') {
+          const blocked = Array.isArray(parsed.blockedIds) ? parsed.blockedIds.map(String) : [];
+          for (const id of qa.awaiting.keys()) {
+            if (blocked.includes(id)) problems.push({ file: rel + '#blockedIds', id });
+          }
+          parsed = { ...parsed };
+          if (Array.isArray(parsed.blockedIds) && parsed.blockedIds.every(id => typeof id === 'string' || typeof id === 'number')) delete parsed.blockedIds;
+        }
+        text = JSON.stringify(parsed);
+      } else text = raw;
+    }
+    for (const id of new Set([...find(text), ...find(rel)])) problems.push({ file: rel, id });
+  };
+  const excluded = new Set(['.git', 'node_modules', 'tests', 'tools', '__pycache__']);
+  const walk = (current, prefix) => {
+    for (const e of fs.readdirSync(current, { withFileTypes: true })) {
+      const rel = prefix ? prefix + '/' + e.name : e.name;
+      if (!prefix && excluded.has(e.name)) continue;
+      const full = path.join(current, e.name);
+      if (e.isDirectory()) walk(full, rel);
+      else if (e.isFile()) scanFile(full, rel);
+      else if (e.isSymbolicLink() && fs.statSync(full).isFile()) scanFile(full, rel);
+    }
+  };
+  walk(root, '');
+  return { ...qa, problems };
+}
+
+export function assertQARejections(root, extra = []) {
+  const result = checkQARejections(root, extra);
+  if (result.problems.length) {
+    const lines = result.problems.map(p => '  ' + p.file + ': ' + p.id);
+    throw new Error('QA-rejected videos in public files (' + result.problems.length + '):\n' + lines.join('\n'));
+  }
+  return result;
+}
+
+function scrubQA(value, rejected, removed, location) {
+  const isRejected = v => (typeof v === 'string' || typeof v === 'number') && rejected.has(String(v));
+  if (Array.isArray(value)) {
+    const out = [];
+    for (let i = 0; i < value.length; i++) {
+      const v = value[i];
+      const own = v && typeof v === 'object' && !Array.isArray(v) && v.id != null && isRejected(v.id);
+      const pair = location === 'data/pending-manifest.json.items' && Array.isArray(v) && isRejected(v[0]);
+      if (isRejected(v) || own || pair) removed.push({ location, value: v });
+      else out.push(scrubQA(v, rejected, removed, location));
+    }
+    return out;
+  }
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (rejected.has(k)) { removed.push({ location: location + '.' + k, value: v }); continue; }
+      out[k] = scrubQA(v, rejected, removed, location + '.' + k);
+    }
+    return out;
+  }
+  if (isRejected(value)) {
+    removed.push({ location, value });
+    return null;
+  }
+  return value;
+}
+
+export function cleanQAData(data, qa, removed = []) {
+  if (!data) return data;
+  const next = structuredClone(data);
+  for (const sync of Object.values(next.authorSync || {})) {
+    for (const field of ['lastSeenId', 'backfillUntilId']) {
+      let cursor = sync?.[field];
+      if (cursor != null && qa.rejected.has(String(cursor))) {
+        removed.push({ location: 'data/videos.json.authorSync.' + field, value: cursor });
+        // Move the pagination boundary back by one; any replayed rejection remains excluded.
+        let n = BigInt(cursor);
+        do { n -= 1n; } while (qa.rejected.has(String(n)));
+        sync[field] = String(n);
+      }
+    }
+  }
+  if (next.daily && qa.rejected.has(String(next.daily.id))) {
+    removed.push({ location: 'data/videos.json.daily', value: next.daily });
+    const fallback = (next.videos || []).find(v => !qa.rejected.has(String(v.id)) && v.kid_safe === true);
+    next.daily = fallback ? { date: next.daily.date, id: fallback.id, reason: 'Remplacement après retrait d’une vidéo' } : null;
+  }
+  for (const key of Object.keys(next)) {
+    if (key === 'blockedIds') continue;
+    next[key] = scrubQA(next[key], qa.rejected, removed, 'data/videos.json.' + key);
+  }
+  return next;
+}
+
+export function saveQARemoved(root, removed) {
+  if (!removed.length) return;
+  const file = path.join(reviewDir(root), 'data', 'qa-rejected-metadata.json');
+  const saved = readJson(file, { removed: [] });
+  saved.removed.push(...removed.map(x => ({ ...x, removedAt: new Date().toISOString() })));
+  writeJson(file, saved);
+}
+
+// Called by approve, pick and refresh. Only existing public files are cleaned; no new public file is created.
+export function finishQACheck(root, { dry = false, extra = [] } = {}) {
+  const qa = loadQARejections(root, extra);
+  if (!dry) {
+    const changes = [];
+    const removed = [];
+    for (const name of ['videos.json', 'pending-manifest.json', 'devine.json', 'reference-picks.json']) {
+      const file = path.join(root, 'data', name);
+      if (!fs.existsSync(file)) continue;
+      const before = readJson(file);
+      const local = [];
+      const after = name === 'videos.json' ? cleanQAData(before, qa, local) : scrubQA(before, qa.rejected, local, 'data/' + name);
+      if (local.length) {
+        changes.push({ file, after });
+        removed.push(...local);
+      }
+    }
+    saveQARemoved(root, removed);
+    for (const c of changes) writeJson(c.file, c.after);
+  }
+  return assertQARejections(root, extra);
+}

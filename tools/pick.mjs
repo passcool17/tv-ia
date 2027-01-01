@@ -6,7 +6,7 @@ import os from 'os';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { loadReview, saveReview, lockReview, readJson, writeJson, missingFrenchTitle } from './review.mjs';
+import { loadReview, saveReview, lockReview, readJson, writeJson, missingFrenchTitle, loadQARejections, finishQACheck } from './review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -99,8 +99,13 @@ try {
   const data = readJson(path.join(root, 'data', 'videos.json'));
   const results = [];
   const pages = [];
+  const qa = loadQARejections(root);
 
   for (const item of items) {
+    if (qa.rejected.has(String(item.id))) {
+      results.push({ id: item.id, state: 'rejected', reason: qa.awaiting.has(String(item.id)) ? 'rejected-awaiting-Pascal' : 'qa-rejected' });
+      continue;
+    }
     const rejected = initial.rejected.posts.some((p) => String(p.id) === item.id)
       || (data.rejectedPicks || []).map(String).includes(item.id)
       || (data.blockedIds || []).map(String).includes(item.id)
@@ -191,6 +196,11 @@ try {
       const rejection = final.rejected.posts.find((x) => String(x.id) === item.id);
       results.push({ id: item.id, state: rejection ? 'rejected' : 'not-queued', reason: rejection?.reason });
     }
+  }
+
+  {
+    const release = lockReview(root);
+    try { finishQACheck(root); } finally { release(); }
   }
 
   const packArgs = ['--picks', '--merge'];

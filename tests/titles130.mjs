@@ -23,3 +23,9 @@ for (const s of samples) {
   assert.ok(title && [...title].length <= 50, 'Generated title too long: ' + title);
 }
 console.log('PASS titres : ' + data.videos.length + ' titres, 50 caractères maximum');
+
+if (!process.argv[2]) {
+  const { checkQARejections } = await import('../tools/review.mjs');
+  const guard = checkQARejections(root);
+  assert.deepEqual(guard.problems, [], 'QA-rejected videos in public files');
+}

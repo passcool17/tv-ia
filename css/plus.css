@@ -237,3 +237,44 @@ body.feed-mode .feed-toolbar #feedBadge:not([hidden]) { margin-left: auto; }
     display: block; font-size: .72rem; line-height: 1.25; font-weight: 400;
   }
 }
+
+/* 1.3.1: keep the cat button compact and all Devine choices on screen. */
+body.feed-mode:not(.app-fullscreen):not(.cinema-mode) .feed-toolbar #feedHostBtn {
+  flex: 0 0 auto;
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.devine-still {
+  max-height: 45vh;
+  max-height: 45svh;
+  object-fit: contain;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  dialog#devineDlg.sheet {
+    box-sizing: border-box;
+    max-height: 100vh;
+    max-height: 100svh;
+    padding-top: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  #devineDlg .sheet-head { margin-bottom: 8px; }
+  #devineDlg .host-inline { margin-bottom: 8px; }
+  #devineDlg .host-inline .bubble { margin-bottom: 0; }
+  #devineDlg .devine-still {
+    width: auto;
+    max-width: 100%;
+    height: 30vh;
+    height: 30svh;
+    max-height: 45svh;
+    margin-bottom: 8px;
+    object-fit: contain;
+  }
+  #devineDlg .devine-prompt { margin-bottom: 8px; }
+  #devineDlg .devine-choices { gap: 6px; }
+  #devineDlg .devine-choice { min-height: 48px; padding: 6px 12px; }
+}

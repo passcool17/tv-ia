@@ -11,6 +11,7 @@ import { heuristicFunny, isMusicContent, funnyScore, compareRefresh, compareDail
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import { loadQARejections, finishQACheck, assertQARejections, cleanQAData, saveQARemoved } from './review.mjs';
 import {
   AUTHORS, authorOf, loadReview, saveReview, lockReview, writeJson,
   BAD, SUGGESTIVE, isDinosaur, reviewReason, isAlcohol, isTurkishVulgar, subjectReason, frenchTitle, missingFrenchTitle
@@ -182,6 +183,15 @@ const rejectedIds = new Set([
 for (const sync of Object.values(data.authorSync || {})) {
   for (const item of sync.skipped || []) if (item.id) rejectedIds.add(String(item.id));
 }
+const qa = loadQARejections(root);
+for (const id of qa.rejected.keys()) rejectedIds.add(id);
+{
+  const removed = new Set(data.videos.map(v => String(v.id)).filter(id => qa.rejected.has(id)));
+  if (removed.size) {
+    data.videos = data.videos.filter(v => !removed.has(String(v.id)));
+  }
+  // Clean the in-memory catalog before writing it; finishQACheck archives removed public entries.
+}
 
 const authorBatches = authorDumpPaths.map((file) => ({ file, pages: pagesOf(file), backfill: false }));
 const backfillBatches = backfillDumpPaths.map((file) => ({ file, pages: pagesOf(file), backfill: true }));
@@ -260,7 +270,8 @@ const removedExisting = data.videos.filter((v) =>
   const privateRejected = new Set([
     ...(data.blockedIds || []).map(String),
     ...review.rejected.posts.map((p) => String(p.id)),
-    ...(data.rejectedPicks || []).map(String)
+    ...(data.rejectedPicks || []).map(String),
+    ...qa.rejected.keys()
   ]);
   if (data.videos.some((v) => privateRejected.has(String(v.id)))) {
     data.videos = data.videos.filter((v) => !privateRejected.has(String(v.id)));
@@ -295,7 +306,7 @@ for (const entry of [...review.pending.posts]) {
     pendingIds.delete(entry.id);
   }
 }
-review.pending.posts = review.pending.posts.filter((p) => !known.has(p.id) && !rejectedIds.has(String(p.id)));
+review.pending.posts = review.pending.posts.filter((p) => qa.awaiting.has(String(p.id)) || (!known.has(p.id) && !rejectedIds.has(String(p.id))));
 
 const CHANNEL_NAMES = {
   chats: 'Chats drôles', animaux: 'Animaux', bebes: 'Bébés animaux',
@@ -327,6 +338,10 @@ for (const p of incoming) {
   if (p.dino || (featured && isDinosaur(p.text, ...p.check_fields, p.name, p.handle))) {
     skipped.push([p.id, 'dinosaur']);
     if (featured) recordAuthorSkip(p.id, 'dinosaur', p.handle);
+    continue;
+  }
+  if (qa.rejected.has(String(p.id))) {
+    skipped.push([p.id, 'previously-skipped']);
     continue;
   }
   if (rejectedIds.has(p.id) && (featured || review.rejected.posts.some((r) => String(r.id) === p.id)
@@ -594,6 +609,17 @@ for (const batch of [...authorBatches, ...backfillBatches]) {
 
 chooseDaily();
 
+{
+  const removedQA = [];
+  const cleanedQA = cleanQAData(data, qa, removedQA);
+  if (removedQA.length) {
+    if (!dry) saveQARemoved(root, removedQA);
+    for (const key of Object.keys(data)) delete data[key];
+    Object.assign(data, cleanedQA);
+  }
+}
+if (!dry) finishQACheck(root);
+
 if (!dry) {
   if (args.includes('--private-picks')) {
     // Individual choices remain entirely private until visual approval.
@@ -636,6 +662,9 @@ if (!dry && !args.includes('--private-picks') && !args.includes('--no-review-pac
     fs.rmSync(packTmp, { recursive: true, force: true });
   }
 }
+
+if (dry) finishQACheck(root, { dry: true });
+else assertQARejections(root);
 
 console.log(JSON.stringify({
   added,
