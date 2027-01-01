@@ -1,7 +1,7 @@
 import { spawnSync } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
+import { chromium } from './classic-browser.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const base=process.argv.slice(2).find(a=>!a.startsWith('--'))||'http://127.0.0.1:8901/';
@@ -68,7 +68,7 @@ try{
    });
    const py=rel?m.card.top+rel.y*m.card.height:null;
    const px=rel?m.card.left+rel.x*m.card.width:null;
-   ok(m.header.height<=64 && m.subtitle==='none' && m.about==='À propos',
+   ok(m.header.height<=64 && m.subtitle==='block' && m.about==='À propos',
       tag+': petit en-tête '+Math.round(m.header.height)+' px');
    ok(m.stage.top>=m.header.bottom && m.stage.top<m.daily.top && m.card.top>=0 &&
       py!==null && py<m.controls.top && px>=0 && px<=w,

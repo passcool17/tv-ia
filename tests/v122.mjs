@@ -4,7 +4,7 @@ import path from 'path';
 import http from 'http';
 import { spawnSync } from 'child_process';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
+import { chromium } from './classic-browser.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const prove=process.argv.includes('--prove-fail');
@@ -209,6 +209,14 @@ try{
 
  browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
  const ctx=await browser.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ await ctx.addInitScript(()=>{
+  if(window!==window.top)return;
+  const get=Storage.prototype.getItem;
+  Storage.prototype.getItem=function(key){
+   const v=get.call(this,key);
+   return this===window.localStorage&&String(key)==='tv-ia-order'&&v===null?JSON.stringify('ranked'):v;
+  };
+ });
  await ctx.addInitScript(()=>{
   window.runTestAuto=null;
   window.setInterval=(fn,ms,...rest)=>{

@@ -13,7 +13,7 @@ import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import {
   AUTHORS, authorOf, loadReview, saveReview, lockReview, writeJson,
-  BAD, SUGGESTIVE, isDinosaur, reviewReason, isAlcohol, isTurkishVulgar, subjectReason
+  BAD, SUGGESTIVE, isDinosaur, reviewReason, isAlcohol, isTurkishVulgar, subjectReason, frenchTitle, missingFrenchTitle
 } from './review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -433,6 +433,7 @@ for (const p of incoming) {
       queuedAt: refreshTime,
       video: v
     });
+    v.title_fr = v.title_fr || frenchTitle(p.text, v.category);
     if (p.pick) markPick(review.pending.posts[review.pending.posts.length - 1], p);
     pendingIds.add(p.id);
     queued.push(p.id);
@@ -442,11 +443,22 @@ for (const p of incoming) {
     }
     continue;
   }
+  v.title_fr = frenchTitle(p.text, v.category);
   known.set(p.id, v);
   data.videos.push(v);
   added.push(v.id);
 }
 
+for (const v of data.videos) {
+  if (typeof v.title_fr !== 'string' || !v.title_fr.trim()) v.title_fr = frenchTitle(v.text, v.category);
+}
+if (data.videos.some(missingFrenchTitle) || queued.some(id => {
+  const p = review.pending.posts.find(x => String(x.id) === String(id));
+  return p && missingFrenchTitle(p.video);
+})) {
+  console.error('Titre français manquant ou de plus de 50 caractères.');
+  process.exit(1);
+}
 for (const v of data.videos) {
   if (v.pascalPick === true) v.topPick = true;
   delete v.pascalPick;

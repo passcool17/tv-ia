@@ -127,6 +127,7 @@ export function isFeaturedAuthor(v) {
 
 export function priorityDiff(a, b) {
   return Number(b?.pinned === true) - Number(a?.pinned === true)
+    || (a?.leadPick ?? 999) - (b?.leadPick ?? 999)
     || authorRank(a) - authorRank(b);
 }
 export function compareApp(a, b) {

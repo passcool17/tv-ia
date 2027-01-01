@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { authorOf, loadReview, saveReview, lockReview, readJson, writeJson, reviewReason, PINNED_ID } from './review.mjs';
+import { authorOf, loadReview, saveReview, lockReview, readJson, writeJson, reviewReason, PINNED_ID, frenchTitle, missingFrenchTitle } from './review.mjs';
 import { compareRefresh, compareDaily, funnyScore, compareRecent, setReferenceProfile, similarityScore } from '../js/ranking.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -176,6 +176,11 @@ try {
     delete v.pascalPick;
     v.similarity = similarityScore({ ...v, text: p.caption, check_fields: p.check_fields });
     delete v.needs_review;
+    if (missingFrenchTitle(v)) v.title_fr = frenchTitle(p.caption || v.text, v.category);
+    if (missingFrenchTitle(v)) {
+      result.blocked.push({ id: d.id, reason: 'missing-french-title' });
+      continue;
+    }
     if (!data.videos.some((x) => String(x.id) === d.id)) data.videos.push(v);
     const sync = data.authorSync?.[authorOf(p.author)?.key];
     if (sync?.pendingReview) sync.pendingReview = sync.pendingReview.filter((id) => String(id) !== d.id);

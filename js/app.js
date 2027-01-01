@@ -1,4 +1,6 @@
 import { createExtras, readStore, writeStore } from "./extras.js";
+import { createPlus } from "./plus.js";
+import { newVideoIds } from "./feed-new.js";
 import { createCinema } from "./cinema.js";
 import { initParentalStore } from "./parental.js";
 import { compareApp, funnyScore, weightedPick, priorityDiff, isFeaturedAuthor, authorRank, compareRecent, isTopPick } from "./ranking.js";
@@ -23,6 +25,7 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 let extras = null;
+let plus = null;
 let cinema = null;
 let currentIdBeforeLock = null;
 function extrasSaveCurrent() { currentIdBeforeLock = current()?.id || null; }
@@ -85,9 +88,13 @@ function channelVideos(channel = state.channel) {
   } else list = videos().filter((v) => v.category === channel && available(v));
 
   const liked = likedCategories();
-  return [...list].sort((a, b) => {
+  const ranked = [...list].sort((a, b) => {
     const pinnedDiff = Number(b.pinned === true) - Number(a.pinned === true);
     if (pinnedDiff) return pinnedDiff;
+    if (channel !== "favoris" && channel !== "recent") {
+      const leadDiff = (a.leadPick ?? 999) - (b.leadPick ?? 999);
+      if (leadDiff) return leadDiff;
+    }
     if (channel === "recent") {
       const recentDiff = compareRecent(a, b);
       if (recentDiff) return recentDiff;
@@ -101,6 +108,103 @@ function channelVideos(channel = state.channel) {
     }
     return compareApp(a, b);
   });
+  if (orderMode() !== "random" || channel === "favoris") return ranked;
+  return randomOrder(ranked, channel);
+}
+
+// 1.3.0: default order is a weighted shuffle, new for each session.
+const ORDER_KEY = "tv-ia-order";
+const SEEN_KEY = "tv-ia-seen-channels";
+function orderMode() {
+  return readStore(ORDER_KEY, "random") === "ranked" ? "ranked" : "random";
+}
+function sessionSeed() {
+  const forced = new URLSearchParams(location.search).get("shuffleSeed");
+  if (forced && /^\d+$/.test(forced)) return Number(forced) >>> 0;
+  try {
+    let s = sessionStorage.getItem("tv-ia-shuffle-seed");
+    if (!s) {
+      s = String(crypto.getRandomValues(new Uint32Array(1))[0] || 1);
+      sessionStorage.setItem("tv-ia-shuffle-seed", s);
+    }
+    return Number(s) >>> 0;
+  } catch { return 12345; }
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashText(text) {
+  let h = 2166136261;
+  for (const ch of text) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function shuffleWeight(v) {
+  let w = Math.pow(2, funnyScore(v) / 2.5);
+  if (isTopPick(v)) w *= 3;
+  const h = String(v.author_handle || "").toLowerCase();
+  if (h === "viramimoza") w *= 2.2;
+  else if (h === "kedivekokteyl") w *= 1.8;
+  else if (h === "u_kiyonma") w *= 1.5;
+  if (v.music === true) w *= 0.35;
+  return Math.max(0.05, w);
+}
+const shuffleCache = new Map();
+function randomOrder(ranked, channel) {
+  const isLead = (v) => v.pinned === true || Number.isInteger(v.leadPick);
+  const pinned = ranked.filter(isLead);
+  const rest = ranked.filter((v) => !isLead(v));
+  const key = channel + "|" + rest.map((v) => v.id).join(",");
+  if (shuffleCache.has(key)) return [...pinned, ...shuffleCache.get(key)];
+  const rand = mulberry32(sessionSeed() ^ hashText(channel));
+  const pool = [...rest];
+  const out = [];
+  while (pool.length) {
+    const total = pool.reduce((sum, v) => sum + shuffleWeight(v), 0);
+    let target = rand() * total;
+    let idx = pool.length - 1;
+    for (let i = 0; i < pool.length; i++) {
+      target -= shuffleWeight(pool[i]);
+      if (target < 0) { idx = i; break; }
+    }
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  shuffleCache.set(key, out);
+  return [...pinned, ...out];
+}
+function seenMap() {
+  const m = readStore(SEEN_KEY, {});
+  return m && typeof m === "object" && !Array.isArray(m) ? m : {};
+}
+function markSeen(channel, id) {
+  if (!id || orderMode() !== "random") return;
+  const m = seenMap();
+  const list = Array.isArray(m[channel]) ? m[channel].map(String) : [];
+  if (!list.includes(String(id))) list.push(String(id));
+  m[channel] = list;
+  writeStore(SEEN_KEY, m);
+}
+function nextRandomIndex(list, dir) {
+  const m = seenMap();
+  let seen = new Set(Array.isArray(m[state.channel]) ? m[state.channel].map(String) : []);
+  const cur = list[state.index];
+  if (cur) seen.add(String(cur.id));
+  const n = list.length;
+  const unseen = [];
+  for (let k = 1; k <= n; k++) {
+    const i = (state.index + dir * k + n * 2) % n;
+    if (!seen.has(String(list[i].id))) unseen.push(i);
+  }
+  if (unseen.length) return unseen[0];
+  // Every video of this channel was seen: start a new round.
+  const all = seenMap();
+  all[state.channel] = cur ? [String(cur.id)] : [];
+  writeStore(SEEN_KEY, all);
+  return (state.index + dir + n) % n;
 }
 
 function channelVisible(id) {
@@ -147,6 +251,7 @@ function openVideo(v, preferred = v?.category) {
   if (!channel) return;
   state.channel = channel;
   state.index = channelVideos(channel).findIndex((x) => x.id === v.id);
+  if (feedActive()) feedJump(v);
   renderAll();
 }
 
@@ -164,7 +269,220 @@ function torontoTime(iso) {
   return hh.padStart(2, "0") + ":" + mm.padStart(2, "0");
 }
 
+
+// 1.3.0: endless vertical feed, default on phone portrait.
+const FEED_VIEW_KEY = "tv-ia-view";
+const feed = { history: [], pos: -1, upcoming: [], seen: new Set(), nouveau: new Set(), known: new Set(), timer: null, built: false };
+
+function phonePortrait() {
+  return window.matchMedia("(max-width: 480px) and (orientation: portrait)").matches;
+}
+function feedWanted() {
+  const saved = readStore(FEED_VIEW_KEY, null);
+  if (saved === "feed" || saved === "classic") return saved === "feed";
+  return phonePortrait();
+}
+function feedActive() {
+  return document.body.classList.contains("feed-mode");
+}
+function addedTime(v) {
+  const n = Date.parse(v.addedAt || v.added || "");
+  return Number.isFinite(n) ? n : 0;
+}
+function feedPool() {
+  return videos().filter((v) => available(v) && v.kid_safe !== false);
+}
+function weightedShuffle(list) {
+  const pool = [...list];
+  const out = [];
+  const rand = mulberry32((sessionSeed() ^ (Date.now() & 0xffff) ^ (feed.history.length * 2654435761)) >>> 0);
+  while (pool.length) {
+    const total = pool.reduce((sum, v) => sum + shuffleWeight(v), 0);
+    let target = rand() * total;
+    let idx = pool.length - 1;
+    for (let i = 0; i < pool.length; i++) {
+      target -= shuffleWeight(pool[i]);
+      if (target < 0) { idx = i; break; }
+    }
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  return out;
+}
+function buildFeed(startId) {
+  const pool = feedPool();
+  feed.known = new Set(pool.map((v) => String(v.id)));
+  if (!pool.length) { feed.history = []; feed.pos = -1; feed.upcoming = []; feed.built = true; return; }
+  feed.nouveau = newVideoIds(pool);
+  const leaders = pool.filter((v) => v.pinned === true || Number.isInteger(v.leadPick))
+    .sort((a, b) => Number(b.pinned === true) - Number(a.pinned === true) || (a.leadPick ?? 0) - (b.leadPick ?? 0));
+  const leaderIds = new Set(leaders.map((v) => String(v.id)));
+  const newest = pool.filter((v) => !leaderIds.has(String(v.id)) && feed.nouveau.has(String(v.id)));
+  const rest = pool.filter((v) => !leaderIds.has(String(v.id)) && !feed.nouveau.has(String(v.id)));
+  const order = [...leaders, ...weightedShuffle(newest), ...weightedShuffle(rest)].map((v) => String(v.id));
+  if (startId && order.includes(String(startId))) {
+    const i = order.indexOf(String(startId));
+    order.splice(i, 1);
+    order.unshift(String(startId));
+  }
+  feed.history = [order[0]];
+  feed.pos = 0;
+  feed.upcoming = order.slice(1);
+  feed.seen = new Set([order[0]]);
+  feed.built = true;
+}
+function refillFeed() {
+  const cur = feed.history[feed.pos];
+  const pool = feedPool().filter((v) => String(v.id) !== String(cur));
+  feed.upcoming = weightedShuffle(pool).map((v) => String(v.id));
+  feed.seen = new Set(cur ? [String(cur)] : []);
+}
+function feedCurrentId() {
+  return feed.history[feed.pos] || null;
+}
+function feedPeekId() {
+  if (feed.pos < feed.history.length - 1) return feed.history[feed.pos + 1];
+  if (!feed.upcoming.length) refillFeed();
+  return feed.upcoming[0] || null;
+}
+function feedStep(dir) {
+  if (!feed.built) buildFeed();
+  if (dir < 0) {
+    if (feed.pos > 0) feed.pos -= 1;
+    renderAll();
+    navigator.vibrate?.(10);
+    return;
+  }
+  if (feed.pos < feed.history.length - 1) {
+    feed.pos += 1;
+  } else {
+    if (!feed.upcoming.length) refillFeed();
+    const next = feed.upcoming.shift();
+    if (!next) return;
+    feed.history.push(next);
+    feed.pos = feed.history.length - 1;
+    feed.seen.add(String(next));
+  }
+  renderAll();
+  navigator.vibrate?.(10);
+}
+function renderFeedChrome() {
+  const badge = $("feedBadge");
+  const toggle = $("feedToggle");
+  const id = feedCurrentId();
+  if (badge) {
+    const cv = id && byId(id);
+    const recent = cv && Date.now() - addedTime(cv) <= 24 * 3600 * 1000;
+    const show = feedActive() && id && recent && feed.nouveau.has(String(id));
+    badge.hidden = !show;
+    badge.textContent = t("feedNew");
+  }
+  if (toggle) {
+    toggle.textContent = feedActive() ? t("feedClassic") : t("feedOpen");
+    toggle.setAttribute("aria-pressed", feedActive() ? "true" : "false");
+  }
+}
+function feedJump(v) {
+  if (!v) return;
+  if (!feed.built) buildFeed();
+  const id = String(v.id);
+  if (String(feedCurrentId()) === id) return;
+  feed.history = feed.history.slice(0, feed.pos + 1);
+  feed.upcoming = feed.upcoming.filter((x) => String(x) !== id);
+  feed.history.push(id);
+  feed.pos = feed.history.length - 1;
+  feed.seen.add(id);
+}
+function setFeedMode(on, remember) {
+  const before = current();
+  document.body.classList.toggle("feed-mode", on);
+  if (remember) writeStore(FEED_VIEW_KEY, on ? "feed" : "classic");
+  if (on) {
+    if (!feed.built) buildFeed();
+    if (before) feedJump(before);
+  } else if (before) {
+    let channel = state.channel;
+    if (!channelVideos(channel).some((x) => x.id === before.id)) channel = before.category;
+    const index = channelVideos(channel).findIndex((x) => x.id === before.id);
+    if (index >= 0) { state.channel = channel; state.index = index; }
+  }
+  renderAll();
+}
+function showFeedToast(n) {
+  const el = $("feedToast");
+  if (!el || n < 1) return;
+  el.hidden = false;
+  el.textContent = n === 1 ? t("feedAddedOne") : t("feedAddedMany", { n });
+  clearTimeout(showFeedToast.timer);
+  showFeedToast.timer = setTimeout(() => { el.hidden = true; }, 4200);
+}
+function injectNewVideos(list) {
+  const fresh = [];
+  for (const v of list) {
+    const id = String(v.id);
+    if (feed.known.has(id)) continue;
+    if (!state.data.videos.some((x) => String(x.id) === id)) state.data.videos.push(v);
+    if (!available(byId(id))) { feed.known.add(id); continue; }
+    fresh.push(id);
+    feed.known.add(id);
+  }
+  if (!fresh.length) return 0;
+  feed.nouveau = newVideoIds(feedPool());
+  const cur = feedCurrentId();
+  const queued = new Set([...feed.history.map(String), ...feed.upcoming.map(String)]);
+  const add = fresh.filter((id) => id !== String(cur) && !queued.has(id));
+  // Put brand-new approved videos immediately after the current one, ahead of the rest.
+  if (feed.pos < feed.history.length - 1) {
+    const forward = feed.history.slice(feed.pos + 1);
+    feed.history = feed.history.slice(0, feed.pos + 1);
+    feed.upcoming = [...add, ...forward, ...feed.upcoming];
+  } else {
+    feed.upcoming = [...add, ...feed.upcoming];
+  }
+  return add.length;
+}
+async function checkFeedUpdates() {
+  if (document.visibilityState !== "visible" || !navigator.onLine) return;
+  try {
+    const res = await fetch("data/videos.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !Array.isArray(data.videos)) return;
+    if (!feed.built) buildFeed();
+    const n = injectNewVideos(data.videos);
+    if (n) {
+      showFeedToast(n);
+      renderChannels();
+      renderPlaylist();
+      renderFeedChrome();
+      if (feedActive()) preloadNext();
+    }
+  } catch { /* offline or bad json: keep the current catalog */ }
+}
+function startFeedUpdates() {
+  clearInterval(feed.timer);
+  feed.timer = setInterval(() => { if (document.visibilityState === "visible") checkFeedUpdates(); }, 15 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkFeedUpdates(); });
+}
+function bindFeedInput() {
+  $("feedToggle")?.addEventListener("click", () => setFeedMode(!feedActive(), true));
+  let wheelLock = 0;
+  window.addEventListener("wheel", (e) => {
+    if (!feedActive() || locked()) return;
+    if (e.target instanceof Element && e.target.closest("dialog")) return;
+    if (Math.abs(e.deltaY) < 18) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - wheelLock < 450) return;
+    wheelLock = now;
+    feedStep(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+}
+
 function current() {
+  if (feedActive() && feed.built) {
+    const v = byId(feedCurrentId());
+    if (v && available(v)) return v;
+  }
   const list = channelVideos();
   if (state.channel !== "favoris" && list.length < 3) {
     // A channel hidden for having fewer than three videos must not expose its remaining videos.
@@ -230,14 +548,108 @@ function setOfflineBanner() {
 }
 
 let embedGeneration = 0;
+function peekNextVideo() {
+  if (!feedActive() && orderMode() === "random" && state.channel !== "favoris") {
+    const forward = randomTrails.get(state.channel)?.forward || [];
+    if (forward.length) {
+      const list = channelVideos();
+      for (let i = forward.length - 1; i >= 0; i--) {
+        const v = list.find(x => String(x.id) === String(forward[i]));
+        if (v) return v;
+      }
+    }
+  }
+  if (feedActive()) {
+    const id = feedPeekId();
+    return id ? byId(id) : null;
+  }
+  const list = channelVideos();
+  if (list.length < 2) return null;
+  if (orderMode() === "random" && state.channel !== "favoris") {
+    const m = seenMap();
+    const seen = new Set(Array.isArray(m[state.channel]) ? m[state.channel].map(String) : []);
+    const cur = list[state.index];
+    if (cur) seen.add(String(cur.id));
+    const n = list.length;
+    for (let k = 1; k <= n; k++) {
+      const i = (state.index + k) % n;
+      if (!seen.has(String(list[i].id))) return list[i];
+    }
+    return list[(state.index + 1) % n];
+  }
+  return list[(state.index + 1) % list.length];
+}
+
+let preloadState = { id: null, ready: false };
+function clearPreload() {
+  const box = $("preload");
+  if (box) box.replaceChildren();
+  preloadState = { id: null, ready: false };
+}
+function saveDataOn() {
+  return !!(navigator.connection && navigator.connection.saveData);
+}
+async function preloadNext() {
+  const box = $("preload");
+  if (!box || saveDataOn() || !navigator.onLine || locked()) { clearPreload(); return; }
+  const next = peekNextVideo();
+  if (!next) { clearPreload(); return; }
+  if (preloadState.id === next.id) return;
+  clearPreload();
+  preloadState = { id: next.id, ready: false };
+  const embedBox = $("embed");
+  const w = embedBox.clientWidth || 360;
+  const h = embedBox.clientHeight || 480;
+  box.style.width = w + "px";
+  box.style.height = h + "px";
+  const bq = document.createElement("blockquote");
+  bq.className = "twitter-tweet";
+  bq.setAttribute("data-theme", "dark");
+  bq.setAttribute("data-dnt", "true");
+  bq.setAttribute("data-lang", "fr");
+  const a = document.createElement("a");
+  a.href = next.url;
+  a.textContent = next.url;
+  bq.appendChild(a);
+  box.appendChild(bq);
+  const id = next.id;
+  try {
+    const twttr = await loadWidgets();
+    if (preloadState.id !== id) return;
+    try { await twttr.widgets.load(box); } catch {}
+    for (let i = 0; i < 24 && !box.querySelector("iframe"); i++) {
+      await new Promise((r) => setTimeout(r, 250));
+      if (preloadState.id !== id) return;
+    }
+    if (preloadState.id === id && box.querySelector("iframe")) preloadState.ready = true;
+  } catch {}
+}
+function takePreload(video) {
+  const box = $("preload");
+  const embed = $("embed");
+  if (!video || !box || preloadState.id !== video.id || !preloadState.ready) return false;
+  const node = box.querySelector(".twitter-tweet-rendered") || box.querySelector("iframe")?.parentElement;
+  if (!node || !box.querySelector("iframe")) return false;
+  embed.replaceChildren(node);
+  preloadState = { id: null, ready: false };
+  box.replaceChildren();
+  return true;
+}
+
 async function renderEmbed(video) {
   const generation = ++embedGeneration;
   const box = $("embed");
   const msg = $("stageMsg");
   cinema?.beforeRender();
+  if (takePreload(video)) {
+    msg.hidden = true;
+    scheduleFit();
+    setTimeout(preloadNext, 400);
+    return;
+  }
   box.replaceChildren();
   msg.hidden = true;
-  if (!video || locked()) return;
+  if (!video || locked()) { clearPreload(); return; }
   if (!navigator.onLine) {
     msg.hidden = false;
     msg.textContent = t("offline");
@@ -268,6 +680,7 @@ async function renderEmbed(video) {
     if (generation !== embedGeneration || locked()) return;
     if (!iframe) throw new Error("no iframe");
     msg.hidden = true;
+    setTimeout(preloadNext, 600);
   } catch {
     if (generation !== embedGeneration || locked()) return;
     msg.hidden = false;
@@ -400,6 +813,16 @@ function renderPlaylist() {
   });
 }
 
+function renderTitle() {
+  const v = current();
+  const h = $("videoTitle");
+  if (!h) return;
+  const title = v && (v.title_fr || v.text);
+  h.textContent = title || "";
+  h.hidden = !title;
+  renderFeedChrome();
+}
+
 function renderMeta() {
   const v = current();
   const meta = $("meta");
@@ -446,6 +869,7 @@ function renderAll() {
     renderChannels();
     renderPlaylist();
     renderMeta();
+    renderTitle();
     renderEmbed(null);
     extras?.render();
     setOfflineBanner();
@@ -456,20 +880,47 @@ function renderAll() {
   renderChannels();
   renderPlaylist();
   renderMeta();
+  renderTitle();
   const v = current();
   renderEmbed(v);
+  if (v) { markSeen(state.channel, v.id); plus?.noteWatch(v); }
+  plus?.presentDaily();
   cinema?.update();
   startAuto(v);
   setOfflineBanner();
   extras?.render();
 }
 
+const randomTrails = new Map();
 function step(dir) {
   if (locked()) return;
+  if (feedActive()) { feedStep(dir); return; }
   const list = channelVideos();
   if (!list.length) return;
   pushView();
-  state.index = (state.index + dir + list.length) % list.length;
+  if (orderMode() === "random" && state.channel !== "favoris") {
+    const trail = randomTrails.get(state.channel) || { back: [], forward: [] };
+    randomTrails.set(state.channel, trail);
+    const cur = list[state.index];
+    const targetStack = dir < 0 ? trail.back : trail.forward;
+    const otherStack = dir < 0 ? trail.forward : trail.back;
+    let found = -1;
+    while (targetStack.length && found < 0) {
+      const id = targetStack.pop();
+      found = list.findIndex(v => String(v.id) === String(id));
+    }
+    if (found >= 0) {
+      if (cur) otherStack.push(String(cur.id));
+      state.index = found;
+    } else if (dir < 0) {
+      // No earlier video in this session: step to the preceding position without resetting the round.
+      state.index = (state.index - 1 + list.length) % list.length;
+    } else {
+      state.index = nextRandomIndex(list, dir);
+      if (cur) trail.back.push(String(cur.id));
+      if (trail.back.length > 300) trail.back.shift();
+    }
+  } else state.index = (state.index + dir + list.length) % list.length;
   renderAll();
   navigator.vibrate?.(10);
 }
@@ -478,6 +929,7 @@ const autoSeen = new Set();
 let autoFollowing = 0;
 function autoNext() {
   if (locked()) return;
+  if (orderMode() === "random" && state.channel !== "favoris") { step(1); return; }
   const cur = current();
   const list = channelVideos();
   const choices = list.filter((v) => v.id !== cur?.id);
@@ -711,6 +1163,11 @@ function bindKeys() {
     }
     if (e.target instanceof Element && e.target.closest("input, textarea")) return;
     if (cinema?.key(e)) return;
+    if (feedActive() && (e.key === "ArrowDown" || e.key === "ArrowUp") && !(e.target instanceof Element && e.target.closest("dialog"))) {
+      e.preventDefault();
+      step(e.key === "ArrowDown" ? 1 : -1);
+      return;
+    }
     const arrows = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
     if (arrows[e.key]) {
       e.preventDefault();
@@ -1035,6 +1492,22 @@ async function main() {
   bindFullscreen();
   extras.start();
   cinema.start();
+  plus = createPlus({ t, state, current, openVideo, byId });
+  bindFeedInput();
+  if (feedWanted()) {
+    document.body.classList.add("feed-mode");
+    buildFeed();
+  }
+  startFeedUpdates();
+  window.matchMedia("(max-width: 480px) and (orientation: portrait)").addEventListener?.("change", () => {
+    if (readStore(FEED_VIEW_KEY, null)) return;
+    setFeedMode(phonePortrait(), false);
+  });
+  if (orderMode() === "random") {
+    const list = channelVideos();
+    const start = list.findIndex((v) => v.pinned === true || (state.data.daily && v.id === state.data.daily.id));
+    state.index = start >= 0 ? start : 0;
+  }
   renderAll();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

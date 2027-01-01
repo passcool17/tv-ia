@@ -6,7 +6,7 @@ import os from 'os';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { loadReview, saveReview, lockReview, readJson, writeJson } from './review.mjs';
+import { loadReview, saveReview, lockReview, readJson, writeJson, missingFrenchTitle } from './review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -174,6 +174,11 @@ try {
   }
 
   const final = loadReview(root);
+  for (const item of items) {
+    const p = final.pending.posts.find((x) => String(x.id) === String(item.id));
+    const v = p ? p.video : data.videos.find((x) => String(x.id) === String(item.id));
+    if ((p || v) && missingFrenchTitle(v)) throw new Error('Titre français manquant ou de plus de 50 caractères : ' + item.id);
+  }
   for (const item of items) {
     if (results.some((r) => r.id === item.id)) continue;
     const p = final.pending.posts.find((x) => String(x.id) === item.id);

@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.2.3, prototype publié. Les 12 « Choix de Pascal » et les 129 nouvelles vidéos de @KediVeKokteyl et @u_kiyonma ont été approuvés visuellement par le Testeur QA.
+État : version 1.3.0, prototype publié. 271 vidéos IA, dont 14 « Choix de Pascal » approuvés visuellement par le Testeur QA.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
@@ -126,3 +126,20 @@ Testé au clavier à 1920×1080 sur la box seulement. Une vraie TV Samsung / Tiz
 node tests/tv-remote.mjs http://127.0.0.1:8901/
 node tests/tv-remote.mjs http://127.0.0.1:8901/ --prove-fail
 ```
+
+
+## Version 1.3.0 — 1er janvier 2027
+- 271 vidéos. Le rafraîchissement de 14 h ajoute 21 vidéos approuvées; 4 vidéos refusées sont bloquées et un filtre écarte les promotions (abonnements, monétisation, chaînes YouTube). Deux nouveaux choix de Pascal approuvés par le QA, juste après la vidéo épinglée : tanuki_nikomi 2138817494022287848 et Catkingdomyfsr 2139033990090965134 (Chats drôles).
+- Fil vertical sans fin, vue par défaut sur téléphone portrait : glisser vers le haut pour la suivante, vers le bas pour la précédente; molette, flèches et télécommande haut/bas. « Vue classique » garde l’ancienne présentation, qui reste celle par défaut sur tablette, téléviseur et ordinateur.
+- Badges « Nouveau » : seulement les petits lots approuvés dans les dernières 24 h, 12 vidéos au maximum. Un gros lot de plus de 12 vidéos n’est pas marqué, sauf la sélection de 21 vidéos de 14 h dont les 12 plus récentes le sont.
+- Mise à jour de data/videos.json environ toutes les 15 min si la page est visible, sans recharger. Le fil tourne sur le catalogue approuvé; une vidéo vraiment nouvelle n’arrive qu’après le rafraîchissement et l’accord QA.
+- Ordre par défaut aléatoire et pondéré dans la vue classique; aucune répétition avant d’avoir vu toute la chaîne. Réglage parent « Ordre : Aléatoire / Meilleures d’abord ».
+- Titre français de 50 caractères maximum au-dessus de chaque carte X; refresh, pick et approve l’exigent.
+- Préchargement d’une seule vidéo suivante, désactivé si l’économiseur de données est actif.
+- Chat hôte (3 poses) et 10 extraits vocaux; son coupé tant qu’on ne l’active pas. Dans le fil, le petit bouton du chat ouvre Top de la semaine, Devine ! et Envoyer à papa.
+- Top de la semaine local. Envoyer à papa prépare un message, sans envoi automatique. Devine ! : 20 questions avec une image extraite de la vidéo.
+- Réglages parents, après le NIP : « À approuver ». Le manifeste public ne contient que des identifiants et des noms de compte. « Envoyer mes choix » produit un code TVIA1, appliqué par node tools/import-choices.mjs.
+- Cache hors ligne : tv-ia-1.3.0.
+- Tests : node tests/titles130.mjs, node tests/v130.mjs [URL], node tests/feed130.mjs [URL], node tests/fixes130.mjs [URL], node tests/promo130.mjs.
+
+Prochaines étapes : passer la revue du Testeur QA sur la version 1.3.0 et vérifier le fil sur un vrai téléphone.

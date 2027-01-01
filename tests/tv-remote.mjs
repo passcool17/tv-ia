@@ -1,4 +1,4 @@
-import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
+import { chromium } from './classic-browser.mjs';
 
 const base = process.argv[2] || 'http://127.0.0.1:8901/';
 const prove = process.argv.includes('--prove-fail');

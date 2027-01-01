@@ -4,7 +4,29 @@ import path from 'path';
 import crypto from 'crypto';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
+import { chromium as classicChromium } from './classic-browser.mjs';
+// These suites describe « Meilleures d’abord »; default random order is tested in v130.mjs.
+const chromium = {
+  async launch(...args) {
+    const browser = await classicChromium.launch(...args);
+    const create = browser.newContext.bind(browser);
+    browser.newContext = async (...opts) => {
+      const ctx = await create(...opts);
+      await ctx.addInitScript(() => {
+        if (window !== window.top) return;
+        const get = Storage.prototype.getItem;
+        Storage.prototype.getItem = function (key) {
+          const v = get.call(this, key);
+          if (this === window.localStorage && String(key) === 'tv-ia-order' && v === null) return JSON.stringify('ranked');
+          return v;
+        };
+      });
+      return ctx;
+    };
+    return browser;
+  }
+};
+
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 let base=process.argv.slice(2).find(a=>!a.startsWith('--'))||'http://127.0.0.1:8901/';

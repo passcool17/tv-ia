@@ -3,7 +3,7 @@ import os from 'os';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
+import { chromium } from './classic-browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = process.argv.find((a, i) => i >= 2 && !a.startsWith('--')) || 'http://127.0.0.1:8901/';

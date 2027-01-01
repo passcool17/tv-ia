@@ -132,7 +132,15 @@ export function mediaBox(w, h, video) {
   const rawW = Math.max(1, w - side * 2);
   const rawH = rawW / ratio;
   const rawY = h - footer - rawH;
-  if (rawY < 0 || rawH > h) return null;
+  if (rawY < 0 || rawH > h) {
+    // X often displays portrait videos as square media inside the embed.
+    const squareH = rawW;
+    const squareY = h - footer - squareH;
+    if (ratio < 1 && squareY >= 0) {
+      return { x: side + inset, y: squareY + inset, w: rawW - inset * 2, h: squareH - inset * 2 };
+    }
+    return null;
+  }
   return { x: side + inset, y: rawY + inset, w: rawW - inset * 2, h: rawH - inset * 2 };
 }
 

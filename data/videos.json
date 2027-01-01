@@ -1,5 +1,5 @@
 {
-  "version": "1.2.3",
+  "version": "1.3.0",
   "updated": "2027-01-01",
   "channels": [
     {
@@ -63,7 +63,98 @@
       },
       "pinned": true,
       "authorPriority": true,
-      "mediaRatio": 1
+      "mediaRatio": 1,
+      "title_fr": "Un chat ronfle, son compagnon essaie de dormir"
+    },
+    {
+      "id": "2138817494022287848",
+      "url": "https://x.com/tanuki_nikomi/status/2138817494022287848",
+      "author_handle": "tanuki_nikomi",
+      "author_name": "たぬきち🐶レン自作er世界一(自称)",
+      "text": "Des chats pétrissent une pâte, cuisent des aliments à la vapeur et mangent du tofu et des nouilles avec des baguettes.",
+      "category": "chats",
+      "likes": 39,
+      "views": 0,
+      "duration_s": 44,
+      "created_at": "2027-01-01T02:00:02.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:10:59.431Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "manual",
+      "music": false,
+      "mediaRatio": 1,
+      "similarity": 8,
+      "similarToPicks": false,
+      "title_fr": "Des chats cuisiniers préparent le repas à vapeur",
+      "topPick": true,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "leadPick": 1,
+      "sourceRatio": 0.5625,
+      "embedLayout": {
+        "compact": [
+          834,
+          120.51
+        ],
+        "spacious": [
+          849,
+          127.51
+        ]
+      },
+      "original_text": "概念ちゃんピックアップ 黒い子が粗相ほぼなしは珍しい👀w #概念ちゃんの動画引用"
+    },
+    {
+      "id": "2139033990090965134",
+      "url": "https://x.com/Catkingdomyfsr/status/2139033990090965134",
+      "author_handle": "Catkingdomyfsr",
+      "author_name": "Cat kingdom",
+      "text": "Des chats mangent des mochis pour le Nouvel An; un mochi étiré emballe un chat.",
+      "category": "chats",
+      "likes": 12,
+      "views": 0,
+      "duration_s": 20,
+      "created_at": "2027-01-01T16:20:19.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:10:59.431Z",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "manual",
+      "music": false,
+      "mediaRatio": 1,
+      "similarity": 8,
+      "similarToPicks": false,
+      "title_fr": "Le mochi du Nouvel An emballe un chat",
+      "topPick": true,
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "leadPick": 2,
+      "sourceRatio": 0.5625,
+      "embedLayout": {
+        "compact": [
+          719,
+          120.71
+        ],
+        "spacious": [
+          729,
+          127.72
+        ]
+      },
+      "original_text": ""
     },
     {
       "id": "2138937162204594643",
@@ -105,7 +196,8 @@
           753,
           127.72
         ]
-      }
+      },
+      "title_fr": "Un chat rassasié se repose sous une couverture"
     },
     {
       "id": "2138825789248323879",
@@ -147,7 +239,8 @@
           849,
           127.51
         ]
-      }
+      },
+      "title_fr": "Des chats en scooter : une famille débordée"
     },
     {
       "id": "2139025838301753687",
@@ -189,7 +282,8 @@
           753,
           127.72
         ]
-      }
+      },
+      "title_fr": "Toute la famille chat se met à souper"
     },
     {
       "id": "2138950713225158921",
@@ -230,7 +324,8 @@
           729,
           127.72
         ]
-      }
+      },
+      "title_fr": "Poulet au menu, lunettes de soleil obligatoires"
     },
     {
       "id": "2138696276300673340",
@@ -271,7 +366,8 @@
           729,
           127.72
         ]
-      }
+      },
+      "title_fr": "Alerte déversement : ces chats font le ménage"
     },
     {
       "id": "2138872058939646395",
@@ -312,7 +408,8 @@
           729,
           127.72
         ]
-      }
+      },
+      "title_fr": "Fruits de mer et poisson frais au bord de l’eau"
     },
     {
       "id": "2138947363876090356",
@@ -353,7 +450,8 @@
           729,
           127.72
         ]
-      }
+      },
+      "title_fr": "Ce chat tigré attaque une montagne de nouilles"
     },
     {
       "id": "2138873543484149870",
@@ -394,7 +492,8 @@
           729,
           127.72
         ]
-      }
+      },
+      "title_fr": "Des chats conduisent, font des bulles et cuisinent"
     },
     {
       "id": "2138799986011697536",
@@ -435,7 +534,8 @@
           729,
           127.72
         ]
-      }
+      },
+      "title_fr": "Linge lavé, voici le temps des brochettes"
     },
     {
       "id": "2138856231502774455",
@@ -476,7 +576,8 @@
           729,
           127.72
         ]
-      }
+      },
+      "title_fr": "Deux chats chefs cuisinent en plein air"
     },
     {
       "id": "2139024183497564437",
@@ -518,7 +619,8 @@
           753,
           127.72
         ]
-      }
+      },
+      "title_fr": "Voilà pourquoi je ne laisse pas mon chat cuisiner"
     },
     {
       "id": "2139047279277281587",
@@ -560,7 +662,8 @@
           849,
           127.51
         ]
-      }
+      },
+      "title_fr": "Pourquoi l’innocent a-t-il la cuillère vide ?"
     },
     {
       "id": "2138942583694856369",
@@ -598,7 +701,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un chat a beaucoup trop mangé après le repas"
     },
     {
       "id": "2138643282976526762",
@@ -636,7 +740,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Des chats franchissent la porte magique de 2027"
     },
     {
       "id": "2138772538918404332",
@@ -664,7 +769,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "mediaRatio": 1
+      "mediaRatio": 1,
+      "title_fr": "Au bureau, les chats changent d’année assis"
     },
     {
       "id": "2138771874700050480",
@@ -692,7 +798,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "mediaRatio": 1
+      "mediaRatio": 1,
+      "title_fr": "Un petit biscuit, un éternuement géant"
     },
     {
       "id": "2138943102027010456",
@@ -720,7 +827,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "mediaRatio": 1
+      "mediaRatio": 1,
+      "title_fr": "Montagne de biscuits : lequel résistera ?"
     },
     {
       "id": "2138691333178937794",
@@ -758,7 +866,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un chat apporte un goûter à ses amis"
     },
     {
       "id": "2138687309276959070",
@@ -796,7 +905,8 @@
           777,
           127.31
         ]
-      }
+      },
+      "title_fr": "Un chat prépare une raclette pour tous ses amis"
     },
     {
       "id": "2138688862528381317",
@@ -834,7 +944,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Deux chats fêtent l’arrivée du nouveau calendrier"
     },
     {
       "id": "2138776226659537097",
@@ -872,7 +983,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Début d’année : un chat déniche du fromage"
     },
     {
       "id": "2138995216858091964",
@@ -900,7 +1012,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "mediaRatio": 1
+      "mediaRatio": 1,
+      "title_fr": "Deux chats cherchent le secret des films tristes"
     },
     {
       "id": "2138946280537612377",
@@ -938,7 +1051,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Feux d’artifice à la télé pour ce chat élégant"
     },
     {
       "id": "2138947324973830199",
@@ -976,7 +1090,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Feux d’artifice : deux chats attendent 2027"
     },
     {
       "id": "2138993223670313282",
@@ -1014,7 +1129,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un chat commence la journée en dansant"
     },
     {
       "id": "2138944909964980658",
@@ -1052,7 +1168,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un chat en pyjama admire les feux d’artifice"
     },
     {
       "id": "2138943970646376802",
@@ -1090,7 +1207,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Chatons en haut-de-forme : bonne année enneigée !"
     },
     {
       "id": "2138690669166125159",
@@ -1128,7 +1246,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Ce chat admire les feux d’artifice sur la ville"
     },
     {
       "id": "2138692744428011751",
@@ -1166,7 +1285,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Des petits chats répètent une danse ensemble"
     },
     {
       "id": "2138945563974336620",
@@ -1204,7 +1324,8 @@
           753,
           127.51
         ]
-      }
+      },
+      "title_fr": "Défilé de chats dans un village enneigé"
     },
     {
       "id": "2133117690055209215",
@@ -1233,7 +1354,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Après le bain, déjeuner dehors pour ces chats"
     },
     {
       "id": "2134991714796384496",
@@ -1262,7 +1384,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Un chaton reçoit un gros câlin"
     },
     {
       "id": "2134756004545880422",
@@ -1291,7 +1414,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 4
+      "similarity": 4,
+      "title_fr": "Un chat et un lapin se frottent le museau"
     },
     {
       "id": "2131778375295639974",
@@ -1320,7 +1444,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Gros plan sur un chat au regard très sérieux"
     },
     {
       "id": "2137452986590712160",
@@ -1349,7 +1474,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Feux d’artifice : ce chat garde son canapé"
     },
     {
       "id": "2128903082029269150",
@@ -1378,7 +1504,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Un chaton dans un cornet, trop mignon !"
     },
     {
       "id": "2136570748194214147",
@@ -1407,7 +1534,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Deux chats cuisinent ensemble à la campagne"
     },
     {
       "id": "2138512735797117266",
@@ -1436,7 +1564,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Ce chat a trouvé un énorme bol de nouilles"
     },
     {
       "id": "2137814656861569295",
@@ -1465,7 +1594,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Les chats pêchent dans la neige, puis à table !"
     },
     {
       "id": "2137081418110865687",
@@ -1494,7 +1624,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Petit chat caché derrière une marmite fleurie"
     },
     {
       "id": "2134314095000338808",
@@ -1523,7 +1654,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Le chat chef surveille sa friture de près"
     },
     {
       "id": "2135661208984601077",
@@ -1552,7 +1684,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Souper d’hiver près du feu avec un chat en bonnet"
     },
     {
       "id": "2134573456322658517",
@@ -1584,7 +1717,8 @@
       "similarity": 7,
       "styleFields": [
         "IA"
-      ]
+      ],
+      "title_fr": "Chats, poule et tomates pour un beau pique-nique"
     },
     {
       "id": "2134041235522216234",
@@ -1613,7 +1747,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Chats, lapins et chiens se retrouvent dans le parc"
     },
     {
       "id": "2134909581461479596",
@@ -1642,7 +1777,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Des chats préparent un repas au barbecue en forêt"
     },
     {
       "id": "2136482865525473300",
@@ -1671,7 +1807,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Les chats et les oies se mettent aux fourneaux"
     },
     {
       "id": "2137918075618111821",
@@ -1700,7 +1837,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Repas fini de cuire, déjà dévoré par les chats"
     },
     {
       "id": "2137580517331697947",
@@ -1729,7 +1867,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Câlin et toilettage pour deux chats sur le lit"
     },
     {
       "id": "2137416888573481312",
@@ -1758,7 +1897,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Journée chargée pour les chats de la ferme"
     },
     {
       "id": "2133823784071184551",
@@ -1787,7 +1927,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chat se croit parfaitement bien caché"
     },
     {
       "id": "2136349890313666694",
@@ -1819,7 +1960,8 @@
       "similarity": 10,
       "styleFields": [
         "IA"
-      ]
+      ],
+      "title_fr": "Trois chats se servent de grands bols de nouilles"
     },
     {
       "id": "2133981576338059675",
@@ -1851,7 +1993,8 @@
       "similarity": 6,
       "styleFields": [
         "IA"
-      ]
+      ],
+      "title_fr": "Un chat danse avec un chapeau enfoncé sur la tête"
     },
     {
       "id": "2139012480974385634",
@@ -1880,7 +2023,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Deux chats dansent debout sur leurs pattes"
     },
     {
       "id": "2137655050855940239",
@@ -1909,7 +2053,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Le chat policier patrouille dans Amsterdam"
     },
     {
       "id": "2135808434586976502",
@@ -1938,7 +2083,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Deux chats posent pour une photo au coucher"
     },
     {
       "id": "2135439087335264295",
@@ -1970,7 +2116,8 @@
       "similarity": 6,
       "styleFields": [
         "IA"
-      ]
+      ],
+      "title_fr": "Des chats s’amusent avec des jouets dans le jardin"
     },
     {
       "id": "1812866099488154058",
@@ -1999,7 +2146,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chaton refuse de quitter les bras de son humain"
     },
     {
       "id": "1914714471286661441",
@@ -2028,7 +2176,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Un homme ravi fait un câlin à un chaton"
     },
     {
       "id": "1746317762920681583",
@@ -2057,7 +2206,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Un chat blanc et roux se promène sur les pavés"
     },
     {
       "id": "1988346183719481401",
@@ -2086,7 +2236,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Encore des caresses ! Ce chat retient la main"
     },
     {
       "id": "1982350392546471996",
@@ -2115,7 +2266,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chat approche tout doucement par le chemin"
     },
     {
       "id": "1901354746922881060",
@@ -2144,7 +2296,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Des chatons attendent près de leur bol"
     },
     {
       "id": "2004978084878201156",
@@ -2173,7 +2326,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chat profite à fond de ses caresses sur le banc"
     },
     {
       "id": "2137381551977750910",
@@ -2205,7 +2359,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Tomates et œufs : les chats sont aux fourneaux"
     },
     {
       "id": "2137676265104757045",
@@ -2237,7 +2392,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Les chats jardiniers rapportent leur récolte"
     },
     {
       "id": "2137985373733367967",
@@ -2269,7 +2425,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chats font des crêpes devant leur cuisine"
     },
     {
       "id": "2138775008134730087",
@@ -2301,7 +2458,8 @@
       "similarity": 9,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Un coq et un chat cuisinent une omelette dehors"
     },
     {
       "id": "2138484332016873479",
@@ -2333,7 +2491,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chats essaient de pêcher côte à côte"
     },
     {
       "id": "2136328673095725430",
@@ -2365,7 +2524,8 @@
       "similarity": 6,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Un chat tire un traîneau dans la neige"
     },
     {
       "id": "2136512983417405729",
@@ -2397,7 +2557,8 @@
       "similarity": 9,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chats se partagent la même assiette"
     },
     {
       "id": "2137848197691179378",
@@ -2429,7 +2590,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Un chat cuisine, l’autre saute par-dessus la poêle"
     },
     {
       "id": "2136823113186775256",
@@ -2461,7 +2623,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Même sous la neige, ces deux chats sortent"
     },
     {
       "id": "2138834880780013595",
@@ -2493,7 +2656,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chats font du shopping entre amis"
     },
     {
       "id": "2137743384827895894",
@@ -2525,7 +2689,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Ce chat aide à préparer la grosse soupe"
     },
     {
       "id": "2137481703115587954",
@@ -2557,7 +2722,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Un chat transporte du papier, puis se cache"
     },
     {
       "id": "2138201258129563691",
@@ -2589,7 +2755,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Les chats cuisiniers lancent une dégustation"
     },
     {
       "id": "2136640924696674810",
@@ -2621,7 +2788,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Le chat à lunettes attend patiemment sa soupe"
     },
     {
       "id": "2136699412026110331",
@@ -2653,7 +2821,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Ces chats sont bien installés pour leur festin"
     },
     {
       "id": "2136889836477014171",
@@ -2685,7 +2854,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Le chat en tablier sort les biscuits du four"
     },
     {
       "id": "2138120180765241719",
@@ -2717,7 +2887,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Récolte de fruits sous un beau coucher de soleil"
     },
     {
       "id": "2138562000804278533",
@@ -2749,7 +2920,8 @@
       "similarity": 9,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Les chats et la poule cuisinent… et ça fume !"
     },
     {
       "id": "2136390191829155914",
@@ -2781,7 +2953,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chats rangent une cuisine en désordre"
     },
     {
       "id": "2138398559934509430",
@@ -2813,7 +2986,8 @@
       "similarity": 9,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Ce chat fait son barbecue dans le jardin"
     },
     {
       "id": "2138913936674271583",
@@ -2845,7 +3019,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chats dansent ensemble dans le salon"
     },
     {
       "id": "2137007877542007282",
@@ -2877,7 +3052,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chats préparent le déjeuner dans la cuisine"
     },
     {
       "id": "2098623635971805542",
@@ -2909,7 +3085,8 @@
       "similarity": 0,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Une petite souris et un grand rouleau de foin"
     },
     {
       "id": "2135563838598893605",
@@ -2941,7 +3118,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Les chats préparent des raviolis vapeur dehors"
     },
     {
       "id": "2135221546168062424",
@@ -2973,7 +3151,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Des raviolis dorés pour le déjeuner des chats"
     },
     {
       "id": "2136267467383332981",
@@ -3005,7 +3184,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Ce chat blanc hésite devant tout ce chocolat"
     },
     {
       "id": "2134855813634326762",
@@ -3037,7 +3217,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Patates cuites en plein air pour ces chats"
     },
     {
       "id": "2135821097912369226",
@@ -3069,7 +3250,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Des chats plongent dans des balles roses"
     },
     {
       "id": "2136171887717982239",
@@ -3101,7 +3283,8 @@
       "similarity": 6,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Deux chatons se réveillent : c’est Noël !"
     },
     {
       "id": "2135939979331125692",
@@ -3133,7 +3316,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Des chats emmitouflés au marché de Noël"
     },
     {
       "id": "2134166261051625601",
@@ -3165,7 +3349,8 @@
       "similarity": 10,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Les chats voyagent… surtout pour bien manger"
     },
     {
       "id": "2096132906552885463",
@@ -3197,7 +3382,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Un petit chat se joint aux jeux des chiens"
     },
     {
       "id": "2114298893030801825",
@@ -3229,7 +3415,8 @@
       "similarity": 7,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Le chat se faufile, le singe s’amuse tout près"
     },
     {
       "id": "2128419967465075185",
@@ -3261,7 +3448,8 @@
       "similarity": 9,
       "styleFields": [
         "drôle"
-      ]
+      ],
+      "title_fr": "Le chat policier est au volant de sa voiture"
     },
     {
       "id": "2130784604709945452",
@@ -3290,7 +3478,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Patrouille à moto au bord de la mer"
     },
     {
       "id": "2130974191990317442",
@@ -3323,7 +3512,8 @@
       "styleFields": [
         "repas",
         "drôle"
-      ]
+      ],
+      "title_fr": "Ce chat est tout content devant sa petite tomate"
     },
     {
       "id": "2087938903198351700",
@@ -3352,7 +3542,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Hello Kitty et un joueur ouvrent des cartes"
     },
     {
       "id": "2134110679951167770",
@@ -3381,7 +3572,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 8
+      "similarity": 8,
+      "title_fr": "Grillades et nouilles : deux chats cuisinent"
     },
     {
       "id": "2127523492992307440",
@@ -3410,7 +3602,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "La bande de chats pose pour décembre"
     },
     {
       "id": "2126443007394419105",
@@ -3439,7 +3632,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Les chats lavent les autos dans la mousse"
     },
     {
       "id": "2128243874602893332",
@@ -3468,7 +3662,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Petites autos pour les chats policiers"
     },
     {
       "id": "2132935969578029239",
@@ -3497,7 +3692,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Ce chat tente sa chance à la loterie"
     },
     {
       "id": "2124608611255189585",
@@ -3526,7 +3722,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Des chats en kimono rouge visitent un palais"
     },
     {
       "id": "2127875708865372666",
@@ -3555,7 +3752,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Le chat policier garde l’ancien temple"
     },
     {
       "id": "2132222979522318808",
@@ -3584,7 +3782,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Deux chats s’essaient à la calligraphie"
     },
     {
       "id": "2133328780764819848",
@@ -3613,7 +3812,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Des chats pilotent deux avions jaunes"
     },
     {
       "id": "2124253882817900699",
@@ -3645,7 +3845,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Ce chat admire le coucher du soleil sur la mer"
     },
     {
       "id": "2138387128296083716",
@@ -3677,7 +3878,8 @@
       "similarity": 9,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Nouilles à volonté : ces chats se régalent"
     },
     {
       "id": "2129687328843329911",
@@ -3706,7 +3908,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Le chat joueur attend son ami sur le banc"
     },
     {
       "id": "2127150690619592745",
@@ -3735,7 +3938,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Ce chat élégant s’admire dans le miroir"
     },
     {
       "id": "2138726699428941828",
@@ -3764,7 +3968,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Toute la troupe pose pour janvier"
     },
     {
       "id": "2119165301275435345",
@@ -3793,7 +3998,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Le chat promeneur découvre une drôle de fleur"
     },
     {
       "id": "2119546374991868083",
@@ -3825,7 +4031,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Le chef chat goûte sa grosse marmite de soupe"
     },
     {
       "id": "2124989886512185823",
@@ -3854,7 +4061,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Un immense festin japonais surprend ce chat"
     },
     {
       "id": "2135845854884024497",
@@ -3883,7 +4091,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 8
+      "similarity": 8,
+      "title_fr": "Le chat père Noël décolle dans son traîneau"
     },
     {
       "id": "2118094032668860564",
@@ -3912,7 +4121,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 0
+      "similarity": 0,
+      "title_fr": "Un chien en décapotable au bord de la mer"
     },
     {
       "id": "2117723778277089705",
@@ -3941,7 +4151,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Ce chat charge généreusement son bol de riz"
     },
     {
       "id": "2136212839807525332",
@@ -3970,7 +4181,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chat en pyjama de Noël dort à poings fermés"
     },
     {
       "id": "2136569653787054389",
@@ -3999,7 +4211,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Pause à moto devant la plage"
     },
     {
       "id": "2135489158433198424",
@@ -4028,7 +4241,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Le chat conducteur répond à un appel important"
     },
     {
       "id": "2125342519022293078",
@@ -4057,7 +4271,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Trois chats heureux devant un plateau de takoyaki"
     },
     {
       "id": "2132586989497250054",
@@ -4086,7 +4301,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 8
+      "similarity": 8,
+      "title_fr": "Des chats cuisinent ensemble dans une grande poêle"
     },
     {
       "id": "2131863015083614667",
@@ -4115,7 +4331,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 3
+      "similarity": 3,
+      "title_fr": "L’orchestre des chats et de leurs amis"
     },
     {
       "id": "2128605597193129993",
@@ -4144,7 +4361,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Course de tricycles : le chat contre le cochon"
     },
     {
       "id": "2126801857624629706",
@@ -4173,7 +4391,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Fier comme un chat en complet dans le parc"
     },
     {
       "id": "2131502721194971458",
@@ -4202,7 +4421,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Deux chats joggent joyeusement au bord de la mer"
     },
     {
       "id": "2117372816635154806",
@@ -4231,7 +4451,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Ce chat savoure son sandwich avec de grands yeux"
     },
     {
       "id": "2126077183622070723",
@@ -4260,7 +4481,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Déjeuner au bord de l’eau, chapeaux de paille"
     },
     {
       "id": "2134775561402957856",
@@ -4289,7 +4511,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Le chat de basketball fait un magnifique lancer"
     },
     {
       "id": "2134039495079293108",
@@ -4318,7 +4541,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Des chats en uniforme devant de gros camions"
     },
     {
       "id": "2138027347265896598",
@@ -4347,7 +4571,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 9
+      "similarity": 9,
+      "title_fr": "Ce chat passe la serpillière dans sa cuisine"
     },
     {
       "id": "2136943164921688518",
@@ -4376,7 +4601,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Le chat jockey participe à une course de chevaux"
     },
     {
       "id": "2120357258265801178",
@@ -4408,7 +4634,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Ce chat savoure son souper bien tranquillement"
     },
     {
       "id": "2137669991898198496",
@@ -4437,7 +4664,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 8
+      "similarity": 8,
+      "title_fr": "Le chat chef prépare des œufs au plat"
     },
     {
       "id": "2137308797832143314",
@@ -4466,7 +4694,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Un chat policier d’époque se promène en ville"
     },
     {
       "id": "2133034852912120117",
@@ -4495,7 +4724,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 5
+      "similarity": 5,
+      "title_fr": "Deux chats profitent d’une sieste avec leur humain"
     },
     {
       "id": "2127243474496049227",
@@ -4527,7 +4757,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Un chat triste découvre que son repas est terminé"
     },
     {
       "id": "2119632102119612896",
@@ -4559,7 +4790,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Le chat mange son lunch avec des baguettes"
     },
     {
       "id": "2134452749047841087",
@@ -4588,7 +4820,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chat est complètement absorbé par ce qu’il voit"
     },
     {
       "id": "2128099960017326259",
@@ -4620,7 +4853,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Ce chat adore ses légumes sautés"
     },
     {
       "id": "2118667798788628663",
@@ -4652,7 +4886,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Le chat déguste sa soupe miso avant le souper"
     },
     {
       "id": "2129783206392332432",
@@ -4684,7 +4919,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Lunch et télé : ce chat est tout sourire"
     },
     {
       "id": "2138440862300504200",
@@ -4713,7 +4949,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 8
+      "similarity": 8,
+      "title_fr": "Le chef chat goûte ses nouilles à l’instant"
     },
     {
       "id": "2131942986795958596",
@@ -4742,7 +4979,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Un singe et son ami chat regardent passer le train"
     },
     {
       "id": "2133405059878674439",
@@ -4774,7 +5012,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Un chat tient fièrement sa boîte à lunch"
     },
     {
       "id": "2136759943827272142",
@@ -4803,7 +5042,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chat observe les poissons de l’aquarium"
     },
     {
       "id": "2136170444248220021",
@@ -4832,7 +5072,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Un immense sapin de Noël fait son entrée"
     },
     {
       "id": "2124454883483144236",
@@ -4864,7 +5105,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Impossible de résister à ces nouilles sautées"
     },
     {
       "id": "2124704011089793048",
@@ -4896,7 +5138,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Ce chat mange ses légumes avec beaucoup d’appétit"
     },
     {
       "id": "2126155293541429604",
@@ -4928,7 +5171,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Un chat profite de son lunch au milieu de la foule"
     },
     {
       "id": "2121443208643407951",
@@ -4960,7 +5204,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Le chat mélange son repas de viande et de légumes"
     },
     {
       "id": "2128540195943592231",
@@ -4989,7 +5234,8 @@
       },
       "pinned": false,
       "authorPriority": true,
-      "similarity": 6
+      "similarity": 6,
+      "title_fr": "Ce chat avance sur la pointe des pattes"
     },
     {
       "id": "2122168822341960021",
@@ -5021,7 +5267,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Le lunch de ce chat avec une grosse bouteille"
     },
     {
       "id": "2131233049912512687",
@@ -5053,7 +5300,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Ce chat se délecte de son repas avec des baguettes"
     },
     {
       "id": "2121081818099470488",
@@ -5085,7 +5333,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Aujourd’hui, le chat mange des raviolis et du riz"
     },
     {
       "id": "2123620191359926553",
@@ -5117,7 +5366,8 @@
       "similarity": 8,
       "styleFields": [
         "repas"
-      ]
+      ],
+      "title_fr": "Pause déjeuner : le chat ouvre sa boîte à lunch"
     },
     {
       "id": "2138642327979593799",
@@ -5150,7 +5400,8 @@
       "funny": 6,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le chiot aide le caneton, puis c’est son tour !"
     },
     {
       "id": "2130354304833769894",
@@ -5176,7 +5427,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Pourquoi ce chat orange a-t-il la poisse ?"
     },
     {
       "id": "2129912318934814833",
@@ -5202,7 +5454,234 @@
       "funny": 6,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Ce chat fait ses courses sous la pluie au Japon"
+    },
+    {
+      "id": "2138726897190396208",
+      "url": "https://x.com/OKULDANDAHAFZL/status/2138726897190396208",
+      "author_handle": "OKULDANDAHAFZL",
+      "author_name": "OKULDAN DAHA FAZLASI",
+      "text": "Des chats habillés défilent sur un podium.",
+      "category": "chats",
+      "likes": 0,
+      "views": 1427595,
+      "duration_s": 11,
+      "created_at": "2026-12-31T20:00:02.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Les chats font un défilé de mode",
+      "original_text": "Kediler podyuma çıkmış, defile yapıyor 🐈 2024'te yapay zekâ ile hazırlanmış bir video. O günün teknolojisiyle bugünkü arasındaki farkı görmek için güzel bir örnek: İki yıl içinde kürk, ışık ve hareket ciddi biçimde gerçekçi hâle geldi.",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 12
+    },
+    {
+      "id": "2138757101082279945",
+      "url": "https://x.com/zundaneko_motti/status/2138757101082279945",
+      "author_handle": "zundaneko_motti",
+      "author_name": "ずんだ猫日和",
+      "text": "Deux chats habillés fêtent le Nouvel An dans la neige, à dos de moutons.",
+      "category": "chats",
+      "likes": 1,
+      "views": 51,
+      "duration_s": 17,
+      "created_at": "2026-12-31T22:00:03.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.0,
+      "similarity": 8,
+      "similarToPicks": true,
+      "title_fr": "Deux chats en habit de fête",
+      "original_text": "🎍明けましておめでとうございます🎍 2027年は未年🐑 羽織袴姿のずんだとまさむねから、新年のご挨拶です。 皆さまにたくさんの幸せが訪れますように。 今年もゆるりと、二匹の愉快な日常をお届けしていきます🐾 #謹賀新年 #未年 #ずんだ猫日和 #AI猫",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 14,
+      "sourceRatio": 0.5625,
+      "embedLayout": {
+        "compact": [
+          994,
+          129.39
+        ],
+        "spacious": [
+          994,
+          129.39
+        ]
+      }
+    },
+    {
+      "id": "2138923959240524143",
+      "url": "https://x.com/GOLDENCAT201/status/2138923959240524143",
+      "author_handle": "GOLDENCAT201",
+      "author_name": "GOLDEN★CAT下北沢 ふれあい保護猫ハウス",
+      "text": "Un chat prépare la soupe du Nouvel An dans sa cuisine.",
+      "category": "chats",
+      "likes": 1,
+      "views": 9,
+      "duration_s": 14,
+      "created_at": "2027-01-01T09:03:05.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 1.0,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Le chef minou prépare sa soupe",
+      "original_text": "お雑煮作り🍲 額に白富士！帆立ショウ様ことショウちゃん登場！ あけましておめでとう🎍 今年もよろしくね！ #保護猫 #猫ミーム #AI猫 #下北沢 #保護猫ハウスgoldencat",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 0,
+      "sourceRatio": 0.5625,
+      "embedLayout": {
+        "compact": [
+          873,
+          128.59
+        ],
+        "spacious": [
+          873,
+          128.59
+        ]
+      }
+    },
+    {
+      "id": "2138923771843219950",
+      "url": "https://x.com/GOLDENCAT201/status/2138923771843219950",
+      "author_handle": "GOLDENCAT201",
+      "author_name": "GOLDEN★CAT下北沢 ふれあい保護猫ハウス",
+      "text": "Des chats se disputent pour un grand bol de nouilles.",
+      "category": "chats",
+      "likes": 0,
+      "views": 6,
+      "duration_s": 19,
+      "created_at": "2027-01-01T09:02:21.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Qui va manger toutes les nouilles ?",
+      "original_text": "年越しそば争奪戦🍜🐱 「パズー、まだ食べてないよ？」 よいお年を🔔 #保護猫 #猫ミーム #AI猫 #下北沢 #保護猫ハウスGOLDENCAT",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 4
+    },
+    {
+      "id": "2138968733943320948",
+      "url": "https://x.com/mikamochi_nyan/status/2138968733943320948",
+      "author_handle": "mikamochi_nyan",
+      "author_name": "ミカン🍊とオモチ🍡",
+      "text": "Deux chats en costume traditionnel se souhaitent une bonne année.",
+      "category": "chats",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 10,
+      "created_at": "2027-01-01T12:01:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Les plus beaux habits du Nouvel An",
+      "original_text": "🍡「あけましておめでとう！」 🍊「本年も、よろしくお願いします」 🍡「ぼく、かっこいい？」 🍊「……とても、似合っています」 #AI猫 #猫動画 #ミカモチ",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 13
+    },
+    {
+      "id": "2138832593365643411",
+      "url": "https://x.com/nekocinema_jp/status/2138832593365643411",
+      "author_handle": "nekocinema_jp",
+      "author_name": "ネコシネマ",
+      "text": "Deux chats habillés pour la fête engloutissent le repas du Nouvel An.",
+      "category": "chats",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 6,
+      "created_at": "2027-01-01T03:00:02.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Deux chats engloutissent le repas du Nouvel An",
+      "original_text": "羽織袴で、おせちをいただきます🎍 #猫 #AI猫 #ネコシネマJP",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 2
     },
     {
       "id": "2139007962462994561",
@@ -5228,7 +5707,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "J’ai posé des questions à ma chatte… je regrette !"
     },
     {
       "id": "2133198765670776977",
@@ -5254,7 +5734,533 @@
       "funny": 5,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Un chat rigolo sous la neige"
+    },
+    {
+      "id": "2138776152399560794",
+      "url": "https://x.com/2Yd5aVz8SwSjN5L/status/2138776152399560794",
+      "author_handle": "2Yd5aVz8SwSjN5L",
+      "author_name": "るそー",
+      "text": "Un chat interrompt une séance de calligraphie et laisse son empreinte.",
+      "category": "chats",
+      "likes": 1,
+      "views": 18,
+      "duration_s": 16,
+      "created_at": "2026-12-31T23:15:45.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "styleFields": [
+        "#猫",
+        "#書き初め",
+        "#shorts",
+        "#猫",
+        "#茶トラ",
+        "#三毛猫",
+        "#キジトラ",
+        "#猫のいる暮らし",
+        "#ねこすたぐらむ",
+        "#猫動画",
+        "#書き初め",
+        "#お正月",
+        "#AI猫"
+      ],
+      "similarToPicks": true,
+      "title_fr": "Une patte d’artiste",
+      "original_text": "書き初めを猫に邪魔された結果、完成した一文字がこちら #猫 #書き初め #shorts あかりさんの書き初めに虎徹が肉球スタンプ🐾 あり？なし？ A：あり！今年の傑作 B：なし…書き直し #猫 #茶トラ #三毛猫 #キジトラ #猫のいる暮らし #ねこすたぐらむ #猫動画 #書き初め #お正月 #AI猫",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 6
+    },
+    {
+      "id": "2138898089322615070",
+      "url": "https://x.com/powerfm66/status/2138898089322615070",
+      "author_handle": "powerfm66",
+      "author_name": "rafet el don",
+      "text": "Deux petits chats goûtent des boissons avec des pailles.",
+      "category": "chats",
+      "likes": 0,
+      "views": 52,
+      "duration_s": 30,
+      "created_at": "2027-01-01T07:20:17.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5705,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "De petits chats très curieux",
+      "original_text": "#Italian #Napoli #cat #luca #aivideos #funny #cute 🇮🇹🍕😜😜😜 .. Grrrr Funny Little cute kitten .. 😆 😹😹😜",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 19
+    },
+    {
+      "id": "2138719337473024294",
+      "url": "https://x.com/aidadbrum/status/2138719337473024294",
+      "author_handle": "aidadbrum",
+      "author_name": "AIdad",
+      "text": "Un papa essaie de rester éveillé jusqu’à minuit, mais le chat abandonne le premier.",
+      "category": "chats",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 72,
+      "created_at": "2026-12-31T19:30:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 9,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 10,
+      "similarToPicks": true,
+      "title_fr": "Minou déclare forfait avant minuit",
+      "original_text": "funny dad stay awake midnight — POV: Dad did star jumps, cold water and a marching chant to stay awake till midnight, and the cat gave up first! 🕛🐱 Can you stay awake till midnight? AI-generated family comedy. #AIDad #FunnyDad #CatTok #NewYearsEve #DadLife",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 17
+    },
+    {
+      "id": "2138763377979924494",
+      "url": "https://x.com/onyannyan_cat/status/2138763377979924494",
+      "author_handle": "onyannyan_cat",
+      "author_name": "おにゃんにゃん🐾",
+      "text": "Un chat en tuque salue le premier matin de l’année.",
+      "category": "chats",
+      "likes": 185,
+      "views": 372,
+      "duration_s": 10,
+      "created_at": "2026-12-31T22:25:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Bonjour, nouvelle année !",
+      "original_text": "あけましておめでとうございます🎍🐾 元旦の朝、風は冷たいけれど雲の切れ間から新しい年の光✨ あったかくして、素敵な一年の始まりをお過ごしください😊 #元旦 #あけましておめでとうございます #猫さん #AI猫動画 #おはようございます",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 23
+    },
+    {
+      "id": "2138928804446044578",
+      "url": "https://x.com/1shw1/status/2138928804446044578",
+      "author_handle": "1shw1",
+      "author_name": "黒猫🐈‍⬛ | ろねこ|DuDu",
+      "text": "Un chat danse avec un poireau devant un temple.",
+      "category": "chats",
+      "likes": 6,
+      "views": 113,
+      "duration_s": 15,
+      "created_at": "2027-01-01T09:22:21.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "La danse du poireau",
+      "original_text": "あけましておめでとうございます！🎍 浅草寺・雷門の前で、ネギを持って踊るドゥドゥです🐱 ようこそ、2027年！今年もよろしくお願いします✨ #あけましておめでとう #浅草寺 #雷門 #猫 #AI猫",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 21
+    },
+    {
+      "id": "2138754723192905805",
+      "url": "https://x.com/yuhkis/status/2138754723192905805",
+      "author_handle": "yuhkis",
+      "author_name": "白石 優旗",
+      "text": "Un chat et un mouton célèbrent ensemble l’année du mouton.",
+      "category": "chats",
+      "likes": 1,
+      "views": 25,
+      "duration_s": 12,
+      "created_at": "2026-12-31T21:50:36.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Le chat et le mouton font la fête",
+      "original_text": "あけましておめでとうございます🎍 今年は我が家のニャンと干支の羊をAIでコラボさせてみました🐱🐏 #あけましておめでとう #猫 #ai動画",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 24
+    },
+    {
+      "id": "2138923291209523304",
+      "url": "https://x.com/GOLDENCAT201/status/2138923291209523304",
+      "author_handle": "GOLDENCAT201",
+      "author_name": "GOLDEN★CAT下北沢 ふれあい保護猫ハウス",
+      "text": "Un chat très enthousiaste aide à préparer la fête.",
+      "category": "chats",
+      "likes": 1,
+      "views": 7,
+      "duration_s": 13,
+      "created_at": "2027-01-01T09:00:26.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Minou est un peu trop enthousiaste",
+      "original_text": "おしょうがツー！！🎍🐱 ピンガくん、テンション上がりすぎww #保護猫 #猫ミーム #AI猫 #下北沢 #保護猫ハウスgoldencat",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 5
+    },
+    {
+      "id": "2138791027557192012",
+      "url": "https://x.com/Pequeno02062974/status/2138791027557192012",
+      "author_handle": "Pequeno02062974",
+      "author_name": "Vídeo Viral",
+      "text": "Plusieurs chats dansent à leur façon.",
+      "category": "chats",
+      "likes": 0,
+      "views": 15,
+      "duration_s": 36,
+      "created_at": "2027-01-01T00:14:52.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "pt",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.7531,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Chaque chat danse à sa façon",
+      "original_text": "Quando a idade chega #ia #animais #gatos",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 22
+    },
+    {
+      "id": "2138908093299794099",
+      "url": "https://x.com/nekocinema_jp/status/2138908093299794099",
+      "author_handle": "nekocinema_jp",
+      "author_name": "ネコシネマ",
+      "text": "Des chats en tenue de fête dévorent des plats énormes.",
+      "category": "chats",
+      "likes": 0,
+      "views": 5,
+      "duration_s": 62,
+      "created_at": "2027-01-01T08:00:03.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Une montagne de nourriture pour les minous",
+      "original_text": "山盛り爆食いまとめ①🍚 #猫 #AI猫 #茶トラ #猫好きさんとつながりたい",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 1
+    },
+    {
+      "id": "2138857316648952043",
+      "url": "https://x.com/KuaiLip96353/status/2138857316648952043",
+      "author_handle": "KuaiLip96353",
+      "author_name": "Lip Kuai",
+      "text": "Deux chats font des raviolis sous les feux d’artifice du Nouvel An.",
+      "category": "chats",
+      "likes": 0,
+      "views": 4,
+      "duration_s": 10,
+      "created_at": "2027-01-01T04:38:16.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Deux chats préparent des raviolis",
+      "original_text": "Two cats making dumplings for New Year's Eve 🐱🥟🎆 Happy New Year! #newyear #aicat #cuteanimals",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 3
+    },
+    {
+      "id": "2138802393496133787",
+      "url": "https://x.com/nekocinema_jp/status/2138802393496133787",
+      "author_handle": "nekocinema_jp",
+      "author_name": "ネコシネマ",
+      "text": "Un chat ninja apparaît dans un temple enneigé.",
+      "category": "chats",
+      "likes": 0,
+      "views": 2,
+      "duration_s": 10,
+      "created_at": "2027-01-01T01:00:02.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Le chat ninja et le bonhomme de neige",
+      "original_text": "猫忍者、現る⛄ #猫 #AI猫 #茶トラ #猫好きさんとつながりたい #忍者 #雪だるま",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 10
+    },
+    {
+      "id": "2139074175746904486",
+      "url": "https://x.com/tinydoorkitties/status/2139074175746904486",
+      "author_handle": "tinydoorkitties",
+      "author_name": "TINY DOOR KITTIES",
+      "text": "De petits chats se retrouvent couverts de farine.",
+      "category": "chats",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 10,
+      "created_at": "2027-01-01T19:00:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Un énorme sac de farine",
+      "original_text": "🌾 Flour Bag at the tiny door! What would you do? 👇 AI-generated #cat #kitten #fyp #viral #TinyDoorKitties",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 11
+    },
+    {
+      "id": "2138877883204702276",
+      "url": "https://x.com/nekocinema_jp/status/2138877883204702276",
+      "author_handle": "nekocinema_jp",
+      "author_name": "ネコシネマ",
+      "text": "Des chats en tenue traditionnelle sonnent des clochettes devant un sanctuaire.",
+      "category": "chats",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 8,
+      "created_at": "2027-01-01T06:00:00.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Deux chats font sonner les clochettes",
+      "original_text": "巫女さん、鈴を鳴らして⛩️ #猫 #AI猫 #茶トラ #猫好きさんとつながりたい #巫女 #お正月",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 15
+    },
+    {
+      "id": "2138840141498315129",
+      "url": "https://x.com/mugi_cat_daily/status/2138840141498315129",
+      "author_handle": "mugi_cat_daily",
+      "author_name": "むぎの毎日",
+      "text": "Un chat rencontre ses doubles dans le corridor.",
+      "category": "chats",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 13,
+      "created_at": "2027-01-01T03:30:02.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Un chat, deux chats, trois chats ?",
+      "original_text": "廊下を歩いてたら、自分が2匹も増えてました🐾 見つめ合って、しばらく固まって、それぞれ帰っていきました…／元ネタ: Meet Your Clones（AI生成動画です） #AI猫 #むぎの毎日",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 7
+    },
+    {
+      "id": "2138787295901917671",
+      "url": "https://x.com/mugi_cat_daily/status/2138787295901917671",
+      "author_handle": "mugi_cat_daily",
+      "author_name": "むぎの毎日",
+      "text": "Un chat commence la nouvelle année emmitouflé dans sa couverture.",
+      "category": "chats",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 12,
+      "created_at": "2027-01-01T00:00:02.000Z",
+      "added": "2027-01-01",
+      "addedAt": "2027-01-01T19:17:43.351Z",
+      "lang": "ja",
+      "kid_safe": true,
+      "ai_evidence": "Vérification visuelle par Testeur QA : contenu adapté aux 13 ans et plus.",
+      "funny": 4,
+      "funnySource": "heuristic",
+      "music": false,
+      "mediaRatio": 0.5625,
+      "similarity": 7,
+      "similarToPicks": true,
+      "title_fr": "Bonne année, mais laisse-moi dormir",
+      "original_text": "2027年になっても、むぎはむぎのまま🐾 カウントダウンで布団ごと2027側へ移動したけど、やることは同じ。みかん抱えて寝ます🍊 元ネタ: New Year, Same Me（AI生成動画です） #AI猫 #むぎの毎日",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      },
+      "pinned": false,
+      "authorPriority": true,
+      "newBatch": "2027-01-01-14h",
+      "newOrder": 8
     },
     {
       "id": "2138157184743784492",
@@ -5280,7 +6286,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La journée malchanceuse de la hyène"
     },
     {
       "id": "2137704943415095696",
@@ -5306,7 +6313,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La grenouille file, les hyènes sont prises"
     },
     {
       "id": "2128366182528880931",
@@ -5332,7 +6340,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Un ours affamé et un pique-nique qui dérape"
     },
     {
       "id": "2137030184339726691",
@@ -5358,7 +6367,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le rayon rétrécisseur du coyote"
     },
     {
       "id": "2134817833984893211",
@@ -5384,7 +6394,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La maison en pain d’épice et le chat squatteur"
     },
     {
       "id": "2136630042654339573",
@@ -5410,7 +6421,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Un cadeau de Noël pour le chat… la boîte gagne"
     },
     {
       "id": "2135924531977986293",
@@ -5436,7 +6448,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La photo de Noël : le chat devient le chapeau"
     },
     {
       "id": "2136046198436122918",
@@ -5462,7 +6475,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Une plante arrosée sur la Lune, et voilà le trafic"
     },
     {
       "id": "2139047752353148954",
@@ -5499,7 +6513,8 @@
           849,
           127.51
         ]
-      }
+      },
+      "title_fr": "Papa range, mais le chat adopte la boîte"
     },
     {
       "id": "2138606363144339643",
@@ -5525,7 +6540,8 @@
       "funny": 8,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "M. Potts, une plante et un banc très bavard"
     },
     {
       "id": "1988354947432452230",
@@ -5551,7 +6567,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Une petite vidéo de chat tout en douceur"
     },
     {
       "id": "2137414567517180044",
@@ -5577,7 +6594,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "L’aventure des grenouilles dans les marais"
     },
     {
       "id": "2138771679270572251",
@@ -5614,7 +6632,8 @@
           1410,
           793.54
         ]
-      }
+      },
+      "title_fr": "Lola et Turbo Toad célèbrent l’an neuf spatial"
     },
     {
       "id": "2133555737712599218",
@@ -5651,7 +6670,8 @@
           1076,
           210.72
         ]
-      }
+      },
+      "title_fr": "Un berger allemand danse sur un quai de métro"
     },
     {
       "id": "2137708742263398739",
@@ -5677,7 +6697,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La bataille de boules de neige des grenouilles"
     },
     {
       "id": "2137404793278845260",
@@ -5703,7 +6724,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La machine antigravité fait voler le rocher !"
     },
     {
       "id": "2133488644329767355",
@@ -5740,7 +6762,8 @@
           1018,
           128.11
         ]
-      }
+      },
+      "title_fr": "Un chat déguisé en poule danse… avec une banane"
     },
     {
       "id": "2136265826617729295",
@@ -5766,7 +6789,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Des biscuits pour le père Noël… le chat a un plan"
     },
     {
       "id": "2134566937900548378",
@@ -5803,7 +6827,8 @@
           825,
           127.51
         ]
-      }
+      },
+      "title_fr": "Quatre chats dansent sans se soucier du rythme"
     },
     {
       "id": "2135550509620805950",
@@ -5829,7 +6854,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Il emballe un cadeau, le chat l’emballe aussi"
     },
     {
       "id": "2135588758904856768",
@@ -5866,7 +6892,8 @@
           945,
           127.72
         ]
-      }
+      },
+      "title_fr": "Une tortue rejoint les chats qui dansent sur scène"
     },
     {
       "id": "2129432268909519168",
@@ -5903,7 +6930,8 @@
           801,
           127.31
         ]
-      }
+      },
+      "title_fr": "Un petit chiot rêve de manger un croissant"
     },
     {
       "id": "2134138525587247354",
@@ -5929,7 +6957,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Les lumières de Noël emmêlées, le chat approuve"
     },
     {
       "id": "2132645961100869665",
@@ -5955,7 +6984,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Ce cadeau pour chat tourne autrement"
     },
     {
       "id": "2135019964771791066",
@@ -5985,7 +7015,8 @@
       "funny": 7,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Un petit caneton mène les éléphants comme un chef"
     },
     {
       "id": "2139029754023977206",
@@ -6022,7 +7053,8 @@
           873,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un chien et un robot font des ombres improbables"
     },
     {
       "id": "2108712163917652136",
@@ -6048,7 +7080,8 @@
       "funny": 6,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Scout, le chien qui danse avec son humain"
     },
     {
       "id": "2138649846324379867",
@@ -6074,7 +7107,8 @@
       "funny": 6,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le petit dragon et son popcorn"
     },
     {
       "id": "2138476012157518325",
@@ -6100,7 +7134,8 @@
       "funny": 6,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La course du Nouvel An du petit dragon"
     },
     {
       "id": "2114278663768441218",
@@ -6126,7 +7161,8 @@
       "funny": 6,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La danse des canards à la fête alpine"
     },
     {
       "id": "2133590895299838344",
@@ -6163,7 +7199,8 @@
           945,
           127.72
         ]
-      }
+      },
+      "title_fr": "La boîte de Noël livre trois animaux danseurs"
     },
     {
       "id": "2134863953838616783",
@@ -6200,7 +7237,8 @@
           921,
           127.72
         ]
-      }
+      },
+      "title_fr": "Trois chats en tenue de ville dansent en pros"
     },
     {
       "id": "2128815846516765148",
@@ -6237,7 +7275,8 @@
           825,
           127.72
         ]
-      }
+      },
+      "title_fr": "Un bébé éléphant se prend pour un chef cuisinier"
     },
     {
       "id": "2134455439324586217",
@@ -6263,7 +7302,8 @@
       "funny": 6,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Une guimauve de plus dans le chocolat chaud"
     },
     {
       "id": "2139023003593949620",
@@ -6300,7 +7340,8 @@
           825,
           127.31
         ]
-      }
+      },
+      "title_fr": "Un bébé pingouin glisse vers la nouvelle année"
     },
     {
       "id": "2134182027972735129",
@@ -6337,7 +7378,8 @@
           873,
           127.72
         ]
-      }
+      },
+      "title_fr": "Un robot sur Mars, une vis perdue sous le divan"
     },
     {
       "id": "2136320517976293450",
@@ -6363,7 +7405,8 @@
       "funny": 5,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Un classique de Noël avec les chats"
     },
     {
       "id": "2131894171573063754",
@@ -6400,7 +7443,8 @@
           552,
           128.15
         ]
-      }
+      },
+      "title_fr": "Mission spatiale : l’équipe des chatons pilotes"
     },
     {
       "id": "2136418615910183403",
@@ -6437,7 +7481,8 @@
           801,
           127.31
         ]
-      }
+      },
+      "title_fr": "Un chat mène la danse de cinq autres chats"
     },
     {
       "id": "2133938251937484965",
@@ -6468,7 +7513,8 @@
       "funny": 5,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Et si ce train se réveillait sur la Lune ?"
     },
     {
       "id": "2125969618477199605",
@@ -6494,7 +7540,8 @@
       "funny": 5,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Des animaux mignons fêtent l’Action de grâce"
     },
     {
       "id": "2134201285016744123",
@@ -6531,7 +7578,8 @@
           801,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un chaton cuisinier prépare de bons petits plats"
     },
     {
       "id": "2130325926278054055",
@@ -6568,7 +7616,8 @@
           777,
           127.72
         ]
-      }
+      },
+      "title_fr": "Des chatons préparent des biscuits pour leur maman"
     },
     {
       "id": "2135359717190799594",
@@ -6598,7 +7647,8 @@
       "funny": 5,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le chiot tient le parapluie pour les canetons"
     },
     {
       "id": "2139016382528598320",
@@ -6635,7 +7685,8 @@
           849,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un corgi grimpe sur les chiffres lumineux de 2027"
     },
     {
       "id": "2139015367645339720",
@@ -6672,7 +7723,8 @@
           825,
           127.51
         ]
-      }
+      },
+      "title_fr": "Une photo de chat devient une danse synchronisée"
     },
     {
       "id": "2138782700609884473",
@@ -6709,7 +7761,8 @@
           1004,
           210.72
         ]
-      }
+      },
+      "title_fr": "Quatre chiots fêtent la nouvelle année"
     },
     {
       "id": "2138806010798100967",
@@ -6735,7 +7788,8 @@
       "funny": 4,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Une valise oubliée qui refuse de rester fermée"
     },
     {
       "id": "2139021333300130154",
@@ -6772,7 +7826,8 @@
           801,
           127.31
         ]
-      }
+      },
+      "title_fr": "Des chatons bâtissent un bonhomme de neige"
     },
     {
       "id": "2135137764110713106",
@@ -6798,7 +7853,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Bruiser le chat a un message pour ses amis"
     },
     {
       "id": "2136988690249384169",
@@ -6824,7 +7880,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Trois petits chats chantent que tout ira bien"
     },
     {
       "id": "2133720347950379386",
@@ -6850,7 +7907,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Ville bâtie par les chats, dirigée par les souris"
     },
     {
       "id": "2134038618381447627",
@@ -6876,7 +7934,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Trois chats festifs partent en balade d’hiver"
     },
     {
       "id": "2135450003468615729",
@@ -6902,7 +7961,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le jukebox du petit resto des chats"
     },
     {
       "id": "2135808803564367934",
@@ -6928,7 +7988,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Ce chat voyage beaucoup : combien de maisons ?"
     },
     {
       "id": "2136571021721563602",
@@ -6954,7 +8015,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Les chats reprennent un chant de concert de Noël"
     },
     {
       "id": "2136195911357276337",
@@ -6980,7 +8042,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Les chats reviennent pour un rappel sur scène"
     },
     {
       "id": "2132282623078850632",
@@ -7006,7 +8069,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "L’étoile cassée, réparée juste avant Noël"
     },
     {
       "id": "2137356376087097855",
@@ -7032,7 +8096,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Un ami de neige, puis le vent se lève"
     },
     {
       "id": "2137957998198984737",
@@ -7058,7 +8123,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Quatre chats attendent le compte à rebours 2027"
     },
     {
       "id": "2137958588861829236",
@@ -7084,7 +8150,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Chats, chiens et lapin fêtent 2027 ensemble"
     },
     {
       "id": "2137958433588740537",
@@ -7110,7 +8177,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Quatre chiots regardent les feux de 2027"
     },
     {
       "id": "2131797140519170517",
@@ -7136,7 +8204,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le bébé panda vert qui apprend à s’aimer"
     },
     {
       "id": "2139013798774063421",
@@ -7173,7 +8242,8 @@
           849,
           127.51
         ]
-      }
+      },
+      "title_fr": "Un renard des neiges prépare du pain frais"
     },
     {
       "id": "2137737939845267964",
@@ -7203,7 +8273,8 @@
       "funny": 3,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Un bébé panda sauve un bébé lapin"
     },
     {
       "id": "2138788783646777544",
@@ -7229,7 +8300,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Bonne année de la part d’Oscar !"
     },
     {
       "id": "2136273610251645244",
@@ -7255,7 +8327,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Joyeux Noël avec Oscar et son sapin"
     },
     {
       "id": "2136266444870459532",
@@ -7281,7 +8354,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Oscar chante Douce nuit pour Noël"
     },
     {
       "id": "2136542153216319628",
@@ -7307,7 +8381,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Oscar nous offre une autre chanson de Noël"
     },
     {
       "id": "2135580652795732292",
@@ -7333,7 +8408,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le jukebox des chats, rien que pour toi"
     },
     {
       "id": "2130576976733667533",
@@ -7359,7 +8435,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": true,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Jazz et ses amis illuminent toute la vallée"
     },
     {
       "id": "2137717186412388803",
@@ -7385,7 +8462,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Toute la nuit pour atteindre le sommet"
     },
     {
       "id": "2138577182293459377",
@@ -7422,7 +8500,8 @@
           768,
           128.15
         ]
-      }
+      },
+      "title_fr": "Et si tu pouvais marcher sur la Lune ?"
     },
     {
       "id": "2133758769415000343",
@@ -7448,7 +8527,8 @@
       "funny": 2,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Sa toute première neige, pas tout seul"
     },
     {
       "id": "2135924742813081856",
@@ -7485,7 +8565,8 @@
           1694,
           876.51
         ]
-      }
+      },
+      "title_fr": "Et si les robots habitaient Mars les premiers ?"
     },
     {
       "id": "2138081237415948432",
@@ -7511,7 +8592,8 @@
       "funny": 1,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Le petit chef de gare garde l’étoile allumée"
     },
     {
       "id": "2135178872975241371",
@@ -7537,7 +8619,8 @@
       "funny": 1,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "D’un port sombre jusqu’aux étoiles"
     },
     {
       "id": "2135948302369628194",
@@ -7574,7 +8657,8 @@
           744,
           128.15
         ]
-      }
+      },
+      "title_fr": "La vie sur Mars, sous deux lunes"
     },
     {
       "id": "2135437273814495451",
@@ -7611,7 +8695,8 @@
           993,
           127.51
         ]
-      }
+      },
+      "title_fr": "Voyage à travers le système solaire"
     },
     {
       "id": "2135073122567246136",
@@ -7643,7 +8728,8 @@
       "funny": 1,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "À quoi ressemblera une base sur la Lune en 2035 ?"
     },
     {
       "id": "2136996798061257114",
@@ -7669,7 +8755,8 @@
       "funny": 1,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Et si la Lune disparaissait cette nuit ?"
     },
     {
       "id": "2134257694693282145",
@@ -7700,7 +8787,8 @@
       "funny": 1,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "Entend-on une explosion dans l’espace ?"
     },
     {
       "id": "2137958315212824846",
@@ -7726,7 +8814,8 @@
       "funny": 0,
       "funnySource": "manual",
       "music": false,
-      "pinned": false
+      "pinned": false,
+      "title_fr": "La neige tombe en silence sur un vieux temple"
     }
   ],
   "recent": {
@@ -7738,15 +8827,15 @@
       "2139025838301753687",
       "2139024183497564437",
       "2139047279277281587",
+      "2139033990090965134",
       "2139007962462994561",
+      "2139074175746904486",
       "2139047752353148954",
       "2138995216858091964",
       "2138993223670313282",
       "2139029754023977206",
       "2139023003593949620",
-      "2139016382528598320",
-      "2139015367645339720",
-      "2139012480974385634"
+      "2139016382528598320"
     ]
   },
   "authorSync": {
@@ -9315,6 +10404,16 @@
     "2059453727824847289",
     "2059122574941192626",
     "2058984848291979519",
-    "2058621344154329144"
+    "2058621344154329144",
+    "2138968506268008924",
+    "2138808896403948018",
+    "2138877883242160610",
+    "2138902473272357185"
+  ],
+  "rejectedPicks": [
+    "2138968506268008924",
+    "2138808896403948018",
+    "2138877883242160610",
+    "2138902473272357185"
   ]
 }

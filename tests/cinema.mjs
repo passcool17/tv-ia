@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
+import { chromium } from './classic-browser.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 let base=process.argv.slice(2).find(a=>!a.startsWith('--'))||'http://127.0.0.1:8901/';
@@ -197,7 +197,7 @@ try{
      cinema:document.body.classList.contains('cinema-mode'),
      fs:!!document.fullscreenElement,
      controls:getComputedStyle(document.querySelector('#controls')).display!=='none',
-     inert:document.querySelectorAll('.cinema-chrome-hidden,[inert]').length,
+     inert:[...document.querySelectorAll('.cinema-chrome-hidden,[inert]')].filter(e=>e.id!=='preload').length,
      left:document.querySelector('#embed').style.getPropertyValue('--cinema-left')
    }));
    ok(!restored.cinema&&!restored.fs&&restored.controls&&restored.inert===0&&!restored.left,

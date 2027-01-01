@@ -271,11 +271,22 @@ export function subjectReason(p) {
  return 'no-animal-subject';
 }
 
+export function isPromo(...values) {
+  const text = values.filter((v) => v != null).map(String).join('\n').normalize('NFKC');
+  return /subscri(?:be|bed|ber|bers|bing|ption|ptions)|チャンネル\s*登録|チャンネル登録|登録お願い|高評価.*(?:お願い|よろ)/iu.test(text)
+    || /follow[\s_-]*(?:for|back)(?:[\s_-]*follow)?|follow[\s_-]*me\b|follows[\s_-]*back/iu.test(text)
+    || /moneti[sz](?:e|ed|ing|ation)|mon[ée]tis(?:ation|er|é)|収益化|相互フォロー|フォロー返し|フォロバ|フォローお願い/iu.test(text)
+    || /youtube|youtu\.be|ユーチューブ/iu.test(text)
+    || /abonne(?:z)?[\s-]+(?:vous|toi)|abonne[zr]?[\s-]+(?:vous|toi)|abonne[zr]?[\s-]+[aà][\s-]+(?:ma|notre|la)|suscr[ií]b(?:ete|anse|irse)|suscr[ií]bete|abon[e][\s-]*ol|登録して|구독/iu.test(text)
+    || /(?:フォロワー|登録者).{0,12}(?:達成|記念)|\b\d[\d,.]*\s*[kK]?\s*followers\b/iu.test(text);
+}
+
 export function reviewReason(p) {
   const content = [p.caption ?? p.text ?? '', ...(p.check_fields || [])];
   const author = [p.author_name ?? p.name ?? '', p.author_handle ?? p.author ?? p.handle ?? ''];
   if (p.dino || isDinosaur(...content, ...author)) return 'dinosaur';
   if (isSuggestive(...content, ...author) || isExtraSuggestive(...content, ...author)) return 'suggestive-text';
+  if (isPromo(...content, p.text, p.caption_fr, p.original_text, p.video?.text, p.video?.original_text, ...author)) return 'promo-text';
   if (isAlcohol(...content, p.author_name ?? p.name ?? '')) return 'alcohol-text';
   if (isTurkishVulgar(...content, ...author)) return 'unsafe-text';
   if (p.sensitive || content.some((v) => BAD.test(String(v || ''))) || author.some((v) => BAD.test(String(v || '')))
@@ -286,4 +297,38 @@ export function reviewReason(p) {
 export function sortVideos(data, compareRefresh) {
   for (const v of data.videos) if (String(v.id) === PINNED_ID) v.pinned = true;
   data.videos.sort(compareRefresh);
+}
+
+// 1.3.0: every published video needs a short French title.
+const TITLE_STOP = new Set(['et','de','du','des','la','le','les','un','une','avec','à','au','aux','son','sa','ses','sur','pour','dans','en','ce','qui','leur','sans','sous','par','comme','se']);
+export function frenchTitle(text, category = 'chats') {
+  let t = String(text || '').normalize('NFKC').replace(/https?:\/\/\S+/g, ' ').replace(/#\S+/g, ' ');
+  t = t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ' ');
+  t = t.replace(/\s+/g, ' ').trim();
+  const french = /[àâçéèêëîïôùûüœ]|\b(le|la|les|un|une|des|chat|chats|chaton|et|qui|dans)\b/i.test(t);
+  if (!french || t.length < 8) {
+    const fallback = {
+      chats: 'Une vidéo de chats à découvrir',
+      animaux: 'Une vidéo d’animaux à découvrir',
+      bebes: 'Une vidéo de bébés animaux',
+      cinema: 'Une petite histoire en images',
+      espace: 'Une aventure dans l’espace',
+      absurde: 'Une scène complètement absurde',
+      musique: 'Une vidéo en musique'
+    };
+    return fallback[category] || fallback.chats;
+  }
+  if (t.length > 50) {
+    const cut = t.slice(0, 50);
+    const i = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('…'), cut.lastIndexOf(', '));
+    t = (i >= 18 ? cut.slice(0, i) : cut.slice(0, cut.lastIndexOf(' '))).trim();
+  }
+  const words = t.replace(/[.]+$/, '').split(' ');
+  while (words.length > 3 && TITLE_STOP.has(words[words.length - 1].toLowerCase())) words.pop();
+  const title = words.join(' ').replace(/[,;:–—-]+$/, '').trim();
+  if (!title || title.length > 50) return category === 'animaux' ? 'Une vidéo d’animaux à découvrir' : 'Une petite vidéo à découvrir';
+  return title;
+}
+export function missingFrenchTitle(v) {
+  return !v || typeof v.title_fr !== 'string' || !v.title_fr.trim() || v.title_fr.length > 50;
 }

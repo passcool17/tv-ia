@@ -336,6 +336,26 @@
       "width": 720,
       "height": 1280,
       "suggested_channel": "chats"
+    },
+    {
+      "id": "2138817494022287848",
+      "handle": "tanuki_nikomi",
+      "url": "https://x.com/tanuki_nikomi/status/2138817494022287848",
+      "description": "Des chats pétrissent une pâte, cuisent des aliments à la vapeur et mangent du tofu et des nouilles avec des baguettes.",
+      "duration_s": 44,
+      "width": 720,
+      "height": 1280,
+      "suggested_channel": "chats"
+    },
+    {
+      "id": "2139033990090965134",
+      "handle": "Catkingdomyfsr",
+      "url": "https://x.com/Catkingdomyfsr/status/2139033990090965134",
+      "description": "Des chats mangent des mochis pour le Nouvel An; un mochi étiré emballe un chat.",
+      "duration_s": 20,
+      "width": 720,
+      "height": 1280,
+      "suggested_channel": "chats"
     }
   ]
 }

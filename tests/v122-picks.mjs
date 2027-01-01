@@ -43,8 +43,8 @@ const video=(id,handle,extra={})=>({id,url:'https://x.com/'+handle+'/status/'+id
 try{
  for(const f of ['js/ranking.js','tools/refresh.mjs','tools/review.mjs','tools/approve.mjs','tools/pick.mjs','tools/review-pack.mjs','tools/review-pack.py','tools/search-queries.json','data/reference-picks.json'])copy(f);
  const refs=json(path.join(repo,'data/reference-picks.json'));
- ok(refs?.picks?.length===12&&new Set(refs.picks.map(p=>p.id)).size===12&&refs.picks.every(p=>p.id&&p.handle&&p.url.includes('/status/'+p.id)&&p.description),
-  'profil : 12 choix distincts avec identifiant, auteur, lien et description');
+ ok(refs?.picks?.length===14&&new Set(refs.picks.map(p=>p.id)).size===14&&refs.picks.every(p=>p.id&&p.handle&&p.url.includes('/status/'+p.id)&&p.description),
+  'profil : 14 choix distincts avec identifiant, auteur, lien et description');
  ok(!!refs?.style_profile&&['en','fr','tr','ja'].every(l=>refs.search_keywords?.[l]?.length),'profil de style et recherches multilingues');
 
  save(path.join(repo,'data/videos.json'),{

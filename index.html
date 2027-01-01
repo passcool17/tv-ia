@@ -25,6 +25,7 @@
   <meta name="twitter:description" content="Les chats IA les plus drôles, puis animaux, cinéma et absurde. Vidéo du jour, favoris, lecture façon télé.">
   <meta name="twitter:image" content="https://passcool17.github.io/tv-ia/og-card.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/plus.css">
 </head>
 <body>
   <a class="skip" href="#stage">Aller à la vidéo</a>
@@ -52,8 +53,15 @@
 
     <main class="tv" id="tv">
       <section class="stage-wrap" aria-label="Lecteur">
-        <div class="stage" id="stage" tabindex="-1">
+        <h2 class="video-title" id="videoTitle"></h2>
+        <div class="feed-toolbar" id="feedToolbar">
+          <button type="button" class="ctrl feed-toggle" id="feedToggle"></button>
+          <p class="feed-badge" id="feedBadge" hidden>Nouveau</p>
+        </div>
+        <p class="feed-toast" id="feedToast" role="status" aria-live="polite" hidden></p>
+          <div class="stage" id="stage" tabindex="-1">
           <div class="embed" id="embed"></div>
+          <div class="embed preload" id="preload" aria-hidden="true" inert></div>
           <button type="button" class="cinema-big" id="cinemaBigBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="cinema">Mode cinéma</span></button>
           <div class="stage-msg" id="stageMsg" hidden></div>
           <div class="swipe-zone left" data-swipe aria-hidden="true"></div>

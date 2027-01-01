@@ -417,6 +417,23 @@ export function createExtras(api) {
       el("p", { text: t("settingsResetHelp") }));
   }
 
+  function orderToggle() {
+    const mode = readStore("tv-ia-order", "random") === "ranked" ? "ranked" : "random";
+    const group = el("div", { class: "limit-options", id: "orderOptions", role: "group", "aria-labelledby": "orderTitle" });
+    for (const value of ["random", "ranked"]) {
+      group.append(el("button", {
+        type: "button", class: "ctrl", "data-order": value,
+        "aria-pressed": mode === value ? "true" : "false",
+        text: value === "random" ? t("orderRandom") : t("orderRanked"),
+        onclick: () => {
+          writeStore("tv-ia-order", value);
+          location.reload();
+        }
+      }));
+    }
+    return el("div", { class: "order-setting" }, el("h3", { id: "orderTitle", text: t("orderLabel") }), group);
+  }
+
   function showSettings() {
     if (!readStore(PIN_KEY, null)) { openSettings(); return; }
     const body = $("settingsBody");
@@ -443,6 +460,7 @@ export function createExtras(api) {
       options,
       el("p", { text: t("usedToday", { n: Math.floor(u.usedMs / 60000) }) }),
       el("p", { class: "credit", text: t("localOnly") }),
+      orderToggle(),
       el("div", { class: "dialog-actions" },
         el("button", { type: "button", class: "ctrl", text: t("changePin"), onclick: changePinForm }),
         el("button", { type: "button", class: "ctrl primary", id: "settingsClose", text: t("close"), onclick: () => closeDialog($("settingsDlg")) })
