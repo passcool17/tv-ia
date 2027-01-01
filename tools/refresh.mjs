@@ -24,6 +24,9 @@ if (!dumpPath) {
 }
 
 const BAD = /\b(nsfw|porn|sexy|nude|fuck|shit|gore|onlyfans|18\+)\b/i;
+// Suggestive words and song titles in captions; boundaries keep words such as Essex allowed.
+const SUGGESTIVE = /(?<![\p{L}\p{N}])(?:sexy|sexier|sexiest|sex|sexes|sexual|sexualized|sexually|sexe|sexuel(?:le)?s?|nsfw|hot[\s_-]+girls?|twerk(?:s|ing)?|onlyfans|thirst(?:y)?|lingerie|erotic[a]?|érotiques?|striptease|stripper|suggestive|suggestif)(?![\p{L}\p{N}])/iu;
+const isSuggestive = (...values) => values.some((v) => SUGGESTIVE.test(String(v || '').normalize('NFKC')));
 const AI = /(made with ai|ai[- ]generated|#aivideo|#aianimation|grok imagine|\bsora\b|\bveo\b|kling|hailuo|runway|seedance|higgsfield|latent creations|\bai\b|\bia\b)/i;
 
 function loadDump(file) {
@@ -63,12 +66,26 @@ function guessCategory(text) {
 }
 
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+const removedExisting = data.videos.filter((v) => isSuggestive(v.text, v.author_name, v.author_handle)).map((v) => v.id);
+if (removedExisting.length) {
+  const gone = new Set(removedExisting);
+  data.videos = data.videos.filter((v) => !gone.has(v.id));
+  if (data.recent?.ids) data.recent.ids = data.recent.ids.filter((id) => !gone.has(id));
+  for (const c of data.channels || []) {
+    if (Array.isArray(c.ids)) c.ids = c.ids.filter((id) => !gone.has(id));
+  }
+  if (data.daily && gone.has(data.daily.id)) {
+    const fallback = data.videos.find((v) => v.kid_safe === true);
+    data.daily = fallback ? { date: data.daily.date, id: fallback.id, reason: 'Remplacement après retrait d’une vidéo' } : null;
+  }
+}
 const known = new Map(data.videos.map((v) => [v.id, v]));
 const incoming = loadDump(dumpPath);
 const added = [];
 const skipped = [];
 for (const p of incoming) {
   if (known.has(p.id)) continue;
+  if (isSuggestive(p.text, p.name, p.handle)) { skipped.push([p.id, 'suggestive-text']); continue; }
   if (p.sensitive || BAD.test(p.text) || BAD.test(p.name)) { skipped.push([p.id, 'unsafe-text']); continue; }
   if (p.lang && !['en', 'fr', 'zxx', 'und', 'qme', 'qht'].includes(p.lang)) { skipped.push([p.id, 'lang ' + p.lang]); continue; }
   if (!AI.test(p.text) && !AI.test(p.name)) { skipped.push([p.id, 'not-clearly-ai']); continue; }

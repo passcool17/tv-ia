@@ -24,10 +24,15 @@ function t(key, vars = {}) {
 }
 
 function loadFavs() {
-  try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]").filter((x) => typeof x === "string"); }
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    const valid = Array.isArray(saved) ? [...new Set(saved.filter((x) => typeof x === "string" && byId(x)))] : [];
+    if (localStorage.getItem(FAV_KEY) !== null) saveFavs(valid);
+    return valid;
+  }
   catch { return []; }
 }
-function saveFavs() { localStorage.setItem(FAV_KEY, JSON.stringify(state.favorites)); }
+function saveFavs(list = state.favorites) { localStorage.setItem(FAV_KEY, JSON.stringify(list)); }
 
 function videos() { return state.data.videos; }
 function byId(id) { return videos().find((v) => v.id === id); }
@@ -156,6 +161,10 @@ async function renderEmbed(video) {
 
 function renderDaily() {
   const daily = state.data.daily;
+  if (daily && !byId(daily.id)) {
+    const fallback = videos().find((x) => x.kid_safe === true);
+    if (fallback) daily.id = fallback.id;
+  }
   const v = daily && byId(daily.id);
   const root = $("daily");
   if (!v) { root.hidden = true; return; }
@@ -494,6 +503,64 @@ function applyStatic() {
   $("aboutBtn").setAttribute("aria-label", t("about"));
 }
 
+
+const fitWide = matchMedia("(orientation: landscape) and (min-width: 900px) and (min-height: 501px)");
+const fitShort = matchMedia("(orientation: landscape) and (min-width: 600px) and (max-height: 500px)");
+let fitFrame = 0;
+let observedFrame = null;
+
+function fitEmbed() {
+  const box = $("embed");
+  const iframe = box.querySelector("iframe");
+  const wrap = iframe ? iframe.parentElement : null;
+  const wide = fitWide.matches;
+  const active = (wide || fitShort.matches) && !document.fullscreenElement;
+  if (!iframe || !active || !iframe.offsetHeight) {
+    box.style.height = "";
+    if (wrap) { wrap.style.transform = ""; wrap.style.transformOrigin = ""; }
+    return;
+  }
+  const style = getComputedStyle(box);
+  const padTop = parseFloat(style.paddingTop) || 0;
+  const padBottom = parseFloat(style.paddingBottom) || 0;
+  const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+  const stageTop = $("stage").getBoundingClientRect().top + window.scrollY;
+  const controls = $("controls");
+  const cs = getComputedStyle(controls);
+  const reserved = wide ? controls.offsetHeight + (parseFloat(cs.marginTop) || 0) : 0;
+  const availableH = window.innerHeight - stageTop - reserved - 10 - padTop - padBottom - 2;
+  const availableW = box.clientWidth - padX;
+  const h = iframe.offsetHeight;
+  const w = iframe.offsetWidth;
+  const scale = Math.max(0.1, Math.min(1, availableH / h, availableW / w));
+  wrap.style.transformOrigin = "top center";
+  wrap.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
+  box.style.height = Math.floor(h * scale + padTop + padBottom) + "px";
+}
+
+function scheduleFit() {
+  if (fitFrame) return;
+  fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitEmbed(); });
+}
+
+function bindFit() {
+  const box = $("embed");
+  const resize = new ResizeObserver(scheduleFit);
+  resize.observe($("controls"));
+  resize.observe($("stage"));
+  new MutationObserver(() => {
+    const iframe = box.querySelector("iframe");
+    if (iframe !== observedFrame) {
+      if (observedFrame) resize.unobserve(observedFrame);
+      observedFrame = iframe;
+      if (iframe) resize.observe(iframe);
+    }
+    scheduleFit();
+  }).observe(box, { childList: true, subtree: true });
+  window.addEventListener("resize", scheduleFit);
+  document.addEventListener("fullscreenchange", scheduleFit);
+}
+
 async function main() {
   const [strings, data] = await Promise.all([
     fetch("strings/fr.json").then((r) => r.json()),
@@ -516,6 +583,7 @@ async function main() {
   window.addEventListener("offline", () => { setOfflineBanner(); renderEmbed(current()); });
   bindSwipe();
   bindKeys();
+  bindFit();
   renderAll();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

@@ -39,3 +39,7 @@ node tools/check-embeds.mjs data/videos.json /workspace/qa/tv-ia/embed-check.jso
 Le script de rafraîchissement met aussi à jour `daily` : meilleure vidéo sûre publiée aujourd’hui (heure de Toronto), sinon meilleure vidéo sûre déjà retenue.
 
 Ne crée aucune routine.
+
+## Filtre des légendes suggestives
+
+tools/refresh.mjs rejette les nouveaux posts dont la légende ou l’auteur contient des mots suggestifs, sans tenir compte des majuscules et en respectant les limites des mots. Il retire aussi les vidéos déjà enregistrées qui correspondent à ce filtre, ainsi que leurs références dans daily et recent. Test : node tests/v111.mjs.

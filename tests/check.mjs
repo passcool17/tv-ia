@@ -31,6 +31,16 @@ fs.rmSync(tmp, { recursive: true, force: true });
 fs.cpSync(root, tmp, { recursive: true });
 const dump = path.join(tmp, 'empty-dump.json');
 fs.writeFileSync(dump, JSON.stringify({ data: [] }));
+// Deterministic dates on the test copy: five safe videos posted 12 hours ago.
+const fixturePath = path.join(tmp, 'data/videos.json');
+const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
+fixture.videos.forEach((v, i) => {
+  if (i < 5) v.created_at = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+  else if (Date.now() - new Date(v.created_at).getTime() < 8 * 3600 * 1000) {
+    v.created_at = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+  }
+});
+fs.writeFileSync(fixturePath, JSON.stringify(fixture));
 const run = spawnSync(process.execPath, [path.join(tmp, 'tools/refresh.mjs'), dump, '--since', '8h'], { encoding: 'utf8' });
 ok(run.status === 0, 'refresh --since 8h exit 0');
 const after = JSON.parse(fs.readFileSync(path.join(tmp, 'data/videos.json'), 'utf8'));

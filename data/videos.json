@@ -929,27 +929,6 @@
       }
     },
     {
-      "id": "2138719460769059219",
-      "url": "https://x.com/LikeToasters/status/2138719460769059219",
-      "author_handle": "LikeToasters",
-      "author_name": "ILikeToasters (Latent Creations)",
-      "text": "This cat is a true believer. The budget on these gets pretty high when you start smashing holes in walls of houses. Hot Chocolate- You Sexy ",
-      "category": "absurde",
-      "likes": 472,
-      "views": 3122,
-      "duration_s": 59,
-      "created_at": "2026-12-31T19:30:29.000Z",
-      "added": "2027-01-01",
-      "lang": "en",
-      "kid_safe": true,
-      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
-      "logged_out_play": {
-        "ok": true,
-        "checked": "2027-01-01",
-        "profile": "Chrome neuf, sans connexion X"
-      }
-    },
-    {
       "id": "2137030184339726691",
       "url": "https://x.com/funnyfrogstudio/status/2137030184339726691",
       "author_handle": "funnyfrogstudio",
@@ -1104,7 +1083,6 @@
     "fallback": true,
     "ids": [
       "2138788783646777544",
-      "2138719460769059219",
       "2139007962462994561",
       "2138993778765836418",
       "2138806010798100967"

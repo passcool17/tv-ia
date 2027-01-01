@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.1.0, prototype publié. Pas encore validé par le Testeur QA.
+État : version 1.1.1, prototype publié. La 1.1.0 a été testée par le Testeur QA (réussie avec réserves) ; la 1.1.1 attend sa vérification.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 24 h » (ou « Dernières 8 h »), Animaux, Cinéma, Absurde, Favoris.
@@ -28,6 +28,18 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 
 ## Mise à jour de la liste
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
+
+## Changements
+### 1.1.1 — 1er janvier 2027
+- Vidéo retirée à la demande de Pascal : sa légende citait une chanson au titre suggestif. Retirée aussi de « Dernières 24 h ». Les favoris enregistrés qui la citent sont ignorés.
+- En paysage, la carte X entière est ajustée à l’écran et placée au-dessus des commandes. Sur téléphone en paysage court, le lecteur est visible dès l’ouverture.
+- « À propos » devient un bouton à icône sur les écrans étroits, avec un nom accessible.
+- Le script de rafraîchissement rejette les légendes et titres de chansons suggestifs.
+- Cache hors ligne : tv-ia-1.1.1.
+- Tests : node tests/check.mjs, node tests/tv-remote.mjs, node tests/v111.mjs (ajouter --prove-fail à ce dernier pour vérifier que les tests détectent l’ancien état).
+
+### 1.1.0 — 1er janvier 2027
+- Mode télécommande Samsung.
 
 ## Prochaines étapes
 - Test du Testeur QA.
