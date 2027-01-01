@@ -12,7 +12,8 @@
   "prev": "Vidéo précédente",
   "next": "Vidéo suivante",
   "fullscreen": "Plein écran",
-  "exitFullscreenShort": "Quitter", "exitFullscreen": "Quitter le plein écran",
+  "exitFullscreenShort": "Quitter",
+  "exitFullscreen": "Quitter le plein écran",
   "favorite": "J’adore",
   "favorited": "Adoré",
   "autoNext": "Auto-suivant",
@@ -47,5 +48,9 @@
   "emptyRecentTitle": "Rien de récent pour l’instant",
   "emptyRecentText": "Aucune vidéo récente n’a passé les vérifications. Reviens plus tard.",
   "prevShort": "Précédente",
-  "nextShort": "Suivante"
+  "nextShort": "Suivante",
+  "phonePrev": "Préc.",
+  "phoneNext": "Suiv.",
+  "phoneAuto": "Auto",
+  "phoneFullscreen": "Agrandir"
 }

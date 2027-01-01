@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.1.2, prototype publié. La 1.1.1 a été testée par le Testeur QA (réussie avec réserves) ; la 1.1.2 attend sa vérification.
+État : version 1.1.3, prototype publié. La 1.1.1 a été testée par le Testeur QA (réussie avec réserves) ; la 1.1.3 attend sa vérification.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 24 h » (ou « Dernières 8 h »), Animaux, Cinéma, Absurde, Favoris.
@@ -33,6 +33,11 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
+### 1.1.3 — 1er janvier 2027
+- Téléphone en portrait (480 px ou moins) : lecteur en premier, petit en-tête, chaînes en bande horizontale, vidéo du jour sur une ligne sous le lecteur et commandes fixées en bas.
+- Cache hors ligne : tv-ia-1.1.3.
+- Test : node tests/phone.mjs [URL] (--prove-fail rejoue la 1.1.2).
+
 ### 1.1.2 — 1er janvier 2027
 - Retrait de la vidéo « FUNNY FROG T-REX CHASE! » et filtre permanent contre les dinosaures. Test : node tests/dinosaurs.mjs.
 - Les données de data/*.json sont chargées depuis le réseau d’abord, avec le cache en secours hors ligne. Une nouvelle liste apparaît dès le premier chargement, même si la version du service worker ne change pas.

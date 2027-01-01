@@ -291,3 +291,108 @@ body.app-fullscreen.fs-idle #stage { cursor: none; }
 }
 
 body.app-fullscreen #controls { width: min(1400px, calc(100% - 24px)); }
+.phone-ctrl-label { display: none; }
+
+/* Compact phone portrait: player first, controls fixed at the bottom. */
+@media (max-width: 480px) and (orientation: portrait) {
+  body:not(.app-fullscreen) #app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 2px 8px calc(80px + env(safe-area-inset-bottom));
+    align-items: stretch;
+  }
+  html:has(body:not(.app-fullscreen)) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body:not(.app-fullscreen) #tv,
+  body:not(.app-fullscreen) .stage-wrap,
+  body:not(.app-fullscreen) .side { display: contents; }
+  body:not(.app-fullscreen) .top {
+    order: 0; margin: 0; min-height: 0; gap: 8px;
+  }
+  body:not(.app-fullscreen) .brand { gap: 8px; }
+  body:not(.app-fullscreen) .brand-mark { width: 30px; height: 30px; }
+  body:not(.app-fullscreen) h1 { font-size: 1.35rem; line-height: 1; }
+  body:not(.app-fullscreen) .tagline { display: none; }
+  body:not(.app-fullscreen) #aboutBtn { justify-self: end; border-color: transparent; background: transparent; }
+
+  body:not(.app-fullscreen) #offline { order: 1; margin: 0; padding: 6px 8px; }
+  body:not(.app-fullscreen) #stage { order: 2; min-height: 0; border-radius: 12px; }
+  body:not(.app-fullscreen) #embed {
+    order: 2; min-height: 0; padding: 4px 24px 6px; align-items: flex-start;
+  }
+  body:not(.app-fullscreen) #embed > .twitter-tweet-rendered { margin: 0 !important; flex: none; }
+  body:not(.app-fullscreen) .swipe-zone.left,
+  body:not(.app-fullscreen) .swipe-zone.right { width: 24px; }
+  body:not(.app-fullscreen) .swipe-zone.bottom { left: 24px; right: 24px; height: 6px; }
+
+  body:not(.app-fullscreen) #channelsTitle { display: none; }
+  body:not(.app-fullscreen) #channels {
+    order: 3;
+    display: flex; flex-direction: row; flex-wrap: nowrap;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 4px;
+    gap: 8px; padding: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  body:not(.app-fullscreen) #channels .channel {
+    flex: 0 0 auto; width: auto;
+    min-height: 44px; border-radius: 999px;
+    padding: 0 14px; font-size: .95rem;
+    white-space: nowrap; scroll-snap-align: start;
+  }
+  body:not(.app-fullscreen) #recentUpdated { order: 4; margin: 0; }
+
+  body:not(.app-fullscreen) #daily { order: 5; margin: 0; }
+  body:not(.app-fullscreen) .daily-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px; padding: 2px 4px 2px 10px; border-radius: 12px;
+  }
+  body:not(.app-fullscreen) .daily-card > div {
+    display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden;
+  }
+  body:not(.app-fullscreen) .daily-card .kicker { flex: none; margin: 0; font-size: .85rem; }
+  body:not(.app-fullscreen) .daily-card h2 {
+    display: block; min-width: 0; margin: 0;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font-size: .95rem; line-height: 1.2;
+  }
+  body:not(.app-fullscreen) .daily-card .daily-date,
+  body:not(.app-fullscreen) .daily-card .daily-credit {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  body:not(.app-fullscreen) #dailyWatch {
+    min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: .95rem;
+  }
+
+  body:not(.app-fullscreen) #autonext { order: 6; margin: 0; }
+  body:not(.app-fullscreen) #meta { order: 7; margin: 4px 0 0; }
+  body:not(.app-fullscreen) #listTitle { order: 8; margin: 10px 0 0; }
+  body:not(.app-fullscreen) #playlist { order: 9; margin: 0; }
+  body:not(.app-fullscreen) #emptyFav { order: 9; margin: 0; }
+  body:not(.app-fullscreen) .hint { order: 10; margin: 4px 0 0; }
+
+  body:not(.app-fullscreen) #controls {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px; margin: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  body:not(.app-fullscreen) #controls .ctrl {
+    position: relative; min-width: 0; min-height: 56px;
+    padding: 4px 2px; gap: 2px;
+    flex-direction: column; border-radius: 10px;
+  }
+  body:not(.app-fullscreen) #controls .ctrl svg { width: 22px; height: 22px; }
+  body:not(.app-fullscreen) #controls .has-phone-label .ctrl-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  body:not(.app-fullscreen) #controls .ctrl-label,
+  body:not(.app-fullscreen) #controls .phone-ctrl-label {
+    font-size: .75rem; line-height: 1.1; white-space: nowrap;
+  }
+  body:not(.app-fullscreen) #controls .phone-ctrl-label { display: block; font-weight: 650; }
+}

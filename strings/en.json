@@ -12,7 +12,8 @@
   "prev": "Previous video",
   "next": "Next video",
   "fullscreen": "Full screen",
-  "exitFullscreenShort": "Exit", "exitFullscreen": "Exit full screen",
+  "exitFullscreenShort": "Exit",
+  "exitFullscreen": "Exit full screen",
   "favorite": "Love it",
   "favorited": "Loved",
   "autoNext": "Auto-next",
@@ -47,5 +48,9 @@
   "emptyRecentTitle": "Nothing recent yet",
   "emptyRecentText": "No recent video passed the checks. Come back later.",
   "prevShort": "Previous",
-  "nextShort": "Next"
+  "nextShort": "Next",
+  "phonePrev": "Prev",
+  "phoneNext": "Next",
+  "phoneAuto": "Auto",
+  "phoneFullscreen": "Full"
 }

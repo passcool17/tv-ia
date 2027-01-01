@@ -577,10 +577,24 @@ function applyStatic() {
   $("nextBtn").setAttribute("aria-label", t("next"));
   $("fsBtn").setAttribute("aria-label", t("fullscreen"));
   $("aboutBtn").setAttribute("aria-label", t("about"));
+  $("autoBtn").setAttribute("aria-label", state.auto ? t("autoOn") : t("autoOff"));
+  for (const [id, key] of [["prevBtn", "phonePrev"], ["nextBtn", "phoneNext"], ["autoBtn", "phoneAuto"], ["fsBtn", "phoneFullscreen"]]) {
+    const button = $(id);
+    let label = button.querySelector(".phone-ctrl-label");
+    if (!label) {
+      label = document.createElement("span");
+      label.className = "phone-ctrl-label";
+      label.setAttribute("aria-hidden", "true");
+      button.append(label);
+    }
+    label.textContent = t(key);
+    button.classList.add("has-phone-label");
+  }
 }
 
 
 const fitWide = matchMedia("(orientation: landscape) and (min-width: 900px) and (min-height: 501px)");
+const fitPhone = matchMedia("(max-width: 480px) and (orientation: portrait)");
 const fitShort = matchMedia("(orientation: landscape) and (min-width: 600px) and (max-height: 500px)");
 let fitFrame = 0;
 let observedFrame = null;
@@ -610,7 +624,8 @@ function fitEmbed() {
     wrap.style.width = wrap.dataset.fsWidth;
     delete wrap.dataset.fsWidth;
   }
-  const active = (wide || fitShort.matches) && !document.fullscreenElement;
+  const phone = fitPhone.matches;
+  const active = (wide || fitShort.matches || phone) && !document.fullscreenElement;
   if (!iframe || !active || !iframe.offsetHeight) {
     box.style.height = "";
     if (wrap) { wrap.style.transform = ""; wrap.style.transformOrigin = ""; }
@@ -623,7 +638,7 @@ function fitEmbed() {
   const stageTop = $("stage").getBoundingClientRect().top + window.scrollY;
   const controls = $("controls");
   const cs = getComputedStyle(controls);
-  const reserved = wide ? controls.offsetHeight + (parseFloat(cs.marginTop) || 0) : 0;
+  const reserved = (wide || phone) ? controls.offsetHeight + (parseFloat(cs.marginTop) || 0) : 0;
   const availableH = window.innerHeight - stageTop - reserved - 10 - padTop - padBottom - 2;
   const availableW = box.clientWidth - padX;
   const h = iframe.offsetHeight;
