@@ -1,0 +1,437 @@
+const FAV_KEY = "tv-ia-favorites";
+const AUTO_KEY = "tv-ia-autonext";
+const DEFAULT_SECONDS = 30;
+
+const state = {
+  data: null,
+  strings: {},
+  channel: "chats",
+  index: 0,
+  favorites: [],
+  auto: false,
+  timer: null,
+  tick: null,
+  remaining: 0,
+  widgetsReady: null,
+};
+
+const $ = (id) => document.getElementById(id);
+
+function t(key, vars = {}) {
+  let s = state.strings[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) s = s.replaceAll("{" + k + "}", String(v));
+  return s;
+}
+
+function loadFavs() {
+  try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]").filter((x) => typeof x === "string"); }
+  catch { return []; }
+}
+function saveFavs() { localStorage.setItem(FAV_KEY, JSON.stringify(state.favorites)); }
+
+function videos() { return state.data.videos; }
+function byId(id) { return videos().find((v) => v.id === id); }
+
+function channelVideos(channel = state.channel) {
+  if (channel === "favoris") return state.favorites.map(byId).filter(Boolean);
+  if (channel === "recent") {
+    const ids = state.data.recent?.ids || [];
+    return ids.map(byId).filter((v) => v && v.kid_safe !== false);
+  }
+  return videos().filter((v) => v.category === channel);
+}
+
+function recentLabel() {
+  const h = state.data.recent?.windowHours === 8 ? 8 : 24;
+  return t(h === 8 ? "ch_recent8" : "ch_recent24");
+}
+
+function torontoTime(iso) {
+  if (!iso) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "America/Toronto" }).formatToParts(new Date(iso));
+  const hh = parts.find((x) => x.type === "hour")?.value ?? "00";
+  const mm = parts.find((x) => x.type === "minute")?.value ?? "00";
+  return hh.padStart(2, "0") + ":" + mm.padStart(2, "0");
+}
+
+function current() {
+  const list = channelVideos();
+  if (!list.length) return null;
+  if (state.index >= list.length) state.index = 0;
+  if (state.index < 0) state.index = list.length - 1;
+  return list[state.index];
+}
+
+function formatDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+function loadWidgets() {
+  if (state.widgetsReady) return state.widgetsReady;
+  state.widgetsReady = new Promise((resolve, reject) => {
+    if (window.twttr && window.twttr.widgets) { resolve(window.twttr); return; }
+    const s = document.createElement("script");
+    s.src = "https://platform.twitter.com/widgets.js";
+    s.async = true;
+    s.onload = () => {
+      if (window.twttr && window.twttr.ready) window.twttr.ready(() => resolve(window.twttr));
+      else resolve(window.twttr);
+    };
+    s.onerror = () => reject(new Error("widgets"));
+    document.head.appendChild(s);
+  });
+  return state.widgetsReady;
+}
+
+function stopAuto() {
+  clearTimeout(state.timer);
+  clearInterval(state.tick);
+  state.timer = null;
+  state.tick = null;
+  $("autonext").hidden = true;
+}
+
+function startAuto(video) {
+  stopAuto();
+  if (!state.auto || !video) return;
+  const seconds = video.duration_s && video.duration_s > 0 ? Math.min(Math.max(video.duration_s + 3, 8), 240) : DEFAULT_SECONDS;
+  state.remaining = seconds;
+  $("autonext").hidden = false;
+  $("countdownText").textContent = t("countdown", { s: state.remaining });
+  state.tick = setInterval(() => {
+    state.remaining -= 1;
+    if (state.remaining < 0) state.remaining = 0;
+    $("countdownText").textContent = t("countdown", { s: state.remaining });
+  }, 1000);
+  state.timer = setTimeout(() => { stopAuto(); step(1); }, seconds * 1000);
+}
+
+function setOfflineBanner() {
+  const off = !navigator.onLine;
+  const el = $("offline");
+  el.hidden = !off;
+  el.textContent = t("offline") + " " + t("offlineHint");
+}
+
+async function renderEmbed(video) {
+  const box = $("embed");
+  const msg = $("stageMsg");
+  box.replaceChildren();
+  msg.hidden = true;
+  if (!video) return;
+  if (!navigator.onLine) {
+    msg.hidden = false;
+    msg.textContent = t("offline");
+    return;
+  }
+  msg.hidden = false;
+  msg.textContent = t("loading");
+  const bq = document.createElement("blockquote");
+  bq.className = "twitter-tweet";
+  bq.setAttribute("data-theme", "dark");
+  bq.setAttribute("data-dnt", "true");
+  const a = document.createElement("a");
+  a.href = video.url;
+  a.textContent = video.url;
+  bq.appendChild(a);
+  box.appendChild(bq);
+  try {
+    const twttr = await loadWidgets();
+    if (current()?.id !== video.id) return;
+    try { await twttr.widgets.load(box); } catch { /* X peut signaler une erreur interne même si l’iframe est là */ }
+    let iframe = box.querySelector("iframe");
+    for (let i = 0; i < 16 && !iframe; i++) {
+      await new Promise((r) => setTimeout(r, 250));
+      iframe = box.querySelector("iframe");
+    }
+    if (current()?.id !== video.id) return;
+    if (!iframe) throw new Error("no iframe");
+    msg.hidden = true;
+  } catch {
+    msg.hidden = false;
+    msg.textContent = navigator.onLine ? t("embedFail") : t("offline");
+  }
+}
+
+function renderDaily() {
+  const daily = state.data.daily;
+  const v = daily && byId(daily.id);
+  const root = $("daily");
+  if (!v) { root.hidden = true; return; }
+  root.hidden = false;
+  root.replaceChildren();
+  const card = document.createElement("div");
+  card.className = "daily-card";
+  const text = document.createElement("div");
+  const k = document.createElement("p");
+  k.className = "kicker";
+  k.id = "dailyKicker";
+  k.textContent = t("dailyKicker");
+  const h = document.createElement("h2");
+  h.textContent = v.text || t("videoOf");
+  const date = document.createElement("p");
+  date.className = "daily-date";
+  date.id = "dailyDate";
+  date.dateTime = daily.date;
+  date.textContent = formatDate(daily.date);
+  const credit = document.createElement("p");
+  credit.className = "daily-credit";
+  credit.textContent = t("credit") + " @" + v.author_handle;
+  text.append(k, h, date, credit);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "daily-watch";
+  btn.id = "dailyWatch";
+  btn.textContent = t("dailyWatch");
+  btn.addEventListener("click", () => {
+    state.channel = v.category;
+    const list = channelVideos();
+    state.index = Math.max(0, list.findIndex((x) => x.id === v.id));
+    renderAll();
+    $("stage").focus({ preventScroll: true });
+    $("stage").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  card.append(text, btn);
+  root.append(card);
+}
+
+function renderChannels() {
+  const root = $("channels");
+  root.replaceChildren();
+  const ids = ["chats", "recent", "animaux", "cinema", "absurde", "favoris"];
+  for (const id of ids) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "channel";
+    b.setAttribute("role", "tab");
+    b.dataset.channel = id;
+    b.setAttribute("aria-selected", state.channel === id ? "true" : "false");
+    const n = channelVideos(id).length;
+    const label = id === "recent" ? recentLabel() : t("ch_" + id);
+    b.textContent = label + " · " + n;
+    b.addEventListener("click", () => {
+      state.channel = id;
+      state.index = 0;
+      renderAll();
+    });
+    root.append(b);
+  }
+}
+
+function renderPlaylist() {
+  const list = channelVideos();
+  const ol = $("playlist");
+  const empty = $("emptyFav");
+  ol.replaceChildren();
+  empty.hidden = true;
+  if (state.channel === "favoris" && list.length === 0) {
+    empty.hidden = false;
+    empty.replaceChildren();
+    const h = document.createElement("h3");
+    h.textContent = t("emptyFavTitle");
+    const p = document.createElement("p");
+    p.textContent = t("emptyFavText");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "daily-watch";
+    b.textContent = t("emptyFavAction");
+    b.addEventListener("click", () => { state.channel = "chats"; state.index = 0; renderAll(); });
+    empty.append(h, p, b);
+    return;
+  }
+  document.getElementById("recentUpdated")?.remove();
+  if (state.channel === "recent") {
+    const note = document.createElement("p");
+    note.className = "credit";
+    note.id = "recentUpdated";
+    note.textContent = t("updatedAt", { time: torontoTime(state.data.recent?.updatedAt) });
+    ol.before(note);
+  }
+  list.forEach((v, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.id = v.id;
+    if (i === state.index) b.setAttribute("aria-current", "true");
+    const title = document.createElement("span");
+    title.className = "t";
+    title.textContent = v.text || ("@" + v.author_handle);
+    const c = document.createElement("span");
+    c.className = "c";
+    c.textContent = "@" + v.author_handle + " · " + (i + 1);
+    b.append(title, c);
+    b.addEventListener("click", () => { state.index = i; renderAll(); });
+    li.append(b);
+    ol.append(li);
+  });
+}
+
+function renderMeta() {
+  const v = current();
+  const meta = $("meta");
+  meta.replaceChildren();
+  const fav = $("favBtn");
+  if (!v) {
+    fav.disabled = true;
+    $("prevBtn").disabled = true;
+    $("nextBtn").disabled = true;
+    return;
+  }
+  fav.disabled = false;
+  $("prevBtn").disabled = false;
+  $("nextBtn").disabled = false;
+  const h = document.createElement("h2");
+  h.id = "nowTitle";
+  h.textContent = v.text || ("@" + v.author_handle);
+  const p = document.createElement("p");
+  p.className = "credit";
+  p.append(document.createTextNode(t("credit") + " "));
+  const a = document.createElement("a");
+  a.href = v.url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = "@" + v.author_handle;
+  p.append(a, document.createTextNode(" · " + (v.author_name || "")));
+  const pos = document.createElement("p");
+  pos.className = "credit num";
+  pos.id = "position";
+  const list = channelVideos();
+  pos.textContent = t("position", { i: state.index + 1, n: list.length });
+  meta.append(h, p, pos);
+  const loved = state.favorites.includes(v.id);
+  fav.setAttribute("aria-pressed", loved ? "true" : "false");
+  $("favLabel").textContent = loved ? t("favorited") : t("favorite");
+  fav.setAttribute("aria-label", loved ? t("favorited") : t("favorite"));
+}
+
+function renderAll() {
+  renderDaily();
+  renderChannels();
+  renderPlaylist();
+  renderMeta();
+  const v = current();
+  renderEmbed(v);
+  startAuto(v);
+  setOfflineBanner();
+}
+
+function step(dir) {
+  const list = channelVideos();
+  if (!list.length) return;
+  state.index = (state.index + dir + list.length) % list.length;
+  renderAll();
+  navigator.vibrate?.(10);
+}
+
+function toggleFav() {
+  const v = current();
+  if (!v) return;
+  if (state.favorites.includes(v.id)) state.favorites = state.favorites.filter((id) => id !== v.id);
+  else state.favorites = [v.id, ...state.favorites];
+  saveFavs();
+  navigator.vibrate?.(10);
+  renderChannels();
+  renderPlaylist();
+  renderMeta();
+}
+
+function bindSwipe() {
+  let startY = 0;
+  let startX = 0;
+  let tracking = false;
+  for (const zone of document.querySelectorAll("[data-swipe]")) {
+    zone.addEventListener("pointerdown", (e) => {
+      tracking = true;
+      startY = e.clientY;
+      startX = e.clientX;
+      zone.setPointerCapture?.(e.pointerId);
+    });
+    zone.addEventListener("pointerup", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dy = e.clientY - startY;
+      const dx = e.clientX - startX;
+      if (Math.abs(dy) < 56 || Math.abs(dy) < Math.abs(dx)) return;
+      step(dy < 0 ? 1 : -1);
+    });
+    zone.addEventListener("pointercancel", () => { tracking = false; });
+  }
+}
+
+function bindKeys() {
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("dialog, input, textarea")) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    else if (e.key === " " || e.code === "Space") {
+      if (e.target.closest("button")) return;
+      e.preventDefault();
+      toggleAuto();
+    }
+  });
+}
+
+function toggleAuto() {
+  state.auto = !state.auto;
+  localStorage.setItem(AUTO_KEY, state.auto ? "1" : "0");
+  $("autoBtn").setAttribute("aria-pressed", state.auto ? "true" : "false");
+  $("autoBtn").setAttribute("aria-label", state.auto ? t("autoOn") : t("autoOff"));
+  startAuto(current());
+}
+
+async function toggleFs() {
+  const el = $("stage");
+  try {
+    if (!document.fullscreenElement) await el.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch { /* fullscreen may be blocked */ }
+}
+
+function applyStatic() {
+  document.title = t("appName") + " · " + t("tagline");
+  $("appName").textContent = t("appName");
+  $("tagline").textContent = t("tagline");
+  $("aboutLabel").textContent = t("about");
+  $("channelsTitle").textContent = t("channels");
+  $("listTitle").textContent = t("listTitle");
+  $("aboutTitle").textContent = t("about");
+  $("aboutText").textContent = t("aboutText");
+  $("kidsNote").textContent = t("kidsNote");
+  $("aboutClose").textContent = t("close");
+  $("cancelAuto").textContent = t("cancelAuto");
+  $("hint").textContent = t("hintSwipe") + " " + t("hintKeys");
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  $("prevBtn").setAttribute("aria-label", t("prev"));
+  $("nextBtn").setAttribute("aria-label", t("next"));
+  $("fsBtn").setAttribute("aria-label", t("fullscreen"));
+  $("aboutBtn").setAttribute("aria-label", t("about"));
+}
+
+async function main() {
+  const [strings, data] = await Promise.all([
+    fetch("strings/fr.json").then((r) => r.json()),
+    fetch("data/videos.json").then((r) => r.json()),
+  ]);
+  state.strings = strings;
+  state.data = data;
+  state.favorites = loadFavs();
+  state.auto = localStorage.getItem(AUTO_KEY) === "1";
+  applyStatic();
+  $("autoBtn").setAttribute("aria-pressed", state.auto ? "true" : "false");
+  $("prevBtn").addEventListener("click", () => step(-1));
+  $("nextBtn").addEventListener("click", () => step(1));
+  $("favBtn").addEventListener("click", toggleFav);
+  $("autoBtn").addEventListener("click", toggleAuto);
+  $("fsBtn").addEventListener("click", toggleFs);
+  $("cancelAuto").addEventListener("click", () => { state.auto = false; localStorage.setItem(AUTO_KEY, "0"); $("autoBtn").setAttribute("aria-pressed", "false"); stopAuto(); });
+  $("aboutBtn").addEventListener("click", () => $("aboutDlg").showModal());
+  window.addEventListener("online", () => { setOfflineBanner(); renderEmbed(current()); });
+  window.addEventListener("offline", () => { setOfflineBanner(); renderEmbed(current()); });
+  bindSwipe();
+  bindKeys();
+  renderAll();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+main();

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TV IA · les meilleures vidéos IA de X</title>
+  <meta name="description" content="TV IA : les meilleures vidéos générées par IA publiées sur X, les chats drôles en premier. Lecteur officiel de X, crédit de chaque auteur.">
+  <meta name="theme-color" content="#14161c">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="canonical" href="https://passcool17.github.io/tv-ia/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TV IA">
+  <meta property="og:title" content="TV IA · les meilleures vidéos IA de X">
+  <meta property="og:description" content="Les chats IA les plus drôles, puis animaux, cinéma et absurde. Vidéo du jour, favoris, lecture façon télé.">
+  <meta property="og:url" content="https://passcool17.github.io/tv-ia/">
+  <meta property="og:image" content="https://passcool17.github.io/tv-ia/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TV IA · les meilleures vidéos IA de X">
+  <meta name="twitter:description" content="Les chats IA les plus drôles, puis animaux, cinéma et absurde. Vidéo du jour, favoris, lecture façon télé.">
+  <meta name="twitter:image" content="https://passcool17.github.io/tv-ia/og-card.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#stage">Aller à la vidéo</a>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 17v14l12-7z" fill="currentColor"/><path d="M16 6l6 5M32 6l-6 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <div>
+          <h1 id="appName">TV IA</h1>
+          <p class="tagline" id="tagline"></p>
+        </div>
+      </div>
+      <button class="icon-btn" id="aboutBtn" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="aboutLabel">À propos</span>
+      </button>
+    </header>
+
+    <p class="offline" id="offline" role="status" hidden></p>
+
+    <section class="daily" id="daily" aria-labelledby="dailyKicker"></section>
+
+    <main class="tv" id="tv">
+      <section class="stage-wrap" aria-label="Lecteur">
+        <div class="stage" id="stage" tabindex="-1">
+          <div class="embed" id="embed"></div>
+          <div class="stage-msg" id="stageMsg" hidden></div>
+          <div class="swipe-zone left" data-swipe aria-hidden="true"></div>
+          <div class="swipe-zone right" data-swipe aria-hidden="true"></div>
+          <div class="swipe-zone bottom" data-swipe aria-hidden="true"></div>
+        </div>
+        <div class="meta" id="meta"></div>
+        <div class="controls" id="controls">
+          <button class="ctrl" id="prevBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-8 6 8 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="ctrl-label" data-i18n="prevShort">Précédente</span>
+          </button>
+          <button class="ctrl" id="nextBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l8 6-8 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="ctrl-label" data-i18n="nextShort">Suivante</span>
+          </button>
+          <button class="ctrl fav" id="favBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span class="ctrl-label" id="favLabel">J’adore</span>
+          </button>
+          <button class="ctrl" id="autoBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.5 5.8L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="ctrl-label" data-i18n="autoNext">Auto-suivant</span>
+          </button>
+          <button class="ctrl" id="fsBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="ctrl-label" data-i18n="fullscreen">Plein écran</span>
+          </button>
+        </div>
+        <div class="autonext" id="autonext" hidden>
+          <span id="countdownText"></span>
+          <button type="button" class="text-btn" id="cancelAuto"></button>
+        </div>
+        <p class="hint" id="hint"></p>
+      </section>
+
+      <aside class="side">
+        <h2 id="channelsTitle">Chaînes</h2>
+        <div class="channels" id="channels" role="tablist" aria-label="Chaînes"></div>
+        <h2 id="listTitle">Sur cette chaîne</h2>
+        <ol class="playlist" id="playlist"></ol>
+        <div class="empty" id="emptyFav" hidden></div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="aboutDlg">
+    <h2 id="aboutTitle">À propos</h2>
+    <p id="aboutText"></p>
+    <p id="kidsNote"></p>
+    <form method="dialog"><button class="ctrl" id="aboutClose">Fermer</button></form>
+  </dialog>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

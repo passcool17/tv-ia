@@ -1,0 +1,1113 @@
+{
+  "version": "1.0.0",
+  "updated": "2027-01-01",
+  "channels": [
+    {
+      "id": "chats",
+      "order": 1
+    },
+    {
+      "id": "animaux",
+      "order": 2
+    },
+    {
+      "id": "cinema",
+      "order": 3
+    },
+    {
+      "id": "absurde",
+      "order": 4
+    }
+  ],
+  "daily": {
+    "date": "2027-01-01",
+    "id": "2138788783646777544",
+    "reason": "Publiée le 1er janvier 2027, chats IA, fort engagement, lecture sans connexion vérifiée."
+  },
+  "videos": [
+    {
+      "id": "1988354947432452230",
+      "url": "https://x.com/tatuya01/status/1988354947432452230",
+      "author_handle": "tatuya01",
+      "author_name": "ねこやん",
+      "text": "Vidéo de chat IA",
+      "category": "chats",
+      "likes": 144681,
+      "views": 8807815,
+      "duration_s": 90,
+      "created_at": "2025-11-11T21:15:35.000Z",
+      "added": "2027-01-01",
+      "lang": "zxx",
+      "kid_safe": true,
+      "ai_evidence": "Post décrit comme « AI cat video » par des republications (8,8 M de vues sur la vidéo).",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136266444870459532",
+      "url": "https://x.com/LikeToasters/status/2136266444870459532",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Next up on the Oscar Christmas playlist is Stille Nacht, heilige Nacht. New video coming up next.",
+      "category": "chats",
+      "likes": 453,
+      "views": 18298,
+      "duration_s": 108,
+      "created_at": "2026-12-25T01:03:05.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2135137764110713106",
+      "url": "https://x.com/LikeToasters/status/2135137764110713106",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "I think Bruiser has a message for @babybeginner Andrew Gold - Thank You For Being A Friend",
+      "category": "chats",
+      "likes": 1122,
+      "views": 17095,
+      "duration_s": 56,
+      "created_at": "2026-12-21T22:18:06.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136320517976293450",
+      "url": "https://x.com/LikeToasters/status/2136320517976293450",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Oh and don't forget this Christmas classic!!",
+      "category": "chats",
+      "likes": 362,
+      "views": 16058,
+      "duration_s": 23,
+      "created_at": "2026-12-25T04:37:57.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136273610251645244",
+      "url": "https://x.com/LikeToasters/status/2136273610251645244",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Merry Christmas everyone! New video - O Christmas Tree - Oscar Edition",
+      "category": "chats",
+      "likes": 1146,
+      "views": 14361,
+      "duration_s": 124,
+      "created_at": "2026-12-25T01:31:33.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138788783646777544",
+      "url": "https://x.com/LikeToasters/status/2138788783646777544",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Happy New Year from Oscar! Thank you everyone for the support. Hope you all have a great 2027!",
+      "category": "chats",
+      "likes": 1564,
+      "views": 14323,
+      "duration_s": 136,
+      "created_at": "2027-01-01T00:05:57.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136988690249384169",
+      "url": "https://x.com/LikeToasters/status/2136988690249384169",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Don't worry about a thing. All is going to be fine. Three Little Birds - Bob Marley",
+      "category": "chats",
+      "likes": 744,
+      "views": 5845,
+      "duration_s": 58,
+      "created_at": "2026-12-27T00:53:01.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2134038618381447627",
+      "url": "https://x.com/LikeToasters/status/2134038618381447627",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Come along for a little winter wonderland adventure as our festive feline trio takes on Sleigh Ride by The Ronettes. Wishing you and your fu",
+      "category": "chats",
+      "likes": 678,
+      "views": 5029,
+      "duration_s": 60,
+      "created_at": "2026-12-18T21:30:29.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2133720347950379386",
+      "url": "https://x.com/LikeToasters/status/2133720347950379386",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "The cats built the city. The mice run it. 🐱🐭 Starship - We Built This City",
+      "category": "chats",
+      "likes": 681,
+      "views": 5026,
+      "duration_s": 74,
+      "created_at": "2026-12-18T00:25:48.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136542153216319628",
+      "url": "https://x.com/LikeToasters/status/2136542153216319628",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Another one fitting for today.",
+      "category": "chats",
+      "likes": 318,
+      "views": 4888,
+      "duration_s": 52,
+      "created_at": "2026-12-25T19:18:39.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2135450003468615729",
+      "url": "https://x.com/LikeToasters/status/2135450003468615729",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Came across this jukebox at the local cat diner. Joan Jett & the Blackhearts - I Love Rock 'N Roll",
+      "category": "chats",
+      "likes": 623,
+      "views": 3957,
+      "duration_s": 58,
+      "created_at": "2026-12-22T18:58:50.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136571021721563602",
+      "url": "https://x.com/LikeToasters/status/2136571021721563602",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Had to do this one after remembering doing this in elementary school at the Christmas concert. I had the ants in the sugar bowl part is real",
+      "category": "chats",
+      "likes": 393,
+      "views": 3212,
+      "duration_s": 51,
+      "created_at": "2026-12-25T21:13:21.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2135808803564367934",
+      "url": "https://x.com/LikeToasters/status/2135808803564367934",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "This cats seems to get around. How many homes does he have? King of the Road - Roger Miller",
+      "category": "chats",
+      "likes": 485,
+      "views": 2985,
+      "duration_s": 48,
+      "created_at": "2026-12-23T18:44:34.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136195911357276337",
+      "url": "https://x.com/LikeToasters/status/2136195911357276337",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "These cats are back for an encore by request. Joan Jett & the Blackhearts - I Love Rock 'N Roll",
+      "category": "chats",
+      "likes": 295,
+      "views": 1901,
+      "duration_s": 60,
+      "created_at": "2026-12-24T20:22:48.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2135580652795732292",
+      "url": "https://x.com/LikeToasters/status/2135580652795732292",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "Get your very own cat jukebox.",
+      "category": "chats",
+      "likes": 247,
+      "views": 1796,
+      "duration_s": 50,
+      "created_at": "2026-12-23T03:37:59.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2130354304833769894",
+      "url": "https://x.com/xAIworlds/status/2130354304833769894",
+      "author_handle": "xAIworlds",
+      "author_name": "🇽 🇦 🇮 🇼 🇴 🇷 🇱 🇩 🇸",
+      "text": "Why does the orange cat always get the worst luck?? 😭 Tag a friend having a week like this 👇 #Cats #Funny #Memes #AI",
+      "category": "chats",
+      "likes": 24,
+      "views": 763,
+      "duration_s": 60,
+      "created_at": "2026-12-08T17:30:20.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte et les mots-clics indiquent #AI.",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2133198765670776977",
+      "url": "https://x.com/Gus_Artman_AI/status/2133198765670776977",
+      "author_handle": "Gus_Artman_AI",
+      "author_name": "Gus Artman AI",
+      "text": "Funny Cat❄️🐈 \"Happy Wednesday Creators\" created with Kling AI 4.5 Draft mode + Upscaled with Topaz #WednesdayMotivation #Cat #KlingAI45Previ",
+      "category": "chats",
+      "likes": 15,
+      "views": 145,
+      "duration_s": 20,
+      "created_at": "2026-12-16T13:53:13.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « created with Kling AI ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2134817833984893211",
+      "url": "https://x.com/MovieIdeaX/status/2134817833984893211",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he tried to build a gingerbread house. the cat moved into the wreckage anyway. 🍪 Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "chats",
+      "likes": 6,
+      "views": 46,
+      "duration_s": 17,
+      "created_at": "2026-12-21T01:06:49.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136265826617729295",
+      "url": "https://x.com/MovieIdeaX/status/2136265826617729295",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he left cookies for Santa. 🍪 the cat had other plans. Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "chats",
+      "likes": 4,
+      "views": 38,
+      "duration_s": 16,
+      "created_at": "2026-12-25T01:00:37.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136630042654339573",
+      "url": "https://x.com/MovieIdeaX/status/2136630042654339573",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he bought the cat a Christmas gift. 🎁 the box won. Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "chats",
+      "likes": 4,
+      "views": 29,
+      "duration_s": 17,
+      "created_at": "2026-12-26T01:07:53.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2135550509620805950",
+      "url": "https://x.com/MovieIdeaX/status/2135550509620805950",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he tried to wrap a Christmas gift. 🎁 the cat kept him anyway. Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "chats",
+      "likes": 2,
+      "views": 28,
+      "duration_s": 18,
+      "created_at": "2026-12-23T01:38:12.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2135924531977986293",
+      "url": "https://x.com/MovieIdeaX/status/2135924531977986293",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he tried to take a Christmas card. 📸 the cat became the hat. Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "chats",
+      "likes": 4,
+      "views": 19,
+      "duration_s": 18,
+      "created_at": "2026-12-24T02:24:26.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137957998198984737",
+      "url": "https://x.com/max_dodo_max/status/2137957998198984737",
+      "author_handle": "max_dodo_max",
+      "author_name": "海龙龙在此",
+      "text": "Four cats, one cozy 2027 New Year countdown — waiting for the plate drop and a gentle head pat. Made with AI video. #AIVideo",
+      "category": "chats",
+      "likes": 0,
+      "views": 17,
+      "duration_s": 15,
+      "created_at": "2026-12-29T17:04:42.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « made with AI video ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2134455439324586217",
+      "url": "https://x.com/MovieIdeaX/status/2134455439324586217",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he only meant to add one marshmallow. the cat isn't complaining. ☕ Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "chats",
+      "likes": 3,
+      "views": 10,
+      "duration_s": 17,
+      "created_at": "2026-12-20T01:06:47.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2139007962462994561",
+      "url": "https://x.com/EStampoulaki/status/2139007962462994561",
+      "author_handle": "EStampoulaki",
+      "author_name": "Evangelia 👁️‍🗨️🌌",
+      "text": "I asked my cat few simple questions today. She answered all of them. I regret everything 😂 Visuals with Grok Imagine. Which answer hurt the ",
+      "category": "chats",
+      "likes": 7,
+      "views": 8,
+      "duration_s": 66,
+      "created_at": "2027-01-01T14:36:53.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « Visuals with Grok ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2129912318934814833",
+      "url": "https://x.com/IABossOfficiel/status/2129912318934814833",
+      "author_handle": "IABossOfficiel",
+      "author_name": "IA Boss | Astuces ChatGPT & IA",
+      "text": "Ce chat fait ses courses sous la pluie au Japon… et rien n'a été filmé 🤯 Scooter, marché aux poissons, friture maison : 15 secondes 100% IA,",
+      "category": "chats",
+      "likes": 0,
+      "views": 4,
+      "duration_s": 15,
+      "created_at": "2026-12-07T12:14:03.000Z",
+      "added": "2027-01-01",
+      "lang": "fr",
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « rien n'a été filmé », « 100 % IA ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138157184743784492",
+      "url": "https://x.com/funnyfrogstudio/status/2138157184743784492",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "HYENA'S BAD LUCK DAY! FUNNY FROG, DUCK & TIGER CHAOS! #funnyfrog #animation #funnyanimals #cartoon #aianimation",
+      "category": "animaux",
+      "likes": 125,
+      "views": 6959,
+      "duration_s": 97,
+      "created_at": "2026-12-30T06:16:12.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137704943415095696",
+      "url": "https://x.com/funnyfrogstudio/status/2137704943415095696",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "FUNNY FROG ESCAPED! HYENAS GOT CAUGHT! #funnyfrog #funnyanimals #animation #cartoon #aianimation",
+      "category": "animaux",
+      "likes": 108,
+      "views": 4846,
+      "duration_s": 74,
+      "created_at": "2026-12-29T00:19:09.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137414567517180044",
+      "url": "https://x.com/funnyfrogstudio/status/2137414567517180044",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "FUNNY FROG WETLAND ADVENTURE! #funnyfrog #funnyanimals #animation #cartoon #aianimation",
+      "category": "animaux",
+      "likes": 42,
+      "views": 3031,
+      "duration_s": 61,
+      "created_at": "2026-12-28T05:05:18.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137708742263398739",
+      "url": "https://x.com/funnyfrogstudio/status/2137708742263398739",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "FUNNY FROGS SNOW FIGHT! #funnyfrog #funnyanimals #animation #cartoon #aianimation",
+      "category": "animaux",
+      "likes": 11,
+      "views": 246,
+      "duration_s": 30,
+      "created_at": "2026-12-29T00:34:15.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138649846324379867",
+      "url": "https://x.com/funnyfrogstudio/status/2138649846324379867",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "LITTLE PI DRAGON POPCORN! #animation #funnyanimals #cartoon #aianimation #funnyanimation",
+      "category": "animaux",
+      "likes": 7,
+      "views": 174,
+      "duration_s": 45,
+      "created_at": "2026-12-31T14:53:52.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2128366182528880931",
+      "url": "https://x.com/ArloVeyn/status/2128366182528880931",
+      "author_handle": "ArloVeyn",
+      "author_name": "Arlo Veyn",
+      "text": "🐻😂 A hungry bear, a mischievous raccoon and one very cheeky squirrel! What starts as a peaceful picnic turns into 60 seconds of hilarious fo",
+      "category": "animaux",
+      "likes": 107,
+      "views": 147,
+      "duration_s": 60,
+      "created_at": "2026-12-03T05:50:15.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Animation d'animaux présentée comme vidéo IA.",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138476012157518325",
+      "url": "https://x.com/funnyfrogstudio/status/2138476012157518325",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "LITTLE PI NEW YEAR RUN! Happy New Year 2027 Made With @higgsfield #animation #funnyanimals #cartoon #aianimation #funnyanimation",
+      "category": "animaux",
+      "likes": 6,
+      "views": 109,
+      "duration_s": 62,
+      "created_at": "2026-12-31T03:23:06.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138993778765836418",
+      "url": "https://x.com/funnyfrogstudio/status/2138993778765836418",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "FUNNY FROG T-REX CHASE! Made With @higgsfield #funnyfrog #funnyanimals #animation #cartoon #aianimation",
+      "category": "animaux",
+      "likes": 3,
+      "views": 86,
+      "duration_s": 143,
+      "created_at": "2027-01-01T13:40:32.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137958588861829236",
+      "url": "https://x.com/max_dodo_max/status/2137958588861829236",
+      "author_handle": "max_dodo_max",
+      "author_name": "海龙龙在此",
+      "text": "Cats, dogs, and a bunny all ringing in 2027 together — zero chaos, maximum cozy. Made with AI video. #AIVideo",
+      "category": "animaux",
+      "likes": 0,
+      "views": 9,
+      "duration_s": 8,
+      "created_at": "2026-12-29T17:07:03.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « made with AI video ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137958433588740537",
+      "url": "https://x.com/max_dodo_max/status/2137958433588740537",
+      "author_handle": "max_dodo_max",
+      "author_name": "海龙龙在此",
+      "text": "Four pups watching the 2027 fireworks countdown together. Pure holiday warmth made with AI video. #AIVideo",
+      "category": "animaux",
+      "likes": 0,
+      "views": 5,
+      "duration_s": 8,
+      "created_at": "2026-12-29T17:06:26.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « made with AI video ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2135178872975241371",
+      "url": "https://x.com/MovieIdeaX/status/2135178872975241371",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "from one dark port to a Dyson swarm. 🛰️ Aisle Duty: Uplink — Season 1 (Complete Cut) Made with AI · Grok Imagine #AIanimation #shortfilm",
+      "category": "cinema",
+      "likes": 4,
+      "views": 63,
+      "duration_s": 221,
+      "created_at": "2026-12-22T01:01:27.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138081237415948432",
+      "url": "https://x.com/MovieIdeaX/status/2138081237415948432",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "The midnight train dropped a star. High above the clouds on Platform 0, one tiny brass stationmaster has until dawn to keep its light alive.",
+      "category": "cinema",
+      "likes": 5,
+      "views": 54,
+      "duration_s": 49,
+      "created_at": "2026-12-30T01:14:25.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137356376087097855",
+      "url": "https://x.com/MovieIdeaX/status/2137356376087097855",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he built a friend out of snow. then the wind came for it. Made with AI · Grok Imagine #AIanimation",
+      "category": "cinema",
+      "likes": 1,
+      "views": 23,
+      "duration_s": 50,
+      "created_at": "2026-12-28T01:14:04.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137717186412388803",
+      "url": "https://x.com/MovieIdeaX/status/2137717186412388803",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "All night to reach the summit. 🏔️ Made with AI · Grok Imagine #AIvideo",
+      "category": "cinema",
+      "likes": 2,
+      "views": 22,
+      "duration_s": 22,
+      "created_at": "2026-12-29T01:07:48.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2136996798061257114",
+      "url": "https://x.com/MovieIdeaX/status/2136996798061257114",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "What if the Moon disappeared tonight? Made with AI Grok Imagine #AIvideo",
+      "category": "cinema",
+      "likes": 0,
+      "views": 16,
+      "duration_s": 55,
+      "created_at": "2026-12-27T01:25:14.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2132282623078850632",
+      "url": "https://x.com/MovieIdeaX/status/2132282623078850632",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "the star broke 12 days before christmas. so he fixed it himself. ⭐ Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "cinema",
+      "likes": 4,
+      "views": 11,
+      "duration_s": 18,
+      "created_at": "2026-12-14T01:12:47.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2133758769415000343",
+      "url": "https://x.com/MovieIdeaX/status/2133758769415000343",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "his first snow ever. he didn't want to watch it alone. ❄️ Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "cinema",
+      "likes": 2,
+      "views": 9,
+      "duration_s": 17,
+      "created_at": "2026-12-18T02:58:28.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138719460769059219",
+      "url": "https://x.com/LikeToasters/status/2138719460769059219",
+      "author_handle": "LikeToasters",
+      "author_name": "ILikeToasters (Latent Creations)",
+      "text": "This cat is a true believer. The budget on these gets pretty high when you start smashing holes in walls of houses. Hot Chocolate- You Sexy ",
+      "category": "absurde",
+      "likes": 472,
+      "views": 3122,
+      "duration_s": 59,
+      "created_at": "2026-12-31T19:30:29.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Compte « Latent Creations », vidéos de chats générées par IA, republiées comme « AI cat videos ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137030184339726691",
+      "url": "https://x.com/funnyfrogstudio/status/2137030184339726691",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "THE COYOTE'S SHRINK RAY! EVERYTHING GOT SMALL! Made With Seedance 2.6 on @higgsfield #funnyanimals #animation #cartoon #aianimation #funnyan",
+      "category": "absurde",
+      "likes": 12,
+      "views": 353,
+      "duration_s": 30,
+      "created_at": "2026-12-27T03:37:54.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137404793278845260",
+      "url": "https://x.com/funnyfrogstudio/status/2137404793278845260",
+      "author_handle": "funnyfrogstudio",
+      "author_name": "Funny Froggy Studio",
+      "text": "ANTI-GRAVITY DEVICE! THE ROCK FLIES! THIS IS AMAZING! #funnyanimals #animation #cartoon #aianimation #funnyanimation",
+      "category": "absurde",
+      "likes": 6,
+      "views": 131,
+      "duration_s": 30,
+      "created_at": "2026-12-28T04:26:28.000Z",
+      "added": "2027-01-01",
+      "lang": null,
+      "kid_safe": true,
+      "ai_evidence": "Mots-clics #aianimation, « Made With Higgsfield ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2134138525587247354",
+      "url": "https://x.com/MovieIdeaX/status/2134138525587247354",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he tried to untangle the christmas lights. the cat approves the result. ✨ Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "absurde",
+      "likes": 2,
+      "views": 10,
+      "duration_s": 17,
+      "created_at": "2026-12-19T04:07:29.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2132645961100869665",
+      "url": "https://x.com/MovieIdeaX/status/2132645961100869665",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "he tried to wrap a gift for the cat. it did not go to plan. 🎁 Made with AI · Grok Imagine #AIanimation #Christmas",
+      "category": "absurde",
+      "likes": 1,
+      "views": 8,
+      "duration_s": 18,
+      "created_at": "2026-12-15T01:16:34.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138806010798100967",
+      "url": "https://x.com/MovieIdeaX/status/2138806010798100967",
+      "author_handle": "MovieIdeaX",
+      "author_name": "AI Videos",
+      "text": "Some lost luggage refuses to stay shut. A forgotten steamer trunk starts rattling on Platform 0, and Bram's brass lantern is the only calm t",
+      "category": "absurde",
+      "likes": 1,
+      "views": 5,
+      "duration_s": 49,
+      "created_at": "2027-01-01T01:14:24.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte du post dit « Made with AI · Grok Imagine ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2137958315212824846",
+      "url": "https://x.com/max_dodo_max/status/2137958315212824846",
+      "author_handle": "max_dodo_max",
+      "author_name": "海龙龙在此",
+      "text": "Snow falling over an ancient temple in complete stillness. 8 seconds of quiet Zen minimalism — made with AI video. #AIVideo",
+      "category": "absurde",
+      "likes": 0,
+      "views": 1,
+      "duration_s": 8,
+      "created_at": "2026-12-29T17:05:58.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « made with AI video ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    },
+    {
+      "id": "2138606363144339643",
+      "url": "https://x.com/mrpotts_silent/status/2138606363144339643",
+      "author_handle": "mrpotts_silent",
+      "author_name": "Mr. Potts",
+      "text": "Mr. Potts, one potted plant, and a park bench with opinions. A 15-second silent comedy. Made with AI video tools. #silentcomedy #slapstick",
+      "category": "absurde",
+      "likes": 0,
+      "views": 0,
+      "duration_s": 15,
+      "created_at": "2026-12-31T12:01:05.000Z",
+      "added": "2027-01-01",
+      "lang": "en",
+      "kid_safe": true,
+      "ai_evidence": "Le texte dit « Made with AI ».",
+      "logged_out_play": {
+        "ok": true,
+        "checked": "2027-01-01",
+        "profile": "Chrome neuf, sans connexion X"
+      }
+    }
+  ],
+  "recent": {
+    "updatedAt": "2027-01-01T10:05:00-05:00",
+    "windowHours": 24,
+    "requestedHours": 8,
+    "fallback": true,
+    "ids": [
+      "2138788783646777544",
+      "2138719460769059219",
+      "2139007962462994561",
+      "2138993778765836418",
+      "2138806010798100967"
+    ]
+  }
+}
