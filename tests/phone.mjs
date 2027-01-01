@@ -78,8 +78,8 @@ try{
    ok(m.daily.height<=72 && m.titleWhiteSpace==='nowrap' && m.titleOverflow==='ellipsis',
       tag+': vidéo du jour compacte '+Math.round(m.daily.height)+' px');
    ok(m.controlPosition==='fixed' && Math.abs(m.controls.bottom-h)<=1 &&
-      m.buttons.length===5 && m.buttons.every(b=>b.height>=44 && b.width>=44 && b.left>=0 && b.right<=w && !b.overflow && Math.abs(b.top-m.buttons[0].top)<2),
-      tag+': barre fixe en bas, cinq commandes sur une ligne '+JSON.stringify(m.buttons.map(b=>[Math.round(b.width),Math.round(b.height),b.overflow])));
+      m.buttons.length===(prove?5:6) && m.buttons.every(b=>b.height>=44 && b.width>=44 && b.left>=0 && b.right<=w && !b.overflow && Math.abs(b.top-m.buttons[0].top)<2),
+      tag+': barre fixe en bas, commandes sur une ligne '+JSON.stringify(m.buttons.map(b=>[Math.round(b.width),Math.round(b.height),b.overflow])));
    ok(m.ch.direction==='row' && ['auto','scroll'].includes(m.ch.overflow) && m.ch.snap.includes('x') &&
       m.ch.scroll>m.ch.client && m.ch.scrolled>0 && m.ch.chipFocused && m.ch.tabindex==='0',
       tag+': chaînes en bande horizontale défilante '+JSON.stringify(m.ch));

@@ -12,23 +12,43 @@ node tools/refresh.mjs /chemin/dump-recherche.json
 
 Ajoute les posts inconnus qui ont une vidéo native et une mention IA, sans doublon. Les nouveaux posts arrivent avec `kid_safe: false` et `needs_review: true` : ils ne sont pas montrés comme sûrs tant qu’une personne ne les a pas revus.
 
-```
-node tools/refresh.mjs /chemin/dump-recherche.json --since 8h
-```
-
-Recalcule le bloc `recent`. Si moins de 5 vidéos sûres ont été publiées dans les 8 dernières heures, le script passe aux dernières 24 h et écrit `windowHours: 24` et `fallback: true`. L’appli affiche alors « Dernières 24 h ».
+Sans option, chaque rafraîchissement recalcule le bloc `recent` sur les **4 dernières heures** :
 
 ```
-node tools/refresh.mjs /chemin/dump-recherche.json --since 8h --check
+node tools/refresh.mjs /chemin/dump-recherche.json --since 4h
+```
+
+Les vidéos les plus drôles passent en premier. Si moins de 5 vidéos sûres ont été publiées dans les 4 dernières heures, le script passe aux dernières 24 h et écrit `windowHours: 24` et `fallback: true`. L’appli affiche « Dernières 4 h », ou « Dernières 24 h » en cas de repli. `--since 8h` et `--since 24h` restent acceptés.
+
+La routine de rafraîchissement du Chef de cabinet est prévue toutes les 4 heures, à 2 h, 6 h, 10 h, 14 h, 18 h et 22 h (heure de Toronto). Ce dépôt ne crée aucune routine.
+
+```
+node tools/refresh.mjs /chemin/dump-recherche.json --since 4h --check
 ```
 
 Lance aussi `tools/check-embeds.mjs` sur les nouveaux ids, dans un Chrome neuf sans connexion X, et retire ceux qui ne jouent pas.
 
 ```
-node tools/refresh.mjs /chemin/dump-recherche.json --since 8h --dry-run
+node tools/refresh.mjs /chemin/dump-recherche.json --since 4h --dry-run
 ```
 
 Affiche le résultat sans écrire `data/videos.json`.
+
+## Priorité à @viramimoza (1.2.1)
+
+À chaque rafraîchissement de 4 heures, exécuter `node tools/refresh.mjs --print-queries`. La section `authorPriority.viramimoza` fournit la recherche `from:viramimoza has:videos -is:retweet` et `since_id`, lu dans `data/videos.json` → `authorSync.viramimoza.lastSeenId`. Cette recherche n’a **aucune limite de 4 heures**. Récupérer toutes les pages depuis ce dernier id, en gardant au moins 150 lectures X de réserve pour les prochains rafraîchissements.
+
+```
+node tools/refresh.mjs /chemin/dump-recherche.json --author-dump /chemin/viramimoza.json --since 4h --check
+```
+
+Le fichier de l’auteur est un résultat X ou une liste de toutes ses pages, dans l’ordre. Si la dernière page contient encore `meta.next_token`, ou avec `--author-partial`, `lastSeenId` ne change pas. Les posts écartés sont inscrits avec leur raison dans `authorSync.viramimoza.skipped`.
+
+Les nouveaux posts de ce compte sont ajoutés dans Chats drôles, même lorsque leur légende ne contient que des émojis. Ils restent `kid_safe: false` et `needs_review: true`, et sont masqués dans l’application jusqu’à la vérification visuelle. Vérifier aussi la lecture sans connexion. Après ces vérifications, mettre `kid_safe: true`, retirer `needs_review` et renseigner `logged_out_play`. Retirer une vidéo refusée et inscrire son id et la raison dans `skipped`. Les filtres contre les dinosaures et le contenu suggestif s’appliquent toujours.
+
+Chaque rafraîchissement place la vidéo `pinned: true` en premier, puis @viramimoza, puis les autres vidéos selon leur note comique. Le champ `pinned` existant est conservé. Dans l’application, la priorité de @viramimoza s’applique à Chats drôles et à son Auto-suivant ; la vidéo épinglée apparaît aussi en premier dans les autres listes qui la contiennent.
+
+Historique : pour importer d’anciennes pages, passer leur résultat dans le fichier principal ou dans `--author-dump`. Si `--author-dump` sert uniquement à l’historique, ajouter `--author-partial` pour conserver le curseur des nouveaux posts, puis mettre à jour manuellement `backfillUntilId` avec le plus ancien id récupéré. X a déjà renvoyé une page vide alors que des posts plus anciens existaient ; vérifier avant de déclarer l’historique terminé. Les résultats déjà récupérés mais pas encore vérifiés sont listés dans `pendingReview`.
 
 Vérifier la lecture sans connexion de toute la liste :
 
@@ -81,3 +101,6 @@ Les vidéos relues ont funnySource: "manual" et gardent leur note. Les nouvelles
 Dans l’appli, chaque chaîne est triée par note comique décroissante, puis par date de publication décroissante. Le script trie par note comique, puis par mentions J’aime et vues. La vidéo du jour est la vidéo sûre et lisible la plus drôle de toute la liste. « Surprise » et « Auto-suivant » utilisent un tirage pondéré : chaque tranche de 2,5 points double le poids.
 
 Les votes « J’aime » et « J’aime moins » restent dans le navigateur du spectateur et modifient seulement son affichage. Le script de rafraîchissement ne peut pas les lire.
+
+## Mode cinéma (1.2.1)
+js/cinema.js contient le format des vidéos non carrées et les hauteurs mesurées des intégrations X à 550 px. Pour une nouvelle vidéo, mediaRatio peut être ajouté à son entrée dans data/videos.json (largeur / hauteur de la zone vidéo). Sans cette valeur, le mode cinéma suppose une zone carrée, le format le plus courant. La position est calculée à partir de la hauteur de l’iframe communiquée par X.

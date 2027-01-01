@@ -1,3 +1,5 @@
+import { isParentalKey, readParental, writeParental, saveParentalPin, parentalResetPending, acknowledgeParentalReset, refreshParentalCopies, flushParental } from "./parental.js";
+
 const $ = (id) => document.getElementById(id);
 const PIN_KEY = "tv-ia-parent-pin";
 const LIMIT_KEY = "tv-ia-screen-limit";
@@ -6,12 +8,14 @@ const VISIT_KEY = "tv-ia-last-visit";
 const ATTEMPTS_KEY = "tv-ia-pin-attempts";
 
 export function readStore(key, fallback) {
+  if (isParentalKey(key)) return readParental(key, fallback);
   try {
     const raw = localStorage.getItem(key);
     return raw === null ? fallback : JSON.parse(raw);
   } catch { return fallback; }
 }
 export function writeStore(key, value) {
+  if (isParentalKey(key)) return writeParental(key, value);
   try { localStorage.setItem(key, JSON.stringify(value)); return true; }
   catch { return false; }
 }
@@ -234,6 +238,7 @@ export function createExtras(api) {
 
   // Screen time
   function limit() {
+    if (!readStore(PIN_KEY, null)) return 30;
     const n = Number(readStore(LIMIT_KEY, 30));
     return [0, 15, 30, 45, 60].includes(n) ? n : 30;
   }
@@ -279,6 +284,8 @@ export function createExtras(api) {
     if (dlg.id === "breakDlg") return;
     dlg.close();
     if (dlg.id === "settingsDlg") {
+      if (resetNoticeVisible) acknowledgeParentalReset();
+      resetNoticeVisible = false;
       $("settingsBody").replaceChildren();
       $("settingsBtn").focus({ preventScroll: true });
     } else if (dlg.id === "hiddenDlg") {
@@ -350,7 +357,7 @@ export function createExtras(api) {
         try {
           const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
           const hash = await hashPin(value, salt);
-          if (!writeStore(PIN_KEY, { salt, hash, algorithm: "SHA-256" })) throw new Error("storage");
+          if (!await saveParentalPin({ salt, hash, algorithm: "SHA-256" })) throw new Error("storage");
           return true;
         } catch {
           showError("pinStorageError");
@@ -362,7 +369,7 @@ export function createExtras(api) {
       try {
         const hash = await hashPin(value, saved?.salt || "");
         if (saved && hash === saved.hash) {
-          localStorage.removeItem(ATTEMPTS_KEY);
+          writeStore(ATTEMPTS_KEY, { count: 0, until: 0 });
           return true;
         }
         const a = readStore(ATTEMPTS_KEY, { count: 0, until: 0 }) || { count: 0, until: 0 };
@@ -402,7 +409,16 @@ export function createExtras(api) {
     return form;
   }
 
+  let resetNoticeVisible = false;
+  function resetNotice() {
+    if (!resetNoticeVisible) return null;
+    return el("div", { id: "settingsResetNotice", class: "reset-notice", role: "status" },
+      el("strong", { text: t("settingsReset") }),
+      el("p", { text: t("settingsResetHelp") }));
+  }
+
   function showSettings() {
+    if (!readStore(PIN_KEY, null)) { openSettings(); return; }
     const body = $("settingsBody");
     const u = usage();
     const options = el("div", { class: "limit-options", role: "group", "aria-labelledby": "limitTitle" });
@@ -412,14 +428,16 @@ export function createExtras(api) {
         "aria-pressed": limit() === n ? "true" : "false",
         text: n === 0 ? t("timerOff") : t("minutes", { n }),
         onclick: () => {
+          if (!readStore(PIN_KEY, null)) return;
           syncTime();
           writeStore(LIMIT_KEY, n);
           for (const b of options.children) b.setAttribute("aria-pressed", b.dataset.limit === String(n) ? "true" : "false");
         }
       }));
     }
-    body.replaceChildren(
+    body.replaceChildren(...[
       el("h2", { id: "settingsTitle", text: t("parentSettings") }),
+      resetNotice(),
       el("h3", { id: "limitTitle", text: t("dailyLimit") }),
       el("p", { class: "credit", text: t("timerHelp") }),
       options,
@@ -429,13 +447,13 @@ export function createExtras(api) {
         el("button", { type: "button", class: "ctrl", text: t("changePin"), onclick: changePinForm }),
         el("button", { type: "button", class: "ctrl primary", id: "settingsClose", text: t("close"), onclick: () => closeDialog($("settingsDlg")) })
       )
-    );
+    ].filter(Boolean));
     (options.querySelector('[aria-pressed="true"]') || options.firstElementChild).focus({ preventScroll: true });
   }
 
   function changePinForm() {
     // Parent is already authenticated in this open dialog.
-    const old = localStorage.getItem(PIN_KEY);
+    const old = readStore(PIN_KEY, null);
     // Build independent inputs below.
     const first = el("input", { id: "pinInput", type: "password", inputmode: "numeric", maxlength: "6", autocomplete: "new-password" });
     const second = el("input", { id: "pinConfirm", type: "password", inputmode: "numeric", maxlength: "6", autocomplete: "new-password" });
@@ -465,10 +483,10 @@ export function createExtras(api) {
       try {
         const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
         const hash = await hashPin(first.value, salt);
-        if (!writeStore(PIN_KEY, { salt, hash, algorithm: "SHA-256" })) throw new Error("storage");
+        if (!await saveParentalPin({ salt, hash, algorithm: "SHA-256" })) throw new Error("storage");
         showSettings();
       } catch {
-        if (old) localStorage.setItem(PIN_KEY, old);
+        if (old && JSON.stringify(readStore(PIN_KEY, null)) !== JSON.stringify(old)) await saveParentalPin(old);
         error.textContent = t("pinStorageError");
       }
     });
@@ -481,10 +499,12 @@ export function createExtras(api) {
     syncTime();
     const dlg = $("settingsDlg");
     const saved = readStore(PIN_KEY, null);
-    dlg.querySelector("#settingsBody").replaceChildren(
+    if (parentalResetPending()) resetNoticeVisible = true;
+    dlg.querySelector("#settingsBody").replaceChildren(...[
       el("h2", { id: "settingsTitle", text: t("parentSettings") }),
+      resetNotice(),
       pinForm(saved ? "verify" : "create", showSettings, () => closeDialog(dlg))
-    );
+    ].filter(Boolean));
     if (!dlg.open) dlg.showModal();
     counting = false;
     lastTime = Date.now();
@@ -525,6 +545,7 @@ export function createExtras(api) {
           el("p", { class: "credit", text: t("breakParent") })
         ),
         pinForm(saved ? "verify" : "create", (action) => {
+          if (!readStore(PIN_KEY, null)) return;
           const u = usage();
           u.bonusMs += 15 * 60000;
           memoryUsage = u;
@@ -593,10 +614,15 @@ export function createExtras(api) {
       api.refreshPreservingCurrent();
     }
   });
-  setInterval(() => syncTime(), 1000);
+  let ticks = 0;
+  setInterval(() => {
+    syncTime();
+    if (++ticks % 15 === 0) refreshParentalCopies();
+  }, 1000);
 
   function beforeUpdateReload() {
     syncTime(true);
+    flushParental();
     try { sessionStorage.setItem("tv-ia-update-baseline", String(visitBaseline || 0)); } catch {}
   }
 

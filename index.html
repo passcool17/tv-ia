@@ -58,6 +58,19 @@
           <div class="swipe-zone left" data-swipe aria-hidden="true"></div>
           <div class="swipe-zone right" data-swipe aria-hidden="true"></div>
           <div class="swipe-zone bottom" data-swipe aria-hidden="true"></div>
+          <button type="button" class="cinema-big" id="cinemaBigBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="cinema">Mode cinéma</span></button>
+          <div class="x-fullscreen-hint" id="xFullscreenHint" role="status" hidden>
+            <div class="x-hint-card"><span data-i18n="xFullscreenHint">Touche ⤢ pour le vrai plein écran de X</span><button type="button" id="xHintClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+            <span id="xHintArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg></span>
+          </div>
+          <div class="cinema-ui" id="cinemaUi" hidden>
+            <span id="cinemaCredit" class="cinema-credit"></span>
+            <div class="cinema-ui-buttons">
+              <button type="button" id="cinemaPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" id="cinemaExit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="cinemaExit">Quitter</span></button>
+              <button type="button" id="cinemaNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
         </div>
         <div class="meta" id="meta"></div>
         <div class="controls" id="controls">
@@ -77,6 +90,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.5 5.8L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="ctrl-label" data-i18n="autoNext">Auto-suivant</span>
           </button>
+          <button class="ctrl" id="cinemaBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span class="ctrl-label" data-i18n="cinema">Mode cinéma</span></button>
           <button class="ctrl" id="fsBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="ctrl-label" data-i18n="fullscreen">Plein écran</span>

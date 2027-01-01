@@ -1,5 +1,7 @@
 import { createExtras, readStore, writeStore } from "./extras.js";
-import { compareApp, funnyScore, weightedPick } from "./ranking.js";
+import { createCinema } from "./cinema.js";
+import { initParentalStore } from "./parental.js";
+import { compareApp, funnyScore, weightedPick, priorityDiff, isFeaturedAuthor } from "./ranking.js";
 
 const FAV_KEY = "tv-ia-favorites";
 const AUTO_KEY = "tv-ia-autonext";
@@ -21,6 +23,7 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 let extras = null;
+let cinema = null;
 let currentIdBeforeLock = null;
 function extrasSaveCurrent() { currentIdBeforeLock = current()?.id || null; }
 const locked = () => !!extras?.isLocked();
@@ -70,7 +73,7 @@ function byId(id) { return videos().find((v) => v.id === id); }
 const BASE_CHANNELS = ["chats", "recent", "animaux", "bebes", "cinema", "espace", "absurde", "musique", "favoris"];
 
 function available(v) {
-  return !!v && state.votes[v.id] !== "down";
+  return !!v && v.kid_safe !== false && v.needs_review !== true && state.votes[v.id] !== "down";
 }
 
 function channelVideos(channel = state.channel) {
@@ -83,7 +86,13 @@ function channelVideos(channel = state.channel) {
 
   const liked = likedCategories();
   return [...list].sort((a, b) => {
-    if (channel === "favoris" || channel === "recent") {
+    const pinnedDiff = Number(b.pinned === true) - Number(a.pinned === true);
+    if (pinnedDiff) return pinnedDiff;
+    if (channel === "chats") {
+      const featuredDiff = Number(isFeaturedAuthor(b)) - Number(isFeaturedAuthor(a));
+      if (featuredDiff) return featuredDiff;
+    }
+    if (channel === "favoris") {
       const diff = (liked[b.category] || 0) - (liked[a.category] || 0);
       if (diff) return diff;
     }
@@ -139,8 +148,9 @@ function openVideo(v, preferred = v?.category) {
 }
 
 function recentLabel() {
-  const h = state.data.recent?.windowHours === 8 ? 8 : 24;
-  return t(h === 8 ? "ch_recent8" : "ch_recent24");
+  const saved = state.data.recent?.windowHours;
+  const h = saved === 4 || saved === 8 ? saved : 24;
+  return t("ch_recent" + h);
 }
 
 function torontoTime(iso) {
@@ -195,6 +205,7 @@ function stopAuto() {
 
 function startAuto(video) {
   stopAuto();
+  if (video) autoSeen.add(video.id);
   if (!state.auto || !video || locked()) return;
   const seconds = video.duration_s && video.duration_s > 0 ? Math.min(Math.max(video.duration_s + 3, 8), 240) : DEFAULT_SECONDS;
   state.remaining = seconds;
@@ -220,6 +231,7 @@ async function renderEmbed(video) {
   const generation = ++embedGeneration;
   const box = $("embed");
   const msg = $("stageMsg");
+  cinema?.beforeRender();
   box.replaceChildren();
   msg.hidden = true;
   if (!video || locked()) return;
@@ -234,6 +246,7 @@ async function renderEmbed(video) {
   bq.className = "twitter-tweet";
   bq.setAttribute("data-theme", "dark");
   bq.setAttribute("data-dnt", "true");
+  bq.setAttribute("data-lang", "fr");
   const a = document.createElement("a");
   a.href = video.url;
   a.textContent = video.url;
@@ -442,6 +455,7 @@ function renderAll() {
   renderMeta();
   const v = current();
   renderEmbed(v);
+  cinema?.update();
   startAuto(v);
   setOfflineBanner();
   extras?.render();
@@ -457,13 +471,36 @@ function step(dir) {
   navigator.vibrate?.(10);
 }
 
+const autoSeen = new Set();
+let autoFollowing = 0;
 function autoNext() {
   if (locked()) return;
   const cur = current();
   const list = channelVideos();
   const choices = list.filter((v) => v.id !== cur?.id);
-  const next = weightedPick(choices);
+  let next = null;
+  const hasPinned = list.some((v) => v.pinned === true);
+  const featuredChannel = state.channel === "chats" && list.some(isFeaturedAuthor);
+  if (hasPinned || featuredChannel) {
+    if (cur) autoSeen.add(cur.id);
+    const pinned = list.find((v) => v.pinned === true && !autoSeen.has(v.id) && v.id !== cur?.id);
+    const featured = featuredChannel ? choices.filter((v) => isFeaturedAuthor(v) && v.pinned !== true && !autoSeen.has(v.id)) : [];
+    if (pinned) next = pinned;
+    else if (featured.length) next = weightedPick(featured);
+    else {
+      const ordinary = choices.filter((v) => v.pinned !== true && !(featuredChannel && isFeaturedAuthor(v)));
+      next = weightedPick(ordinary.length ? ordinary : choices);
+      autoFollowing++;
+      if (autoFollowing >= Math.max(1, ordinary.length)) {
+        autoSeen.clear();
+        autoFollowing = 0;
+      }
+    }
+  } else {
+    next = weightedPick(choices);
+  }
   if (!next) return;
+  autoSeen.add(next.id);
   pushView();
   state.index = list.findIndex((v) => v.id === next.id);
   renderAll();
@@ -557,7 +594,7 @@ function focusables() {
   const dlg = dialogs[dialogs.length - 1];
   const root = dlg || document;
   return [...root.querySelectorAll("button:not([disabled]), a[href], input:not([disabled])")].filter((el) => {
-    if (el.closest("[hidden]")) return false;
+    if (el.closest("[hidden], [inert]")) return false;
     if (el.classList.contains("skip") && document.activeElement !== el) return false;
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
@@ -614,6 +651,7 @@ function moveFocus(dir) {
 
 function goBack() {
   if (extras?.goBack()) return;
+  if (cinema?.isActive()) { cinema.exit(); return; }
   const dlg = $("aboutDlg");
   if (dlg.open) { dlg.close(); $("aboutBtn").focus({ preventScroll: true }); return; }
   if (fsElement()) { exitFs(); return; }
@@ -664,6 +702,7 @@ function bindKeys() {
       return;
     }
     if (e.target instanceof Element && e.target.closest("input, textarea")) return;
+    if (cinema?.key(e)) return;
     const arrows = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
     if (arrows[e.key]) {
       e.preventDefault();
@@ -682,6 +721,7 @@ function bindKeys() {
 function toggleAuto() {
   if (locked()) return;
   state.auto = !state.auto;
+  if (state.auto) { autoSeen.clear(); autoFollowing = 0; }
   localStorage.setItem(AUTO_KEY, state.auto ? "1" : "0");
   $("autoBtn").setAttribute("aria-pressed", state.auto ? "true" : "false");
   $("autoBtn").setAttribute("aria-label", state.auto ? t("autoOn") : t("autoOff"));
@@ -708,6 +748,7 @@ async function exitFs() {
 }
 
 function showFsControls() {
+  if (cinema?.isActive()) return;
   if (!isAppFullscreen()) return;
   document.body.classList.remove("fs-idle");
   clearTimeout(fsTimer);
@@ -719,6 +760,7 @@ function showFsControls() {
 }
 
 function syncFullscreen() {
+  if (cinema?.fullscreenChanged()) { scheduleFit(); return; }
   const el = fsElement();
   // X's own player can enter fullscreen from inside our fullscreen app.
   const nested = isAppFullscreen() && el && el !== document.documentElement && $("app").contains(el);
@@ -790,7 +832,7 @@ function applyStatic() {
   $("fsBtn").setAttribute("aria-label", t("fullscreen"));
   $("aboutBtn").setAttribute("aria-label", t("about"));
   $("autoBtn").setAttribute("aria-label", state.auto ? t("autoOn") : t("autoOff"));
-  for (const [id, key] of [["prevBtn", "phonePrev"], ["nextBtn", "phoneNext"], ["autoBtn", "phoneAuto"], ["fsBtn", "phoneFullscreen"]]) {
+  for (const [id, key] of [["prevBtn", "phonePrev"], ["nextBtn", "phoneNext"], ["autoBtn", "phoneAuto"], ["cinemaBtn", "phoneCinema"], ["fsBtn", "phoneFullscreen"]]) {
     const button = $(id);
     let label = button.querySelector(".phone-ctrl-label");
     if (!label) {
@@ -806,12 +848,23 @@ function applyStatic() {
 
 
 const fitWide = matchMedia("(orientation: landscape) and (min-width: 900px) and (min-height: 501px)");
+const fitTablet = matchMedia("(orientation: landscape) and (min-width: 900px) and (max-width: 1599px) and (min-height: 501px)");
 const fitPhone = matchMedia("(max-width: 480px) and (orientation: portrait)");
 const fitShort = matchMedia("(orientation: landscape) and (min-width: 600px) and (max-height: 500px)");
 let fitFrame = 0;
 let observedFrame = null;
 
 function fitEmbed() {
+  if (cinema?.isActive()) {
+    cinema.layout();
+    cinema.update();
+    return;
+  }
+  fitNormalEmbed();
+  cinema?.update();
+}
+
+function fitNormalEmbed() {
   const box = $("embed");
   const iframe = box.querySelector("iframe");
   const wrap = iframe ? iframe.parentElement : null;
@@ -850,7 +903,16 @@ function fitEmbed() {
   const stageTop = $("stage").getBoundingClientRect().top + window.scrollY;
   const controls = $("controls");
   const cs = getComputedStyle(controls);
-  const reserved = (wide || phone) ? controls.offsetHeight + (parseFloat(cs.marginTop) || 0) : 0;
+  let reserved = (wide || phone) ? controls.offsetHeight + (parseFloat(cs.marginTop) || 0) : 0;
+  if (wide && !fitTablet.matches) {
+    const extra = $("extraActions");
+    const es = getComputedStyle(extra);
+    reserved += extra.offsetHeight + (parseFloat(es.marginTop) || 0) + 8;
+  }
+  if (wide) {
+    const auto = $("autonext");
+    if (!auto.hidden) reserved += auto.offsetHeight + (parseFloat(getComputedStyle(auto).marginTop) || 0);
+  }
   const availableH = window.innerHeight - stageTop - reserved - 10 - padTop - padBottom - 2;
   const availableW = box.clientWidth - padX;
   const h = iframe.offsetHeight;
@@ -870,6 +932,9 @@ function bindFit() {
   const box = $("embed");
   const resize = new ResizeObserver(scheduleFit);
   resize.observe($("controls"));
+  resize.observe($("extraActions"));
+  resize.observe($("autonext"));
+  new MutationObserver(scheduleFit).observe($("autonext"), { attributes: true, attributeFilter: ["hidden"] });
   resize.observe($("stage"));
   new MutationObserver(() => {
     const iframe = box.querySelector("iframe");
@@ -888,11 +953,17 @@ async function main() {
   const [strings, data] = await Promise.all([
     fetch("strings/fr.json").then((r) => r.json()),
     fetch("data/videos.json", { cache: "no-cache" }).then((r) => r.json()),
+    initParentalStore(),
   ]);
   state.strings = strings;
   state.data = data;
   state.favorites = loadFavs();
   loadVotes();
+  const pinned = state.data.videos.find((v) => v.pinned === true && available(v) && v.kid_safe !== false);
+  if (pinned) {
+    state.channel = pinned.category;
+    state.index = Math.max(0, channelVideos(state.channel).findIndex((v) => v.id === pinned.id));
+  }
   extras = createExtras({
     t, state, current: () => current(),
     saveVotes, loadVotes,
@@ -902,6 +973,7 @@ async function main() {
     stopPlayback() {
       extrasSaveCurrent();
       stopAuto();
+      if (cinema?.isActive()) cinema.exit();
       renderEmbed(null);
     },
     resumePlayback() {
@@ -911,6 +983,25 @@ async function main() {
         state.index = channelVideos().findIndex((x) => x.id === v.id);
       }
       renderAll();
+    }
+  });
+  cinema = createCinema({
+    t, current: () => current(), locked,
+    step, scheduleFit,
+    isFullscreen: isAppFullscreen,
+    savedScroll: () => fsSavedScroll,
+    fsElement,
+    async requestFullscreen() {
+      const root = document.documentElement;
+      if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: "hide" });
+      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+      else if (root.webkitRequestFullScreen) root.webkitRequestFullScreen();
+    },
+    exitFullscreen: exitFs,
+    markExited() {
+      fsExitedAt = Date.now();
+      clearTimeout(fsTimer);
+      fsSavedScroll = cinema.savedScroll();
     }
   });
   state.auto = localStorage.getItem(AUTO_KEY) === "1";
@@ -931,6 +1022,7 @@ async function main() {
   bindFit();
   bindFullscreen();
   extras.start();
+  cinema.start();
   renderAll();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

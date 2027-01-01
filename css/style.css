@@ -569,3 +569,213 @@ body.app-fullscreen .toast { bottom: auto; top: 100px; }
   .toast, dialog[open] { animation: none !important; }
   body.app-fullscreen #extraActions { transition: none; }
 }
+
+/* 1.2.1: cinema mode */
+.cinema-big {
+  position: absolute; z-index: 5; left: 16px; top: auto; bottom: auto; height: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; min-width: 56px; padding: 8px 18px;
+  border: 2px solid var(--focus); border-radius: 16px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 1.05rem; font-weight: 750; white-space: nowrap; cursor: pointer;
+}
+.cinema-big svg, #cinemaBtn svg, .cinema-ui svg, .x-fullscreen-hint svg {
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+.cinema-big svg { width: 30px; height: 30px; }
+.cinema-big:hover { background: var(--focus); }
+.cinema-big:active { transform: scale(.97); }
+#cinemaBtn { border-color: var(--accent); }
+
+.x-fullscreen-hint {
+  position: absolute; z-index: 50; width: min(300px, calc(100% - 16px));
+  pointer-events: none;
+}
+.x-hint-card {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 14px;
+  background: var(--bg-raise); color: var(--text);
+  border: 1px solid var(--accent); border-radius: 14px;
+  font-size: 1rem; line-height: 1.3; font-weight: 650;
+}
+.x-hint-card > span { flex: 1; }
+#xHintClose {
+  pointer-events: auto; flex: none; width: 48px; height: 48px;
+  display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg-card); color: var(--text); cursor: pointer;
+}
+#xHintClose svg { width: 22px; height: 22px; }
+#xHintArrow { position: relative; display: block; width: 36px; height: 36px; color: var(--accent); }
+#xHintArrow svg { width: 36px; height: 36px; stroke-width: 3; animation: x-hint-arrow 1s ease-in-out 6 alternate; }
+@keyframes x-hint-arrow { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+
+body.cinema-mode, html:has(body.cinema-mode) { overflow: hidden; background: var(--cinema-bg); }
+:root { --cinema-bg: #0e1014; }
+body.cinema-mode { padding: 0; }
+body.cinema-mode .cinema-chrome-hidden,
+body.cinema-mode .cinema-big { display: none !important; }
+body.cinema-mode #app { display: block; max-width: none; padding: 0; }
+body.cinema-mode #tv, body.cinema-mode .stage-wrap { display: block; }
+body.cinema-mode #stage {
+  position: fixed; inset: 0; z-index: 100;
+  width: 100%; height: 100%; height: 100dvh;
+  min-height: 0; margin: 0; border: 0; border-radius: 0;
+  background: var(--cinema-bg); overflow: hidden; overflow: clip;
+  touch-action: none; outline: none;
+}
+body.cinema-mode #stage:focus-visible { outline-offset: -6px; box-shadow: none; }
+body.cinema-mode.app-fullscreen #embed {
+  position: absolute; display: block; min-height: 0;
+  inset: var(--cinema-top, 0px) auto auto var(--cinema-left, 0px) !important;
+  width: var(--cinema-width, 100%) !important;
+  height: var(--cinema-height, 100%) !important;
+  margin: 0; padding: 0; overflow: hidden; overflow: clip;
+}
+body.cinema-mode #embed > .twitter-tweet-rendered {
+  position: absolute !important; top: 0 !important; left: 0 !important;
+  margin: 0 !important; float: none !important;
+  width: 550px; max-width: none !important;
+}
+body.cinema-mode #embed iframe { max-width: none; }
+body.cinema-mode .swipe-zone.left,
+body.cinema-mode .swipe-zone.right { top: 18%; bottom: 22%; width: 28px; }
+body.cinema-mode .swipe-zone.bottom { display: none; }
+body.cinema-mode .toast { z-index: 110; top: auto; bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+.cinema-ui {
+  position: absolute; z-index: 60; left: 16px; right: 16px;
+  top: calc(16px + env(safe-area-inset-top));
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  pointer-events: none;
+}
+.cinema-credit {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 6px 10px; border-radius: 10px;
+  background: var(--bg); color: var(--text); font-size: .9rem;
+}
+.cinema-ui-buttons { display: flex; gap: 6px; flex: none; }
+.cinema-ui button {
+  pointer-events: auto; min-width: 48px; min-height: 48px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 0 10px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--bg-raise); color: var(--text); cursor: pointer;
+  font-weight: 650; white-space: nowrap;
+}
+.cinema-ui button svg { width: 22px; height: 22px; }
+.cinema-ui button:hover, #xHintClose:hover { border-color: var(--accent); }
+.cinema-ui #cinemaExit { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+@media (max-width: 480px) {
+  .cinema-big { min-height: 52px; padding: 6px 14px; font-size: 1rem; gap: 8px; }
+  .cinema-big svg { width: 26px; height: 26px; }
+  .cinema-ui { flex-direction: column; align-items: stretch; }
+  .cinema-ui-buttons { justify-content: flex-end; order: -1; }
+  .cinema-credit { align-self: flex-start; max-width: 100%; }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  body:not(.app-fullscreen) #controls {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px; padding-left: 4px; padding-right: 4px;
+  }
+  body:not(.app-fullscreen) #controls .phone-ctrl-label { font-size: .7rem; letter-spacing: -.01em; }
+}
+
+/* Keep playback and discovery actions on screen in landscape layouts. */
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
+  body:not(.app-fullscreen) #controls {
+    flex-wrap: nowrap; gap: 6px;
+  }
+  body:not(.app-fullscreen) #controls .ctrl {
+    flex: 1 1 0; min-width: 0; flex-direction: column;
+    gap: 3px; padding: 4px 3px; min-height: 56px;
+  }
+  body:not(.app-fullscreen) #controls .ctrl svg { width: 22px; height: 22px; }
+  body:not(.app-fullscreen) #controls .ctrl-label { font-size: .85rem; }
+  body:not(.app-fullscreen) #extraActions { margin-top: 6px; }
+}
+@media (min-width: 1600px) and (min-height: 900px) {
+  .cinema-big { min-height: 72px; font-size: 1.3rem; padding: 10px 24px; }
+  .cinema-big svg { width: 36px; height: 36px; }
+  .x-fullscreen-hint { width: 400px; }
+  body.cinema-mode .cinema-ui button { min-width: 64px; min-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #xHintArrow svg { animation: none !important; transform: none; }
+}
+
+/* Keep the six controls on one row in the original fullscreen view. */
+body.app-fullscreen:not(.cinema-mode) #controls {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+body.app-fullscreen:not(.cinema-mode) #controls .ctrl {
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 2px;
+}
+body.app-fullscreen:not(.cinema-mode) #controls .has-phone-label .ctrl-label {
+  position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+}
+body.app-fullscreen:not(.cinema-mode) #controls .phone-ctrl-label { display: none; }
+@media (max-width: 600px) {
+  body.app-fullscreen:not(.cinema-mode) #controls { gap: 3px; padding: 6px; }
+  body.app-fullscreen:not(.cinema-mode) #controls .has-phone-label .ctrl-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  body.app-fullscreen:not(.cinema-mode) #controls .phone-ctrl-label {
+    display: block; font-size: .7rem; line-height: 1.1; white-space: nowrap;
+  }
+}
+
+.reset-notice {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  text-align: start;
+}
+.reset-notice p { margin: 6px 0 0; }
+
+/* Tablet landscape: actions sit beside the player, above the playback controls. */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1599px) and (min-height: 501px) {
+  body:not(.app-fullscreen):not(.cinema-mode) .stage-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(126px, 15vw, 200px);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 10px;
+    align-items: start;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) .stage-wrap > #stage {
+    grid-column: 1; grid-row: 1; width: 100%;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) #extraActions {
+    grid-column: 2; grid-row: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, minmax(48px, 1fr));
+    align-self: stretch; gap: 8px; margin: 0;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) #extraActions .ctrl {
+    display: flex; flex-direction: column;
+    min-height: 48px; padding: 8px 4px; gap: 6px;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) #extraActions .ctrl-label {
+    white-space: normal; text-align: center; font-size: .95rem;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) #controls {
+    grid-column: 1 / -1; grid-row: 2;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) #autonext {
+    grid-column: 1 / -1; grid-row: 3;
+    margin-top: 6px;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) #meta {
+    grid-column: 1 / -1; grid-row: 4;
+  }
+  body:not(.app-fullscreen):not(.cinema-mode) #hint {
+    grid-column: 1 / -1; grid-row: 5;
+  }
+}

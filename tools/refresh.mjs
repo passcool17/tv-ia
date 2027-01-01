@@ -3,10 +3,10 @@
 // Usage:
 //   node tools/refresh.mjs dump.json
 //   node tools/refresh.mjs dump.json --since 8h
-//   node tools/refresh.mjs dump.json --since 8h --check
+//   node tools/refresh.mjs dump.json --since 4h --check
 //   node tools/refresh.mjs dump.json --since 24h --check --dry-run
 import fs from 'fs';
-import { heuristicFunny, isMusicContent, funnyScore, compareRefresh } from '../js/ranking.js';
+import { heuristicFunny, isMusicContent, funnyScore, compareRefresh, compareDaily, isFeaturedAuthor, priorityDiff } from '../js/ranking.js';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
@@ -14,19 +14,36 @@ import { fileURLToPath } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = path.join(root, 'data', 'videos.json');
 const args = process.argv.slice(2);
-const dumpPath = args.find((a) => !a.startsWith('--'));
+const optionValues = new Set(['--since', '--author-dump']);
+const dumpPath = args.find((a, i) => !a.startsWith('--') && !optionValues.has(args[i - 1]));
+const authorDumpPath = args.includes('--author-dump') ? args[args.indexOf('--author-dump') + 1] : null;
 const sinceArg = args.includes('--since') ? args[args.indexOf('--since') + 1] : null;
 const doCheck = args.includes('--check');
 const dry = args.includes('--dry-run');
 
+function authorQueries() {
+  const initial = fs.existsSync(dataPath) ? JSON.parse(fs.readFileSync(dataPath, 'utf8')) : {};
+  const sync = initial.authorSync?.viramimoza || {};
+  return {
+    query: 'from:viramimoza has:videos -is:retweet',
+    sort_order: 'recency',
+    since_id: sync.lastSeenId || null,
+    paginateAll: true,
+    timeWindowHours: null,
+    backfill: sync.backfillComplete ? null : { until_id: sync.backfillUntilId || null },
+    pendingReview: (sync.pendingReview || []).length
+  };
+}
+
 if (args.includes('--print-queries')) {
   const queries = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'search-queries.json'), 'utf8'));
+  queries.authorPriority = { viramimoza: authorQueries() };
   console.log(JSON.stringify(queries, null, 2));
   process.exit(0);
 }
 
 if (!dumpPath) {
-  console.error('Usage: node tools/refresh.mjs <dump.json> [--since 8h|24h] [--check] [--dry-run]');
+  console.error('Usage: node tools/refresh.mjs <dump.json> [--since 4h|8h|24h] [--check] [--dry-run]');
   process.exit(2);
 }
 
@@ -112,7 +129,24 @@ function guessCategory(text) {
 }
 
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-const incomingPosts = loadDump(dumpPath);
+const authorRaw = authorDumpPath ? JSON.parse(fs.readFileSync(authorDumpPath, 'utf8')) : [];
+const authorPages = Array.isArray(authorRaw) ? authorRaw : [authorRaw];
+const incomingPosts = [
+  ...loadDump(dumpPath),
+  ...(authorDumpPath ? loadDump(authorDumpPath).filter((post) => String(post.handle).toLowerCase() === 'viramimoza').map((post) => ({ ...post, authorImport: true, category: 'chats' })) : [])
+];
+const authorSync = data.authorSync?.viramimoza;
+const authorSkipped = new Set((authorSync?.skipped || []).map((x) => x.id));
+function recordAuthorSkip(postId, reason) {
+  if (reason === 'dinosaur') reason = 'excluded-content';
+  if (!authorSync) return;
+  if (!authorSkipped.has(postId)) {
+    authorSync.skipped ||= [];
+    authorSync.skipped.push({ id: postId, reason });
+    authorSkipped.add(postId);
+  }
+  authorSync.pendingReview = (authorSync.pendingReview || []).filter((id) => id !== postId);
+}
 const incomingDinos = new Set(incomingPosts.filter((p) => p.dino).map((p) => p.id));
 const removedExisting = data.videos.filter((v) =>
   isSuggestive(v.text, v.author_name, v.author_handle) ||
@@ -147,19 +181,34 @@ const incoming = incomingPosts;
 const added = [];
 const skipped = [];
 for (const p of incoming) {
-  if (p.dino) { skipped.push([p.id, 'dinosaur']); continue; }
+  const featured = String(p.handle).toLowerCase() === 'viramimoza';
+  if (p.dino) {
+    skipped.push([p.id, 'dinosaur']);
+    if (featured) recordAuthorSkip(p.id, 'dinosaur');
+    continue;
+  }
   if (known.has(p.id)) continue;
+  if (featured && authorSkipped.has(p.id)) { skipped.push([p.id, 'previously-skipped']); continue; }
+  if (featured) {
+    const reason = isSuggestive(p.text, p.name, p.handle) || p.text.includes('👙') ? 'suggestive-text'
+      : p.sensitive || BAD.test(p.text) || BAD.test(p.name) ? 'unsafe-text' : null;
+    if (reason) {
+      skipped.push([p.id, reason]);
+      recordAuthorSkip(p.id, reason);
+      continue;
+    }
+  }
   if (isSuggestive(p.text, p.name, p.handle)) { skipped.push([p.id, 'suggestive-text']); continue; }
   if (p.sensitive || BAD.test(p.text) || BAD.test(p.name)) { skipped.push([p.id, 'unsafe-text']); continue; }
-  if (p.lang && !['en', 'fr', 'zxx', 'und', 'qme', 'qht'].includes(p.lang)) { skipped.push([p.id, 'lang ' + p.lang]); continue; }
-  if (!AI.test(p.text) && !AI.test(p.name) && !p.reviewedAI) { skipped.push([p.id, 'not-clearly-ai']); continue; }
+  if (!featured && p.lang && !['en', 'fr', 'zxx', 'und', 'qme', 'qht'].includes(p.lang)) { skipped.push([p.id, 'lang ' + p.lang]); continue; }
+  if (!featured && !AI.test(p.text) && !AI.test(p.name) && !p.reviewedAI) { skipped.push([p.id, 'not-clearly-ai']); continue; }
   const v = {
     id: p.id,
     url: 'https://x.com/' + p.handle + '/status/' + p.id,
     author_handle: p.handle,
     author_name: p.name,
     text: p.text.slice(0, 140),
-    category: p.category || guessCategory(p.text),
+    category: featured ? 'chats' : (p.category || guessCategory(p.text)),
     likes: p.likes,
     views: p.views,
     duration_s: p.duration_s,
@@ -183,6 +232,9 @@ for (const p of incoming) {
 }
 
 for (const v of data.videos) {
+  if (isFeaturedAuthor(v)) v.authorPriority = true;
+  else delete v.authorPriority;
+  if (typeof v.pinned !== 'boolean') v.pinned = false;
   if (v.funnySource === 'manual' && typeof v.funny === 'number') {
     // Manual review score is preserved across refreshes.
   } else if (typeof v.funny !== 'number' || v.funnySource === 'heuristic') {
@@ -202,21 +254,21 @@ function inWindow(v, hours, now) {
 }
 
 const now = Date.now();
-let windowHours = null;
-if (sinceArg) {
+let windowHours = 4;
+if (sinceArg || args.includes('--since')) {
   const m = String(sinceArg).match(/^(\d+)h$/);
-  if (!m) { console.error('--since expects 8h or 24h'); process.exit(2); }
+  if (!m || Number(m[1]) <= 0) { console.error('--since expects 4h, 8h or 24h'); process.exit(2); }
   windowHours = Number(m[1]);
 }
 
 if (windowHours) {
   const eligible = (hours) => data.videos
     .filter((v) => v.kid_safe === true && v.logged_out_play?.ok !== false && inWindow(v, hours, now))
-    .sort(compareRefresh);
+    .sort((a, b) => Number(b.pinned === true) - Number(a.pinned === true) || funnyScore(b) - funnyScore(a) || ((b.likes || 0) * 10 + (b.views || 0)) - ((a.likes || 0) * 10 + (a.views || 0)));
   let hours = windowHours;
   let list = eligible(hours);
   let fallback = false;
-  if (hours === 8 && list.length < 5) {
+  if ((hours === 4 || hours === 8) && list.length < 5) {
     hours = 24;
     list = eligible(24);
     fallback = true;
@@ -233,7 +285,7 @@ if (windowHours) {
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 function chooseDaily() {
   const safe = data.videos.filter((v) => v.kid_safe === true && v.logged_out_play?.ok !== false);
-  safe.sort(compareRefresh);
+  safe.sort(compareDaily);
   if (safe[0]) data.daily = { date: today, id: safe[0].id, reason: 'Vidéo la plus drôle parmi les vidéos sûres (note ' + funnyScore(safe[0]) + '/10).' };
   else data.daily = null;
 }
@@ -257,6 +309,43 @@ if (doCheck && added.length) {
     if (data.recent) data.recent.ids = data.recent.ids.filter((id) => !fail.has(id) && data.videos.some((v) => v.id === id));
   }
   fs.rmSync(tmp, { force: true });
+}
+
+if (authorSync) {
+  const present = new Set(data.videos.map((v) => v.id));
+  if (authorDumpPath) {
+    const newIds = incomingPosts.filter((post) => post.authorImport).map((post) => String(post.id));
+    const pending = new Set(authorSync.pendingReview || []);
+    for (const postId of newIds) {
+      if (!present.has(postId) && !authorSkipped.has(postId)) pending.add(postId);
+    }
+    authorSync.pendingReview = [...pending];
+
+    // Advance only after every page of the incremental search has been supplied.
+    const complete = authorPages.length > 0 && !args.includes('--author-partial')
+      && !authorPages.some((page, i) => page.meta?.next_token && i === authorPages.length - 1);
+    if (complete) {
+      let latest = authorSync.lastSeenId || '0';
+      for (const postId of newIds) {
+        if (/^\d+$/.test(postId) && BigInt(postId) > BigInt(latest)) latest = postId;
+      }
+      authorSync.lastSeenId = latest;
+    } else {
+      console.error('Author sync incomplete: lastSeenId unchanged.');
+    }
+  }
+  for (const [postId, reason] of skipped) {
+    const post = incomingPosts.find((x) => x.id === postId);
+    if (post && String(post.handle).toLowerCase() === 'viramimoza'
+        && ['dinosaur', 'suggestive-text', 'unsafe-text'].includes(reason)) recordAuthorSkip(postId, reason);
+  }
+  for (const postId of added) {
+    if (!present.has(postId)) {
+      const post = incomingPosts.find((x) => x.id === postId);
+      if (post && String(post.handle).toLowerCase() === 'viramimoza') recordAuthorSkip(postId, 'logged-out-playback-failed');
+    }
+  }
+  authorSync.pendingReview = (authorSync.pendingReview || []).filter((id) => !present.has(id) && !authorSkipped.has(id));
 }
 
 chooseDaily();

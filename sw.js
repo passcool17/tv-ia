@@ -1,7 +1,7 @@
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const CACHE = 'tv-ia-' + VERSION;
 const SHELL = [
-  './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js', 'js/extras.js', 'js/ranking.js',
+  './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js', 'js/extras.js', 'js/ranking.js', 'js/cinema.js', 'js/parental.js',
   'strings/fr.json', 'strings/en.json', 'data/videos.json',
   'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',

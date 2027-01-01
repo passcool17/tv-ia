@@ -104,6 +104,15 @@ async function section(name,opts,fn){
 
 
 const fixture=structuredClone(data);
+// Isolate funny-score ordering; tests/v121.mjs covers pinned and featured videos.
+function withoutPriority(d) {
+ for (const v of d.videos) {
+   v.pinned = false;
+   if (v.author_handle?.toLowerCase() === 'viramimoza') v.author_handle = 'test-cat-author';
+ }
+ return d;
+}
+if (!prove) withoutPriority(fixture);
 // Two cats with reversed date/engagement to verify sorting.
 const cats=fixture.videos.filter(v=>v.category==='chats');
 for(const v of cats){delete v.funnyOverride;v.funny=3;}
@@ -193,6 +202,7 @@ try{
  });
 
  const small=structuredClone(data);
+ if (!prove) withoutPriority(small);
  small.videos=small.videos.filter(v=>v.category==='chats').slice(0,5);
  small.videos.forEach((v,i)=>{delete v.funnyOverride;v.funny=i===1?1:i===2?10:i===3?1:i===4?10:5;});
  small.daily={date:'2027-01-01',id:small.videos[2].id};

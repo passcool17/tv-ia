@@ -100,5 +100,13 @@
   "cancel": "Annuler",
   "breakTitle": "C’est l’heure de faire une pause",
   "breakText": "Tu as atteint ton temps d’écran pour aujourd’hui. Repose tes yeux, bouge un peu ou fais autre chose pendant un moment.",
-  "breakParent": "Un parent peut ajouter 15 minutes ou changer les réglages avec son NIP."
+  "breakParent": "Un parent peut ajouter 15 minutes ou changer les réglages avec son NIP.",
+  "cinema": "Mode cinéma",
+  "phoneCinema": "Cinéma",
+  "cinemaExit": "Quitter",
+  "cinemaExitLabel": "Quitter le mode cinéma",
+  "xFullscreenHint": "Touche ⤢ pour le vrai plein écran de X",
+  "settingsReset": "Réglages réinitialisés",
+  "settingsResetHelp": "Le minuteur est réglé à 30 minutes. Crée un nouveau NIP parental avant de modifier ou de désactiver le minuteur, ou d’ajouter du temps.",
+  "ch_recent4": "Dernières 4 h"
 }

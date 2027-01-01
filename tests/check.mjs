@@ -16,7 +16,7 @@ ok(data.videos.every(v => v.id && v.url && v.author_handle && v.author_name && v
 ok(data.channels[0].id === 'chats', 'chaîne chats en premier');
 ok(data.videos.filter(v => v.category === 'chats').length >= 15, 'au moins 15 chats');
 ok(data.daily && /^\d{4}-\d{2}-\d{2}$/.test(data.daily.date) && ids.includes(data.daily.id), 'daily date + id connu');
-ok(data.recent && Array.isArray(data.recent.ids) && [8, 24].includes(data.recent.windowHours) && data.recent.updatedAt, 'bloc recent');
+ok(data.recent && Array.isArray(data.recent.ids) && [4, 8, 24].includes(data.recent.windowHours) && data.recent.updatedAt, 'bloc recent');
 ok(data.recent.ids.every(id => ids.includes(id)), 'recent ids connus');
 ok(data.videos.every(v => v.kid_safe === true), 'toutes les vidéos publiées sont kid_safe');
 ok(!JSON.stringify(data).match(/Camille|Pascal/i), 'pas de prénom de famille');
@@ -63,7 +63,7 @@ ok(/2027/.test(dailyDate), 'date vidéo du jour affichée: ' + dailyDate);
 const firstChannel = await page.locator('.channel').first().getAttribute('data-channel');
 ok(firstChannel === 'chats', 'premier onglet chats');
 const recentLabel = await page.locator('.channel[data-channel="recent"]').innerText();
-ok(/Dernières 24 h/.test(recentLabel), 'libellé récent: ' + recentLabel);
+ok(/Dernières 4 h/.test(recentLabel), 'libellé récent: ' + recentLabel);
 
 const title1 = await page.locator('#nowTitle').innerText();
 await page.locator('#nextBtn').click();

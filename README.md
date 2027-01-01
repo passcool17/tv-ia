@@ -2,10 +2,10 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.2.0, prototype. La 1.1.3 a été testée par le Testeur QA (réussie) ; la 1.2.0 attend sa vérification.
+État : version 1.2.1, prototype publié. La 1.2.0 a été testée par le Testeur QA (réussie) ; la 1.2.1 attend sa vérification.
 
 ## Fonctions
-- Chaîne « Chats drôles » en premier, puis « Dernières 24 h » (ou « Dernières 8 h »), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
+- Chaîne « Chats drôles » en premier, puis « Dernières 4 h » (ou « Dernières 24 h » si moins de 5 vidéos sûres), Animaux, Bébés animaux, Cinéma, Espace, Absurde, Musique & danse, Favoris.
 - Carte « Vidéo du jour » avec la date.
 - Lecteur : post X original via l’intégration officielle (`blockquote.twitter-tweet` + `https://platform.twitter.com/widgets.js`). Aucune vidéo n’est téléchargée ni réhébergée.
 - Crédit @auteur et lien vers le post sur chaque vidéo.
@@ -19,7 +19,7 @@ Dépôt : https://github.com/passcool17/tv-ia
 `data/videos.json` : liste choisie à la main à partir de recherches publiques sur X, le 1er janvier 2027.
 Chaque vidéo a : id, url, author_handle, author_name, text, category, likes, views, duration_s, created_at, added, addedAt, funny, kid_safe, logged_out_play.
 Bloc `daily` : vidéo du jour.
-Bloc `recent` : `updatedAt`, `windowHours` (8 ou 24), `ids`.
+Bloc `recent` : `updatedAt`, `windowHours` (4, 8 ou 24), `ids`.
 
 Critères : vidéo native, clairement faite par IA, bon engagement, anglais, français ou sans langue. Exclus : contenu sensible, politique, gore, publicité, deepfake de personnes réelles, langage vulgaire, horreur, mineurs dans un contexte incertain.
 
@@ -35,6 +35,21 @@ Chaque carte affiche « Vidéo de @auteur » et un lien vers le post original. L
 Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 
 ## Changements
+### 1.2.1 — 1er janvier 2027
+- Mode cinéma : grand bouton sur le lecteur et bouton dans la barre de commandes. L’intégration officielle de X est agrandie et recadrée sur la vidéo, sans modifier le contenu de X. La vidéo entière reste visible ; des bandes sombres apparaissent si son format diffère de celui de l’écran.
+- Il faut toucher le bouton Lecture de X pour démarrer la vidéo. Toucher l’écran affiche « Quitter » pendant 3 secondes ; Retour, Échap et la touche 10009 quittent aussi ce mode. Suivante, précédente, glissement et Auto-suivant conservent le mode cinéma.
+- Indication affichée une seule fois, avec une flèche vers le plein écran propre au lecteur X.
+- Tablette et TV en paysage : les boutons J’aime, J’aime moins, Surprise et Partager sont visibles sans défiler.
+- Tablette en paysage (1024×768, 1280×800, 1340×800) : les quatre actions sont dans une colonne à côté du lecteur ; elles et la barre de commandes restent visibles sans défiler.
+- Vidéo épinglée : https://x.com/viramimoza/status/2137938660053991446 (`pinned: true`). À l’ouverture, dans Chats drôles et au début d’un cycle Auto-suivant, elle passe en premier, suivie dans Chats drôles des autres vidéos de @viramimoza.
+- Ajout de 42 vidéos vérifiées : 26 pour les thèmes et les nouveautés, puis 16 de @viramimoza. L’importation de l’historique de ce compte reste partielle (voir tools/README-refresh.md).
+- Chaîne « Dernières 4 h », avec repli sur « Dernières 24 h » si moins de 5 vidéos sûres.
+- Réglages parents, empreinte du NIP et temps du jour enregistrés dans localStorage, IndexedDB et Cache Storage. Si une copie manque, une autre la restaure. Sans aucune copie, le minuteur revient à 30 minutes et exige un nouveau NIP avant tout changement.
+- Limite du contrôle parental : il n’y a pas de serveur, donc ce verrou peut être contourné. Effacer toutes les données du site réinitialise le NIP, mais le minuteur reste activé. Pour un vrai verrou, utiliser Google Family Link ou Bien-être numérique sur Android.
+- Test des ajouts : node tests/v121.mjs [URL] (--prove-fail rejoue la 1.2.0).
+- Cache hors ligne : tv-ia-1.2.1.
+- Test : node tests/cinema.mjs [URL]. --prove-fail rejoue la 1.2.0.
+
 ### 1.2.0 — 1er janvier 2027
 - Votes « J’aime » et « J’aime moins », gardés uniquement dans le navigateur. Les catégories aimées passent en premier. Une vidéo masquée peut être rétablie avec « Annuler » ou dans « Vidéos masquées ». Le script de rafraîchissement n’a pas accès à ces votes.
 - Temps d’écran : 30 minutes par défaut, ou désactivé, 15, 30, 45 ou 60 minutes. Le temps compte seulement quand une vidéo est visible et se remet à zéro à minuit local. L’écran de pause et les réglages demandent le NIP parental, choisi dans l’appli à la première ouverture des réglages. Seuls un sel aléatoire et une empreinte SHA-256 sont enregistrés.
@@ -73,7 +88,7 @@ Voir `tools/README-refresh.md`. Aucune routine n’est créée.
 ## Prochaines étapes
 - Test du Testeur QA.
 - Revue sur une vraie tablette.
-- Rafraîchir « Dernières 8 h » quand de nouvelles vidéos sûres apparaissent.
+- Continuer l’importation de @viramimoza et vérifier les vidéos en attente de révision.
 
 ## Télécommande Samsung (1.1.0)
 

@@ -42,11 +42,18 @@ export function funnyScore(v) {
 export const engagement = (v) => (v.likes || 0) * 10 + (v.views || 0);
 const dateOf = (v) => Date.parse(v.created_at || v.addedAt || '') || 0;
 
+export function isFeaturedAuthor(v) {
+  return String(v?.author_handle || '').replace(/^@/, '').toLowerCase() === 'viramimoza';
+}
+export function priorityDiff(a, b) {
+  return Number(b?.pinned === true) - Number(a?.pinned === true)
+    || Number(isFeaturedAuthor(b)) - Number(isFeaturedAuthor(a));
+}
 export function compareApp(a, b) {
   return funnyScore(b) - funnyScore(a) || dateOf(b) - dateOf(a) || engagement(b) - engagement(a);
 }
 export function compareRefresh(a, b) {
-  return funnyScore(b) - funnyScore(a) || engagement(b) - engagement(a) || dateOf(b) - dateOf(a);
+  return priorityDiff(a, b) || funnyScore(b) - funnyScore(a) || engagement(b) - engagement(a) || dateOf(b) - dateOf(a);
 }
 
 export function funnyWeight(v) {
@@ -64,4 +71,8 @@ export function weightedPick(list, random = Math.random) {
     if (target < 0) return v;
   }
   return list[list.length - 1];
+}
+
+export function compareDaily(a, b) {
+  return funnyScore(b) - funnyScore(a) || engagement(b) - engagement(a) || dateOf(b) - dateOf(a);
 }

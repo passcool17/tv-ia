@@ -100,5 +100,13 @@
   "cancel": "Cancel",
   "breakTitle": "It's time to take a break",
   "breakText": "You've reached today's screen time. Rest your eyes, move around or do something else for a while.",
-  "breakParent": "A parent can add 15 minutes or change the settings with their PIN."
+  "breakParent": "A parent can add 15 minutes or change the settings with their PIN.",
+  "cinema": "Cinema mode",
+  "phoneCinema": "Cinema",
+  "cinemaExit": "Exit",
+  "cinemaExitLabel": "Exit cinema mode",
+  "xFullscreenHint": "Tap ⤢ for X’s full screen",
+  "settingsReset": "Settings reset",
+  "settingsResetHelp": "The timer is set to 30 minutes. Set a new parent PIN before changing or turning off the timer or adding time.",
+  "ch_recent4": "Last 4 h"
 }
