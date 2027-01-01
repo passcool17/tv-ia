@@ -130,12 +130,12 @@ for author,items in groups.items():
   sheet=Image.new('RGB',(CELL_W*4,CELL_H*rows),(22,23,27))
   draw=ImageDraw.Draw(sheet)
   name=f'contact-{safe}-{start//12+1:02d}.png'
- if cfg.get('incremental'):
-  number=1
-  while True:
-   name=f'contact-nouveautes-{safe}-{number:02d}.png'
-   if not (out/name).exists(): break
-   number+=1
+  if cfg.get('incremental'):
+   number=1
+   while True:
+    name=f'contact-nouveautes-{safe}-{number:02d}.png'
+    if not (out/name).exists(): break
+    number+=1
   for k,r in enumerate(chunk):
    x=(k%4)*CELL_W;y=(k//4)*CELL_H
    draw.rectangle((x,y,x+CELL_W-2,y+CELL_H-2),outline=(75,77,85),width=2)

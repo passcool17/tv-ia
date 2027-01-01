@@ -146,6 +146,14 @@ try{
    &&idx.posts.length===2&&idx.posts[0].pascalPick
    &&json(path.join(pack,'approvals.json'),{})['950031']?.reason==='QA test',
  'import automatique : nouvelles images ajoutées, choix de Pascal et décisions conservés');
+ // Rebuilding a normal pack must also produce labelled contact sheets.
+ const normal=path.join(tmp,'normal-pack');
+ fs.cpSync(pack+'/images',normal+'/images',{recursive:true});
+ r=run('review-pack.mjs',['--picks','--out',normal]);
+ idx=json(path.join(normal,'index.json'),{posts:[],contact_sheets:[]});
+ ok(r.status===0&&idx.contact_sheets.length===1&&idx.posts.length===1
+   &&idx.posts.every(p=>p.contact_sheet&&fs.existsSync(path.join(normal,p.contact_sheet))),
+   'dossier visuel normal : planche de contact créée');
 }catch(e){ok(false,'exécution : '+e.message);}
 finally{fs.rmSync(tmp,{recursive:true,force:true});}
 if(prove){console.log('prove-fail : '+failed+' échec(s) sur '+n+' avec la version 1.2.1');process.exit(failed?0:1);}
