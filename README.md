@@ -2,7 +2,7 @@
 
 Lien : https://passcool17.github.io/tv-ia/
 Dépôt : https://github.com/passcool17/tv-ia
-État : version 1.0.0, prototype publié. Pas encore validé par le Testeur QA.
+État : version 1.0.1, prototype publié. Pas encore validé par le Testeur QA.
 
 ## Fonctions
 - Chaîne « Chats drôles » en premier, puis « Dernières 24 h » (ou « Dernières 8 h »), Animaux, Cinéma, Absurde, Favoris.
